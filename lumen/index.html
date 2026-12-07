@@ -70,7 +70,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261207153938';</script>
+window.LUMEN_V='20261207155145';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -367,6 +367,15 @@ body.photo .photobar{display:flex}
     <h2 id="xfT">📲 L’appli Lumen</h2>
     <div class="xf" id="xfBody"></div>
     <button class="big alt" id="xfX">Fermer</button>
+  </div>
+</div>
+<div class="screen" id="away">
+  <div class="card">
+    <h2>🌙 Bon retour !</h2>
+    <p class="sub" id="awaySub"></p>
+    <div class="pchips" id="awayList" style="justify-content:center"></div>
+    <p class="sub" style="font-size:13px;margin-top:0">Les récoltes continuent jusqu’à 8 h d’absence. L’heure du jeu, elle, attend ton retour.</p>
+    <button class="big" id="awayOk">Super !</button>
   </div>
 </div>
 <div class="screen" id="goals">
@@ -2715,6 +2724,41 @@ $('#mailList').addEventListener('click', (e) => {
   if (b.dataset.m === 'back') { mailOpen = 0; Snd.tap(); renderMail(); }
   else if (b.dataset.m === 'take') { const m = W.mail.find((x) => x.id === mailOpen); if (m && m.gift && !m.took) { m.took = true; takeGift(m.gift); Snd.win(); if (!m.gift.r) toast('🎁 Merci ' + m.from + ' ! +' + giftTxt(m.gift)); save(); renderMail(); } }
 });
+/* ---------- récoltes pendant l'absence ---------- */
+function offlineGain(ms) {
+  const mins = Math.min(ms, 8 * 3600e3) / 60000; if (mins < 1) return null;
+  const ph = mins * 0.7, g = { w: 0, f: 0, s: 0, c: 0 }, ing = {};
+  for (const b of W.b) {
+    const T = TYPES[b.t]; let pr = null;
+    if (T.job) { if (!b.workers.length) continue; pr = prodOf(b); }
+    else if (b.t === 'garden' && SEA !== 3) pr = { f: 0.15 };
+    else if (b.t === 'hives' && SEA !== 3) pr = { f: SEA === 2 ? 0.06 : 0.12 };
+    else if (b.t === 'greenhouse' && (b.stage || 0) >= PROJECTS.greenhouse.length) pr = { f: 1.2 };
+    if (pr) for (const k in pr) g[k] += pr[k] * ph;
+    const ip = ING_PROD[b.t]; if (ip && (!T.job || b.workers.length) && !(SEA === 3 && (b.t === 'garden' || b.t === 'hives'))) ing[ip[0]] = (ing[ip[0]] || 0) + ip[1] * ((b.lv || 1) >= 2 ? 1.5 : 1) * (b.t === 'field' ? FIELD_F[SEA] * 1.6 : 1) * ph;
+  }
+  const eat = W.v.reduce((a, v) => a + (v.kid ? 0.5 : 1), 0) * (SEA === 3 ? 1.15 : 1) * ph / 9;
+  g.f = Math.max(0, g.f - eat);
+  if (has('station')) { const n = Math.min(60, Math.floor(ph / 3)); for (let k = 0; k < n; k++) { const t = pick(TRAIN_GIFTS); if (t.i) ing[t.i] = (ing[t.i] || 0) + t.n; else for (const k2 in t) g[k2] += t[k2]; } }
+  return { g, ing, mins };
+}
+function applyOffline() {
+  if (!W) return; const now = Date.now();
+  if (!W.seen) { W.seen = now; return; }
+  const ms = now - W.seen; W.seen = now; if (ms < 60000) return;
+  const r = offlineGain(ms); if (!r) return;
+  for (const k in r.g) W[RES[k]] += r.g[k]; for (const k in r.ing) W.pantry[k] = (W.pantry[k] || 0) + r.ing[k];
+  if (r.mins >= 2 && (Object.values(r.g).some((x) => x >= 1) || Object.values(r.ing).some((x) => x >= 1))) showAway(r);
+}
+function showAway(r) {
+  const m = Math.round(r.mins), dur = m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min';
+  $('#awaySub').textContent = 'Pendant ton absence (' + dur + (m >= 480 ? ', le maximum' : '') + '), tes habitants ont continué à travailler :';
+  const RI = { w: ['🪵', 'bois'], f: ['🧺', 'nourriture'], s: ['🪨', 'pierre'], c: ['🪙', 'pièces'] }, chips = [];
+  for (const k of ['w', 'f', 's', 'c']) if (r.g[k] >= 1) chips.push('<span>' + RI[k][0] + ' +' + Math.floor(r.g[k]) + ' ' + RI[k][1] + '</span>');
+  for (const k in r.ing) if (r.ing[k] >= 1) chips.push('<span>' + ING[k][1] + ' +' + Math.floor(r.ing[k]) + ' ' + ING[k][0].toLowerCase() + '</span>');
+  $('#awayList').innerHTML = chips.join('') || '<span>Un peu de tout</span>';
+  $('#away').classList.add('show');
+}
 /* ---------- cuisine ---------- */
 const recipeOf = (id) => RECIPES.find((r) => r[0] === id);
 const dishCount = () => Object.values(W.dishes || {}).reduce((a, n) => a + (n || 0), 0);
@@ -3006,7 +3050,7 @@ const metaOf = (id) => META.list.find((e) => e.id === id);
 function saveMeta() { store.set('lumen_islands', META); }
 function save() {
   if (!W || !curId) return true;
-  W.paths = Array.from(PATHS); W.streams = Array.from(STREAMS);
+  W.seen = Date.now(); W.paths = Array.from(PATHS); W.streams = Array.from(STREAMS);
   const ok = store.set(slotKey(curId), W), e = metaOf(curId);
   if (e) { e.day = W.day; e.pop = W.v.length; e.name = W.name || e.name; e.saved = Date.now(); }
   META.cur = curId; saveMeta(); if (ok) Cloud.dirty(curId);
@@ -3041,7 +3085,7 @@ async function applyXfer(code) {
   }
   const target = o.cur && metaOf(o.cur) ? o.cur : curId;
   if (target) META.cur = target; saveMeta();
-  if (n && target && (target !== curId || touchedCur || !W)) { const d0 = store.get(slotKey(target), null); if (d0 && load(d0)) { curId = target; if (!W.name) W.name = (metaOf(target) || {}).name || 'Mon île'; resetRuntime(); refreshTools(); } }
+  if (n && target && (target !== curId || touchedCur || !W)) { const d0 = store.get(slotKey(target), null); if (d0 && load(d0)) { curId = target; applyOffline(); if (!W.name) W.name = (metaOf(target) || {}).name || 'Mon île'; resetRuntime(); refreshTools(); } }
   if ($('#start').classList.contains('show') && curId && W) { const cb = $('#contBtn'); cb.hidden = false; cb.textContent = 'Continuer : ' + (W.name || 'mon île'); $('#newBtn').classList.add('alt'); $('#startIsles').hidden = false; }
   return n;
 }
@@ -3148,7 +3192,7 @@ const Cloud = (() => {
     if (target && (target !== curId || reloadCur)) {
       if (target !== curId && !reloadCur && W && curId) save();
       const d0 = store.get(slotKey(target), null);
-      if (d0 && load(d0)) { curId = target; META.cur = target; if (!W.name) W.name = (metaOf(target) || {}).name || 'Mon île'; resetRuntime(); saveMeta(); refreshTools(); toast('☁️ Progression récupérée : ' + (W.name || 'ton île') + ' (jour ' + W.day + ')'); }
+      if (d0 && load(d0)) { curId = target; META.cur = target; applyOffline(); if (!W.name) W.name = (metaOf(target) || {}).name || 'Mon île'; resetRuntime(); saveMeta(); refreshTools(); toast('☁️ Progression récupérée : ' + (W.name || 'ton île') + ' (jour ' + W.day + ')'); }
     } else if (gotNames.length) toast('☁️ ' + (gotNames.length > 1 ? gotNames.length + ' îles récupérées' : 'Île récupérée : ' + gotNames[0]) + ' (voir Mes îles)');
     if (!curId && META.list.length) { const d0 = store.get(slotKey(META.list[0].id), null); if (d0 && load(d0)) { curId = META.list[0].id; resetRuntime(); } }
     const sb = document.getElementById('startIsles'); if (sb) sb.hidden = !META.list.length;
@@ -3198,7 +3242,7 @@ function playIsland(id) {
   if (id === curId && W) return true;
   if (W && curId) { saveThumb(); save(); }
   const d = store.get(slotKey(id), null); if (!d || !load(d)) { toast('Cette île n’a pas pu être ouverte.'); return false; }
-  curId = id; META.cur = id; if (!W.name) W.name = (metaOf(id) || {}).name || 'Mon île'; resetRuntime(); save(); return true;
+  curId = id; META.cur = id; applyOffline(); if (!W.name) W.name = (metaOf(id) || {}).name || 'Mon île'; resetRuntime(); save(); return true;
 }
 function createIsland(name, data) {
   if (W && curId) { saveThumb(); save(); }
@@ -3645,6 +3689,7 @@ onTap('#menuBtn', () => { $('#menu').hidden = !$('#menu').hidden; });
 onTap('#walkBtn', () => { if (tool === 'walk') setTool('look'); else { setTool('walk'); meFollow = true; if (W.me && !meName()) setTimeout(() => toast('👋 Voici ton personnage ! Touche-le pour choisir ton prénom et ton style.'), 300); } });
 onTap('#mailBtn', openMail);
 onTap('#goalBtn', openGoals);
+onTap('#awayOk', () => { $('#away').classList.remove('show'); Snd.win(); });
 onTap('#goalsX', () => $('#goals').classList.remove('show'));
 onTap('#cookBtn', () => { $('#menu').hidden = true; openCook(); });
 onTap('#cookX', () => $('#cook').classList.remove('show'));
@@ -3658,7 +3703,7 @@ $('#photoBar').addEventListener('click', (e) => {
 });
 onTap('#newBtn', () => { if (!META.list.length) { createIsland(ISLE_NAMES[0]); $('#start').classList.remove('show'); toast('Bienvenue sur ton île ! Lina et Tom viennent d’arriver.'); } else { openIsles(); openIform('new'); } });
 onTap('#contBtn', () => { setTool('look'); $('#start').classList.remove('show'); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { saveThumb(); save(); Cloud.flush(true); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { saveThumb(); save(); Cloud.flush(true); } else if (W && curId) { applyOffline(); if ($('#away').classList.contains('show')) save(); } });
 window.addEventListener('pagehide', () => { if (W && curId) { save(); Cloud.flush(true); } });
 
 /* ================= BOUCLE ================= */
@@ -3682,7 +3727,7 @@ function start(data) {
   loadMeta();
   curId = META.cur && metaOf(META.cur) ? META.cur : META.list.length ? META.list[0].id : null;
   if (data && data.seed && curId && load(data)) $('#start').classList.remove('show');
-  else if (curId && load()) { $('#contBtn').hidden = false; $('#contBtn').textContent = 'Continuer : ' + (W.name || (metaOf(curId) || {}).name || 'mon île'); if (!W.name) W.name = (metaOf(curId) || {}).name; }
+  else if (curId && load()) { applyOffline(); $('#contBtn').hidden = false; $('#contBtn').textContent = 'Continuer : ' + (W.name || (metaOf(curId) || {}).name || 'mon île'); if (!W.name) W.name = (metaOf(curId) || {}).name; }
   else { curId = null; newWorld(); }
   $('#startIsles').hidden = !META.list.length; if (META.list.length) $('#newBtn').classList.add('alt');
   setTool('look'); refreshTools(); resize();
@@ -3694,7 +3739,7 @@ function start(data) {
 if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => W);
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || null);
 window.__RP = (cv, t) => renderPreview(cv, t);
-window.__IL = { cook, openCook, renderCook, giveDish, newGoals, goalHit, openGoals, startEvent, get TRAIN() { return TRAIN; }, getTrack, learnRecipe, Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE };
+window.__IL = { applyOffline, offlineGain, cook, openCook, renderCook, giveDish, newGoals, goalHit, openGoals, startEvent, get TRAIN() { return TRAIN; }, getTrack, learnRecipe, Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE };
 }
 </script>
 </body>
