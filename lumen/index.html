@@ -54,6 +54,15 @@ window.LUMEN_APP = true;
       }
       await AU.signInWithEmailAndPassword(AUTH, mail, pw); return { created: false };
     },
+    async google() {
+      await boot(); const pr = new AU.GoogleAuthProvider(); try { pr.setCustomParameters({ prompt: 'select_account' }); } catch (e) {} try { AUTH.languageCode = 'fr'; } catch (e) {}
+      const u = AUTH.currentUser;
+      if (u && u.isAnonymous) {
+        try { await AU.linkWithPopup(u, pr); return { created: true }; }
+        catch (e) { if (!/credential-already-in-use|email-already-in-use/.test((e && e.code) || '')) throw e; const cred = AU.GoogleAuthProvider.credentialFromError(e); if (cred) { await AU.signInWithCredential(AUTH, cred); return { created: false }; } }
+      }
+      await AU.signInWithPopup(AUTH, pr); return { created: false };
+    },
     async logout() { await boot(); await AU.signOut(AUTH); await AU.signInAnonymously(AUTH); },
     async reset(mail) { await boot(); try { AUTH.languageCode = 'fr'; } catch (e) {} await AU.sendPasswordResetEmail(AUTH, mail); },
   };
@@ -61,7 +70,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261207132230';</script>
+window.LUMEN_V='20261207142931';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -208,6 +217,9 @@ button{font-family:var(--f);cursor:pointer;color:var(--ink)}
 .acct p{margin:0 0 8px}
 .acct .g{display:grid;grid-template-columns:1fr;gap:7px}
 .acct input,.xf textarea{display:block;width:100%;border:2px solid #e8d8bf;border-radius:12px;padding:9px 12px;font:600 16px var(--f);color:var(--ink);background:#fff;-webkit-user-select:text;user-select:text;touch-action:auto}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;border:2px solid #e8d8bf;border-radius:12px;background:#fff;font:700 15.5px var(--f);color:var(--ink)}
+.gbtn svg{width:22px;height:22px}
+.acct .or{font-size:13px;color:#7a6f80;margin:10px 0 6px}
 .acct .lk{border:0;background:none;color:#c0602a;font:700 13.5px var(--f);padding:6px 0 0;text-decoration:underline}
 .acct .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
 .xf{text-align:left;font-size:15px}
@@ -2608,14 +2620,15 @@ function renderAcct() {
   const el = $('#acct'); if (!IS_APP || !window.LUMENF) { el.hidden = true; return; } el.hidden = false;
   const mail = window.LUMENF.email;
   if (mail) { el.innerHTML = '<div class="row"><p style="margin:0">👤 Connecté : <b></b></p><button class="lk" data-ac="out">Se déconnecter</button></div>'; el.querySelector('b').textContent = mail; return; }
-  el.innerHTML = '<p>👤 <b>Ton compte Lumen</b> : connecte-toi pour retrouver tes îles sur tous tes appareils (téléphone, ordi…).</p><div class="g"><input id="acMail" type="email" autocomplete="email" placeholder="Adresse e-mail" aria-label="Adresse e-mail"><input id="acPw" type="password" autocomplete="current-password" placeholder="Mot de passe (6 caractères min.)" aria-label="Mot de passe"><button class="sbuy" data-ac="in">Se connecter / Créer mon compte</button></div><button class="lk" data-ac="reset">Mot de passe oublié ?</button>';
+  el.innerHTML = '<p>👤 <b>Ton compte Lumen</b> : connecte-toi pour retrouver tes îles sur tous tes appareils (téléphone, ordi…).</p><button class="gbtn" data-ac="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuer avec Google</button><p class="or">ou avec une adresse e-mail et un mot de passe rien qu’à Lumen :</p><div class="g"><input id="acMail" type="email" autocomplete="email" placeholder="Adresse e-mail" aria-label="Adresse e-mail"><input id="acPw" type="password" autocomplete="current-password" placeholder="Mot de passe (6 caractères min.)" aria-label="Mot de passe"><button class="sbuy" data-ac="in">Se connecter / Créer mon compte</button></div><button class="lk" data-ac="reset">Mot de passe oublié ?</button>';
   for (const i of el.querySelectorAll('input')) i.addEventListener('keydown', (e) => e.stopPropagation());
 }
-const AUTH_ERR = { 'auth/wrong-password': 'Mot de passe incorrect.', 'auth/invalid-credential': 'E-mail ou mot de passe incorrect.', 'auth/invalid-login-credentials': 'E-mail ou mot de passe incorrect.', 'auth/user-not-found': 'Aucun compte avec cet e-mail.', 'auth/invalid-email': 'Cette adresse e-mail n’est pas valide.', 'auth/weak-password': 'Mot de passe trop court (6 caractères minimum).', 'auth/missing-password': 'Écris ton mot de passe.', 'auth/too-many-requests': 'Trop d’essais : réessaie dans quelques minutes.', 'auth/network-request-failed': 'Pas de connexion internet.' };
+const AUTH_ERR = { 'auth/popup-closed-by-user': 'Connexion annulée.', 'auth/cancelled-popup-request': 'Connexion annulée.', 'auth/popup-blocked': 'La fenêtre Google a été bloquée : réessaie.', 'auth/account-exists-with-different-credential': 'Ce compte existe déjà avec un mot de passe : connecte-toi avec ton e-mail et ton mot de passe.', 'auth/unauthorized-domain': 'Connexion Google pas encore autorisée sur ce site.', 'auth/operation-not-allowed': 'Ce mode de connexion n’est pas activé.', 'auth/operation-not-supported-in-this-environment': 'Connexion Google impossible ici : ouvre l’appli dans Chrome.', 'auth/wrong-password': 'Mot de passe incorrect.', 'auth/invalid-credential': 'E-mail ou mot de passe incorrect.', 'auth/invalid-login-credentials': 'E-mail ou mot de passe incorrect.', 'auth/user-not-found': 'Aucun compte avec cet e-mail.', 'auth/invalid-email': 'Cette adresse e-mail n’est pas valide.', 'auth/weak-password': 'Mot de passe trop court (6 caractères minimum).', 'auth/missing-password': 'Écris ton mot de passe.', 'auth/too-many-requests': 'Trop d’essais : réessaie dans quelques minutes.', 'auth/network-request-failed': 'Pas de connexion internet.' };
 $('#acct').addEventListener('click', async (e) => {
   const b = e.target.closest('[data-ac]'); if (!b || !window.LUMENF) return; Snd.init(); const F = window.LUMENF;
   try {
-    if (b.dataset.ac === 'in') { const mail = $('#acMail').value.trim(), pw = $('#acPw').value; if (!mail || !pw) { toast('Écris ton e-mail et un mot de passe.'); return; } b.disabled = true; b.textContent = 'Connexion…'; const r = await F.login(mail, pw); toast(r.created ? '🎉 Compte créé ! Tes îles sont maintenant liées à ' + mail : '👋 Connecté ! Je récupère tes îles…'); await Cloud.restart(); }
+    if (b.dataset.ac === 'google') { b.disabled = true; const r = await F.google(); toast(r.created ? '🎉 Compte Google relié ! Tes îles te suivront partout.' : '👋 Connecté avec Google ! Je récupère tes îles…'); await Cloud.restart(); }
+    else if (b.dataset.ac === 'in') { const mail = $('#acMail').value.trim(), pw = $('#acPw').value; if (!mail || !pw) { toast('Écris ton e-mail et un mot de passe.'); return; } b.disabled = true; b.textContent = 'Connexion…'; const r = await F.login(mail, pw); toast(r.created ? '🎉 Compte créé ! Tes îles sont maintenant liées à ' + mail : '👋 Connecté ! Je récupère tes îles…'); await Cloud.restart(); }
     else if (b.dataset.ac === 'out') { await F.logout(); toast('Déconnecté. Tes îles restent sur cet appareil.'); await Cloud.restart(); }
     else if (b.dataset.ac === 'reset') { const mail = ($('#acMail') && $('#acMail').value.trim()) || ''; if (!mail) { toast('Écris d’abord ton e-mail au-dessus.'); return; } await F.reset(mail); toast('📧 E-mail envoyé à ' + mail + ' pour changer ton mot de passe.'); }
   } catch (er) { Snd.no(); toast(AUTH_ERR[er && er.code] || (er && er.code ? 'Oups : ' + er.code + '. Réessaie.' : 'Connexion impossible : vérifie ton internet et réessaie.')); }
