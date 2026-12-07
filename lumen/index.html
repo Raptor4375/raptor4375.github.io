@@ -39,12 +39,14 @@ window.LUMEN_APP = true;
           delete: async () => { try { await F.deleteDoc(r); } catch (e) { throw err(e); } },
         };
       };
-      return { db: { doc }, user: { id: async () => (auth.currentUser ? auth.currentUser.uid : null) } };
+      const collection = (cp) => ({ where: (f, op, v) => ({ get: async () => { try { const s2 = await F.getDocs(F.query(F.collection(fs, cp), F.where(f, op, v))); return { docs: s2.docs.map((d) => ({ id: d.id, exists: true, data: () => d.data() })) }; } catch (e) { throw err(e); } } }) });
+      return { db: { doc, collection }, user: { id: async () => (auth.currentUser ? auth.currentUser.uid : null) } };
     })();
     P.catch((e) => console.warn('Lumen firebase', e));
     return P;
   }
   window.LUMENF = {
+    get uid() { return (AUTH && AUTH.currentUser && AUTH.currentUser.uid) || ''; },
     get email() { const u = AUTH && AUTH.currentUser; return u && !u.isAnonymous ? (u.email || '') : ''; },
     async login(mail, pw) {
       await boot(); const u = AUTH.currentUser;
@@ -70,7 +72,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261207161907';</script>
+window.LUMEN_V='20261207181455';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -252,6 +254,35 @@ button{font-family:var(--f);cursor:pointer;color:var(--ink)}
 body.zen #zenX{display:block}
 body.zen #zenX.peek{opacity:1}
 body.zen .hud,body.zen .tray,body.zen .rot,body.zen .quick,body.zen .sheet,body.zen .toasts,body.zen .photobar,body.zen .menu{display:none!important}
+.agrid2{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.adv{position:relative;border:0;border-radius:14px;min-height:74px;font:700 20px var(--f);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.adv small{font-size:10.5px;font-weight:700;line-height:1.15;color:#5a4a3a}
+.adv.c0{background:#d9534f}.adv.c1{background:#3f8a5a}.adv.c2{background:#d9a441}.adv.c3{background:#4f7fbf}
+.adv.fut{opacity:.45}
+.adv.now{animation:advp 1.2s ease-in-out infinite alternate}
+@keyframes advp{from{transform:scale(1)}to{transform:scale(1.06);box-shadow:0 0 0 3px #ffd23f}}
+.adv.open{background:#fff8ec;color:var(--ink);box-shadow:inset 0 0 0 2px #eadcc4}
+.adv.open b{font-size:24px}
+.frcode{background:#fff;border-radius:16px;padding:12px;text-align:center;margin-bottom:10px}
+.frcode b{display:block;font-size:30px;letter-spacing:4px;color:var(--acc)}
+.frrow{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center;background:#fff;border-radius:14px;padding:9px 10px;text-align:left}
+.frrow .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px}
+.frrow b{display:block;font-size:15px}
+.frrow small{display:block;font-size:12.5px;color:#7a6f80}
+.frrow .bt{display:flex;gap:5px}
+.frrow .bt button{border:0;border-radius:10px;background:#f4ead8;font:700 14px var(--f);min-width:40px;min-height:38px;padding:0 8px}
+.frrow .bt button.v{background:var(--acc);color:#fff}
+.frrow .bt button:disabled{opacity:.4}
+.frin{display:grid;grid-template-columns:1fr auto;gap:8px;margin:6px 0 10px}
+.frin input{border:2px solid #e8d8bf;border-radius:12px;padding:9px 12px;font:600 16px var(--f);color:var(--ink);background:#fff;-webkit-user-select:text;user-select:text;touch-action:auto;min-width:0}
+.frgift{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px;grid-column:1/-1}
+.frgift button{border:0;border-radius:10px;background:#fff4e2;font:700 13.5px var(--f);padding:7px 9px}
+.visitbar{position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:5;display:none;gap:6px;align-items:center;background:var(--cream);border-radius:18px;padding:8px 8px 8px 12px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.visitbar span{flex:1;font-weight:700;font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.visitbar button{border:0;border-radius:12px;background:#fff;font:700 14.5px var(--f);min-height:42px;padding:0 11px}
+.visitbar button.h{background:var(--acc);color:#fff}
+body.visiting .visitbar{display:flex}
+body.visiting .hud,body.visiting .tray,body.visiting .quick,body.visiting .sheet,body.visiting .menu{display:none!important}
 .goal{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 11px;text-align:left}
 .goal b{display:block;font-size:15px}
 .goal span{display:block;font-size:12.5px;color:#7a6f80;margin-top:3px}
@@ -344,9 +375,11 @@ body.photo .photobar{display:flex}
     <button class="rb" id="mailBtn" aria-label="Courrier"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5" fill="#fff8ec" stroke="#2d2a35" stroke-width="1.8"/><path d="M4 7.5l8 6 8-6" fill="none" stroke="#2d2a35" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="badge" id="mailBadge" hidden>0</span></button>
     <button class="rb" id="speedBtn" aria-label="Vitesse du temps">×1</button>
     <button class="rb" id="bookBtn" aria-label="Carnet de l’île"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="#8a5a3c"/><path d="M8 4v13" stroke="#5a3a24" stroke-width="2"/><rect x="10" y="7" width="6" height="2" rx="1" fill="#f3e3c3"/></svg></button>
-    <button class="rb" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="#2d2a35" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <button class="rb" id="menuBtn" aria-label="Menu"><span class="badge" id="menuBadge" hidden>!</span><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="#2d2a35" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   </div>
   <div class="menu" id="menu" hidden>
+    <button id="advBtn" aria-label="Calendrier de l’Avent">🎄 Calendrier de l’Avent</button>
+    <button id="friendBtn" aria-label="Mes amis">👫 Mes amis</button>
     <button id="cookBtn" aria-label="Cuisine">🍳 Cuisine</button>
     <button id="tripBtn" aria-label="Excursions">⛵ Excursions</button>
     <button id="collBtn" aria-label="Collections">🏛️ Collections</button>
@@ -405,6 +438,22 @@ body.photo .photobar{display:flex}
     <h2 id="xfT">📲 L’appli Lumen</h2>
     <div class="xf" id="xfBody"></div>
     <button class="big alt" id="xfX">Fermer</button>
+  </div>
+</div>
+<div class="visitbar" id="visitBar"><span id="visitT">En visite</span><button id="visitLike" aria-label="J’aime">❤️</button><button class="h" id="visitHome">🏠 Rentrer</button></div>
+<div class="screen" id="advent">
+  <div class="card">
+    <h2>🎄 Calendrier de l’Avent</h2>
+    <p class="sub" id="advSub"></p>
+    <div class="agrid2" id="advGrid"></div>
+    <button class="big alt" id="advX" style="margin-top:12px">Fermer</button>
+  </div>
+</div>
+<div class="screen" id="friends">
+  <div class="card">
+    <h2>👫 Mes amis</h2>
+    <div id="frBody"></div>
+    <button class="big alt" id="frX" style="margin-top:12px">Fermer</button>
   </div>
 </div>
 <button id="zenX" aria-label="Quitter le mode zen">✕ Quitter le mode zen</button>
@@ -643,6 +692,14 @@ const TYPES = {
   tower: { name: 'Tour de l’horloge', w: 0, desc: 'Grand projet en 4 étapes : une tour avec horloge et cloche.', solid: 1, decor: 25, project: 1 },
   greenhouse: { name: 'Grande serre', w: 0, desc: 'Grand projet en 3 étapes : on y cultive même en hiver.', solid: 1, decor: 12, project: 1 },
   pier: { name: 'Ponton', w: 6, desc: 'Sur la plage : le bateau du marchand y accoste.', beach: 1, decor: 2 },
+  snowman: { name: 'Bonhomme de neige', w: 1, desc: 'Cadeau du calendrier de l’Avent.', decor: 5, advent: 1 },
+  candy: { name: 'Sucre d’orge géant', w: 2, desc: 'Cadeau du calendrier de l’Avent.', decor: 4, advent: 1 },
+  gifts: { name: 'Pile de cadeaux', w: 2, desc: 'Cadeau du calendrier de l’Avent.', decor: 5, advent: 1 },
+  reindeer: { name: 'Renne lumineux', w: 3, desc: 'Cadeau du calendrier de l’Avent. Il brille la nuit.', decor: 6, advent: 1 },
+  xarch: { name: 'Arche lumineuse', w: 3, desc: 'Cadeau du calendrier de l’Avent. Elle brille la nuit.', decor: 6, advent: 1 },
+  xstar: { name: 'Grande étoile', w: 3, s: 2, desc: 'Cadeau du calendrier de l’Avent. Elle brille la nuit.', decor: 7, advent: 1 },
+  chalet: { name: 'Chalet de Noël', w: 8, s: 2, desc: 'Cadeau du calendrier de l’Avent : vin chaud et marrons grillés.', decor: 9, solid: 1, advent: 1 },
+  sleigh: { name: 'Traîneau du Père Noël', w: 4, desc: 'Le cadeau du 24 décembre !', decor: 12, advent: 1 },
   museum: { name: 'Musée', w: 20, s: 16, c: 10, desc: 'Expose les fossiles et trésors trouvés en excursion et en plongée. Les visiteurs rapportent des pièces.', job: 1, solid: 1, decor: 10, pop: 8 },
   botanic: { name: 'Jardin botanique', w: 14, s: 6, desc: 'On y plante les graines exotiques rapportées des îlots.', job: 1, solid: 1, decor: 12, pop: 6 },
   hill: { name: 'Colline', w: 2, s: 1, desc: 'Une petite colline herbue pour donner du relief au paysage.', decor: 4, solid: 1 },
@@ -653,7 +710,7 @@ const TYPES = {
 const CATS = [
   ['home', 'Maisons', ['house', 'school', 'market', 'inn', 'library', 'townhall', 'observatory', 'museum', 'botanic']],
   ['work', 'Métiers', ['field', 'lumber', 'fish', 'port', 'station', 'quarry', 'bakery', 'cafe', 'mill', 'coop', 'sheep', 'barn', 'garden', 'hives', 'pottery', 'tailor']],
-  ['deco', 'Déco', ['tree', 'cherry', 'flowers', 'hedge', 'path', 'stream', 'footbridge', 'pond', 'lamp', 'bench', 'well', 'arch', 'rock', 'hill', 'swing', 'tent', 'xmas', 'fountain', 'playground', 'statue', 'kiosk']],
+  ['deco', 'Déco', ['tree', 'cherry', 'flowers', 'hedge', 'path', 'stream', 'footbridge', 'pond', 'lamp', 'bench', 'well', 'arch', 'rock', 'hill', 'snowman', 'candy', 'gifts', 'reindeer', 'xarch', 'xstar', 'chalet', 'sleigh', 'swing', 'tent', 'xmas', 'fountain', 'playground', 'statue', 'kiosk']],
   ['more', 'Plus', ['fishing', 'terrain', 'tower', 'greenhouse', 'pier', 'lighthouse', 'erase', 'expand', 'bridge']],
 ];
 const JOBS = { cafe: ['cafetier', 'cafetière'], museum: ['conservateur', 'conservatrice'], botanic: ['botaniste', 'botaniste'], field: ['fermier', 'fermière'], lumber: ['bûcheron', 'bûcheronne'], fish: ['pêcheur', 'pêcheuse'], bakery: ['boulanger', 'boulangère'], mill: ['meunier', 'meunière'], quarry: ['tailleur de pierre', 'tailleuse de pierre'], coop: ['éleveur de poules', 'éleveuse de poules'], sheep: ['berger', 'bergère'], barn: ['vacher', 'vachère'], pottery: ['potier', 'potière'], tailor: ['tailleur', 'couturière'], school: ['instituteur', 'institutrice'], market: ['marchand', 'marchande'], inn: ['aubergiste', 'aubergiste'], library: ['bibliothécaire', 'bibliothécaire'], townhall: ['maire', 'maire'], port: ['marin', 'marin'], observatory: ['astronome', 'astronome'], kiosk: ['musicien', 'musicienne'] };
@@ -735,6 +792,8 @@ const RECIPES = [
   ['glace', 'Glace aux fruits', '🍨', { lait: 2, fruits: 1 }, 8, 2],
   ['potiron', 'Soupe de potiron', '🎃', { legumes: 3, lait: 1 }, 8, 2],
   ['chocolat', 'Chocolat chaud', '☕', { lait: 2, miel: 1 }, 8, 2],
+  ['epices', 'Pain d’épices', '🍪', { farine: 1, miel: 1, oeufs: 1 }, 9, 3],
+  ['buche', 'Bûche de Noël', '🎂', { farine: 1, oeufs: 2, lait: 1, miel: 1 }, 14, 3],
 ];
 const ING_PROD = { botanic: ['fruits', 0.15], field: ['farine', 0.3], mill: ['farine', 0.5], coop: ['oeufs', 0.5], barn: ['lait', 0.5], sheep: ['lait', 0.15], fish: ['poisson', 0.3], port: ['poisson', 0.5], garden: ['legumes', 0.35], hives: ['miel', 0.15], greenhouse: ['legumes', 0.5] };
 const PERSOS = [['Joyeux', 'Joyeuse', '😄'], ['Timide', 'Timide', '🙈'], ['Gourmand', 'Gourmande', '🍰'], ['Rêveur', 'Rêveuse', '🌙'], ['Sportif', 'Sportive', '⚽'], ['Artiste', 'Artiste', '🎨'], ['Bavard', 'Bavarde', '💬'], ['Ronchon', 'Ronchonne', '😤']];
@@ -778,6 +837,11 @@ const ISLETS = [
   { id: 'reef', name: 'Récif de Corail', em: '🐠', txt: 'Plongée ! Perles, trésors et fossiles au fond de l’eau.' },
 ];
 const TPAINT = ['', 'meadow', 'dirt', 'sand'], TPNAME = { '': 'herbe', meadow: 'prairie fleurie', dirt: 'terre', sand: 'sable' };
+const ADVENT = [
+  [{ c: 15 }], [{ u: 'snowman' }], [{ i: 'lait', n: 3 }, { i: 'miel', n: 2 }], [{ r: 'epices' }], [{ w: 20, s: 10 }], [{ u: 'candy' }], [{ c: 20 }], [{ u: 'gifts' }],
+  [{ x: 'treasure' }], [{ x: 'seed' }], [{ r: 'chocolat' }, { c: 10 }], [{ u: 'reindeer' }], [{ f: 30 }], [{ c: 25 }], [{ u: 'xarch' }], [{ i: 'farine', n: 3 }, { i: 'oeufs', n: 3 }],
+  [{ x: 'pearl' }, { x: 'pearl' }], [{ u: 'xstar' }], [{ c: 30 }], [{ r: 'buche' }], [{ u: 'chalet' }], [{ w: 30, s: 15, c: 15 }], [{ x: 'fossil' }], [{ u: 'sleigh' }, { c: 50 }],
+];
 const TROPHIES = [
   ['pop10', '10 habitants', 'Le village compte 10 habitants.', () => W.v.length >= 10],
   ['pop20', '20 habitants', 'Le village compte 20 habitants.', () => W.v.length >= 20],
@@ -804,6 +868,8 @@ const TROPHIES = [
   ['stars', 'Astronome', 'Découvrir 4 constellations.', () => W.consts.length >= 4],
   ['starsall', 'Le ciel entier', 'Découvrir toutes les constellations.', () => W.consts.length >= CONSTS.length],
   ['project', 'Grand bâtisseur', 'Terminer un grand projet.', () => W.b.some((b) => TYPES[b.t].project && (b.stage || 0) >= PROJECTS[b.t].length)],
+  ['advent', 'Esprit de Noël', 'Ouvrir les 24 cases du calendrier de l’Avent.', () => ((W.advent && W.advent.open) || []).length >= 24],
+  ['friend', 'Entre amis', 'Visiter l’île d’un ami.', () => W.stats.visitsF >= 1],
   ['museum6', 'Conservateur', 'Exposer 6 objets au musée.', () => W.museum.length >= 6],
   ['museumall', 'Musée complet', 'Exposer les 12 objets du musée.', () => W.museum.length >= 12],
   ['garden8', 'Main verte exotique', 'Planter les 8 plantes du jardin botanique.', () => W.garden.length >= 8],
@@ -885,7 +951,7 @@ function F(m, pts, col, inside, em, list) {
   let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
   let cx = 0, cy = 0, cz = 0; for (const p of pts) { cx += p[0]; cy += p[1]; cz += p[2]; } cx /= pts.length; cy /= pts.length; cz /= pts.length;
   if (inside && nx * (cx - inside[0]) + ny * (cy - inside[1]) + nz * (cz - inside[2]) < 0) { nx = -nx; ny = -ny; nz = -nz; }
-  (list || m.f).push({ p: pts, n: [nx, ny, nz], c: typeof col === 'string' ? hex(col) : col, em: !!em, cen: [cx, cy, cz], L: LAYER });
+  (list || m.f).push({ p: pts, n: [nx, ny, nz], c: typeof col === 'string' ? hex(col) : col, em: em === 2 ? 2 : !!em, cen: [cx, cy, cz], L: LAYER });
 }
 function TRI2(m, pts, col) { F(m, pts, col); F(m, pts.slice().reverse(), col); }
 function BOX(m, x0, y0, z0, x1, y1, z1, col, top, em) {
@@ -1498,6 +1564,66 @@ function buildLocal(b) {
       BALL(m, 0, 1.0, 0, 0.04, '#f0c64a', '#ffe08a', 5);
       m.kiosk = true;
       break;
+    case 'snowman':
+      BALL(m, 0, 0.12, 0, 0.13, '#eef3f8', '#ffffff', 7); BALL(m, 0, 0.3, 0, 0.095, '#eef3f8', '#ffffff', 7); BALL(m, 0, 0.44, 0, 0.07, '#eef3f8', '#ffffff', 6);
+      PRISM(m, 0, 0, 0.075, 0.37, 0.4, 8, '#d9534f'); BOX(m, 0.03, 0.31, 0.06, 0.07, 0.37, 0.085, '#d9534f');
+      PRISM(m, 0, 0, 0.06, 0.5, 0.52, 8, '#2d2a35'); PRISM(m, 0, 0, 0.042, 0.52, 0.6, 8, '#2d2a35', '#3b3b44');
+      LAYER = 2; BOX(m, -0.008, 0.44, 0.06, 0.008, 0.452, 0.12, '#f08a2a'); for (const x of [-0.025, 0.025]) BOX(m, x - 0.008, 0.465, 0.062, x + 0.008, 0.48, 0.07, '#2d2a35'); for (const y of [0.27, 0.32]) BOX(m, -0.008, y, 0.092, 0.008, y + 0.016, 0.1, '#2d2a35'); LAYER = 0;
+      BOX(m, 0.08, 0.3, -0.006, 0.22, 0.312, 0.006, '#7a5232'); BOX(m, -0.22, 0.3, -0.006, -0.08, 0.312, 0.006, '#7a5232');
+      break;
+    case 'candy':
+      for (let k = 0; k < 8; k++) PRISM(m, 0, 0, 0.045, k * 0.07, k * 0.07 + 0.07, 8, k % 2 ? '#ffffff' : '#e8384a', k === 7 ? '#ffffff' : null);
+      for (let k = 0; k < 5; k++) { const a = k / 4 * Math.PI, x = 0.1 - Math.cos(a) * 0.1, y = 0.56 + Math.sin(a) * 0.1; BALL(m, x, y, 0, 0.048, k % 2 ? '#ffffff' : '#e8384a', k % 2 ? '#ffffff' : '#ff5a6a', 6); }
+      BOX(m, -0.12, 0, -0.12, 0.12, 0.03, 0.12, '#eef3f8', '#ffffff');
+      break;
+    case 'gifts':
+      for (const [x, z, sx, h, c, rb] of [[-0.12, -0.08, 0.14, 0.2, '#d9534f', '#ffd23f'], [0.14, -0.06, 0.11, 0.16, '#3f8a5a', '#ffffff'], [0.02, 0.16, 0.12, 0.14, '#4f7fbf', '#ffd23f'], [-0.1, -0.06, 0.09, 0.12, '#d9a441', '#e8384a']]) {
+        const y0 = h === 0.12 ? 0.2 : 0; BOX(m, x - sx, y0, z - sx, x + sx, y0 + h, z + sx, c);
+        LAYER = 1; BOX(m, x - 0.018, y0, z - sx - 0.003, x + 0.018, y0 + h + 0.003, z + sx + 0.003, rb); BOX(m, x - sx - 0.003, y0, z - 0.018, x + sx + 0.003, y0 + h + 0.003, z + 0.018, rb); LAYER = 0;
+        BALL(m, x, y0 + h + 0.02, z, 0.03, rb, rb, 5);
+      }
+      break;
+    case 'reindeer': {
+      const g = '#f2d47a';
+      BOX(m, -0.16, 0.2, -0.07, 0.14, 0.32, 0.07, g, null, 2);
+      for (const [x, z] of [[-0.12, -0.05], [-0.12, 0.05], [0.1, -0.05], [0.1, 0.05]]) BOX(m, x - 0.015, 0, z - 0.015, x + 0.015, 0.21, z + 0.015, g, null, 2);
+      BOX(m, 0.12, 0.3, -0.03, 0.18, 0.44, 0.03, g, null, 2); BOX(m, 0.15, 0.42, -0.04, 0.26, 0.48, 0.04, g, null, 2);
+      for (const z of [-0.03, 0.03]) { BOX(m, 0.15, 0.48, z - 0.006, 0.17, 0.58, z + 0.006, g, null, 2); BOX(m, 0.12, 0.55, z - 0.006, 0.2, 0.565, z + 0.006, g, null, 2); }
+      BALL(m, 0.27, 0.45, 0, 0.022, '#e8384a', '#ff5a6a', 5); m.lamp = [0, 0.3, 0];
+      break;
+    }
+    case 'xarch': {
+      for (const x of [-0.38, 0.38]) BOX(m, x - 0.03, 0, -0.03, x + 0.03, 0.42, 0.03, '#f4efe6');
+      const cols = ['#ff5a6a', '#ffd23f', '#7ad7ff', '#8bd06a'], k0 = m.f.length;
+      for (let k = 0; k <= 12; k++) { const a = k / 12 * Math.PI; BALL(m, -Math.cos(a) * 0.38, 0.42 + Math.sin(a) * 0.26, 0, 0.032, cols[k % 4], cols[k % 4], 5); }
+      for (let k = 0; k < 7; k++) BALL(m, -0.38, 0.06 + k * 0.055, 0.035, 0.02, cols[k % 4], cols[k % 4], 4), BALL(m, 0.38, 0.06 + k * 0.055, 0.035, 0.02, cols[(k + 2) % 4], cols[(k + 2) % 4], 4);
+      for (let k = k0; k < m.f.length; k++) m.f[k].em = 2; m.lamp = [0, 0.6, 0];
+      break;
+    }
+    case 'xstar': {
+      PRISM(m, 0, 0, 0.022, 0, 0.9, 6, '#f4efe6'); PRISM(m, 0, 0, 0.08, 0, 0.05, 6, '#c4baa9', '#d9d1c3');
+      const cy = 1.02, pts = []; for (let k = 0; k < 10; k++) { const a = k / 10 * TAU - Math.PI / 2, r = k % 2 ? 0.07 : 0.17; pts.push([Math.cos(a) * r, cy - Math.sin(a) * r]); }
+      for (let k = 0; k < 10; k++) { const a = pts[k], b2 = pts[(k + 1) % 10]; F(m, [[0, cy, 0.02], [a[0], a[1], 0], [b2[0], b2[1], 0]], '#ffd23f', [0, cy, -1], 2); F(m, [[0, cy, -0.02], [b2[0], b2[1], 0], [a[0], a[1], 0]], '#ffd23f', [0, cy, 1], 2); }
+      m.lamp = [0, cy, 0];
+      break;
+    }
+    case 'chalet': {
+      BOX(m, -0.36, 0, -0.34, 0.36, 0.36, 0.2, '#a0704a'); BANDS(m, -0.36, 0.36, -0.34, 0.2, [0.08, 0.16, 0.24], 0.012, '#7a5232');
+      GABLE(m, -0.42, 0.42, -0.42, 0.28, 0.36, 0.6, '#f4f7fa', '#a0704a');
+      BOX(m, -0.3, 0.14, 0.2, 0.3, 0.18, 0.3, '#7a5232', '#c49a64'); LAYER = 1; QUADN(m, 0, 0.26, 0.202, 0, 1, 0.24, 0.08, '#2d1f16'); LAYER = 0;
+      for (const [x, c] of [[-0.18, '#c0392b'], [0.0, '#e8c25a'], [0.18, '#c0392b']]) BALL(m, x, 0.2, 0.25, 0.025, c, c, 5);
+      const cols = ['#ff5a6a', '#ffd23f', '#7ad7ff', '#8bd06a'], k0 = m.f.length; for (let k = 0; k < 9; k++) BALL(m, -0.4 + k * 0.1, 0.345, 0.29, 0.016, cols[k % 4], cols[k % 4], 4);
+      for (let k = k0; k < m.f.length; k++) m.f[k].em = 2; m.smoke = [0.25, 0.7, -0.1]; BOX(m, 0.22, 0.5, -0.14, 0.28, 0.66, -0.08, '#8a5a3c');
+      break;
+    }
+    case 'sleigh': {
+      for (const z of [-0.14, 0.14]) { BOX(m, -0.32, 0.0, z - 0.012, 0.28, 0.02, z + 0.012, '#e8c25a'); BOX(m, 0.28, 0.0, z - 0.012, 0.34, 0.1, z + 0.012, '#e8c25a'); BOX(m, -0.2, 0.02, z - 0.01, -0.18, 0.08, z + 0.01, '#e8c25a'); BOX(m, 0.12, 0.02, z - 0.01, 0.14, 0.08, z + 0.01, '#e8c25a'); }
+      BOX(m, -0.28, 0.08, -0.15, 0.2, 0.22, 0.15, '#c0392b'); BOX(m, -0.3, 0.08, -0.15, -0.2, 0.34, 0.15, '#c0392b', '#a8302a'); BOX(m, 0.14, 0.08, -0.15, 0.26, 0.17, 0.15, '#c0392b');
+      BOX(m, -0.2, 0.2, -0.12, 0.1, 0.24, 0.12, '#7a2a24'); BALL(m, -0.06, 0.34, 0, 0.12, '#8a5a32', '#a0704a', 6);
+      for (const [x, z, c] of [[0.02, 0.06, '#3f8a5a'], [-0.1, -0.07, '#4f7fbf']]) BOX(m, x - 0.04, 0.24, z - 0.04, x + 0.04, 0.32, z + 0.04, c);
+      LAYER = 1; for (const z of [-0.152, 0.152]) QUADN(m, -0.04, 0.15, z, 0, Math.sign(z), 0.2, 0.012, '#e8c25a'); LAYER = 0;
+      break;
+    }
     case 'museum': {
       BOX(m, -0.47, 0, -0.46, 0.47, 0.06, 0.36, '#d9d1c3', '#e6dfd3');
       BOX(m, -0.32, 0, 0.36, 0.32, 0.03, 0.46, '#e6dfd3', '#efe9df');
@@ -1676,6 +1802,7 @@ function setEnv(h, wet) {
 let CUR_SNOW = 0;
 function shade(col, n, em, sn) {
   if (sn && CUR_SNOW > 0) { const k = CUR_SNOW * 0.62; col = [lerp(col[0], 240, k), lerp(col[1], 245, k), lerp(col[2], 252, k)]; }
+  if (em === 2) { const b = ENV.amb + ENV.dif * Math.max(0, n[0] * ENV.L[0] + n[1] * ENV.L[1] + n[2] * ENV.L[2]), T = ENV.T, k = ENV.night; return 'rgb(' + (lerp(clamp(col[0] * b * T[0], 0, 255), Math.min(255, col[0] * 1.15 + 20), k) | 0) + ',' + (lerp(clamp(col[1] * b * T[1], 0, 255), Math.min(255, col[1] * 1.15 + 20), k) | 0) + ',' + (lerp(clamp(col[2] * b * T[2], 0, 255), Math.min(255, col[2] * 1.15 + 20), k) | 0) + ')'; }
   if (em) { const k = ENV.night; return 'rgb(' + (lerp(150, 255, k) | 0) + ',' + (lerp(172, 210, k) | 0) + ',' + (lerp(190, 125, k) | 0) + ')'; }
   const b = ENV.amb + ENV.dif * Math.max(0, n[0] * ENV.L[0] + n[1] * ENV.L[1] + n[2] * ENV.L[2]), T = ENV.T;
   return 'rgb(' + (clamp(col[0] * b * T[0], 0, 255) | 0) + ',' + (clamp(col[1] * b * T[1], 0, 255) | 0) + ',' + (clamp(col[2] * b * T[2], 0, 255) | 0) + ')';
@@ -2099,6 +2226,8 @@ function render() {
   if (WX === 'rain') { c.strokeStyle = 'rgba(220,235,255,0.45)'; c.lineWidth = 1; c.beginPath(); for (const r of drops) { c.moveTo(r[0], r[1]); c.lineTo(r[0] - 3, r[1] + 12); } c.stroke(); }
   if (WX === 'snow') { c.fillStyle = 'rgba(255,255,255,0.92)'; c.beginPath(); for (const r of drops) { c.moveTo(r[0] + r[2], r[1]); c.arc(r[0], r[1], r[2], 0, TAU); } c.fill(); }
   drawAurora(c, w, h, time);
+  drawSanta(c, w, h, time, night);
+  { const d = realNow(); if (((d.getMonth() === 11 && d.getDate() === 31) || (d.getMonth() === 0 && d.getDate() === 1)) && night > 0.6 && Math.random() < 0.04 && fw.length < 120) fw.push({ r: 1, x: C + rand(-3, 3), y: 0.6, z: C + rand(-3, 3), vx: 0, vy: rand(6, 8), vz: 0, t: 0, life: rand(1, 1.3), col: pick(['#ff5a6a', '#ffd23f', '#7ad7ff', '#b8ff7a', '#ffffff']) }); }
   drawGrade(c, w, h, night);
   if (photo || zen) return;
   c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -2217,7 +2346,7 @@ function drawPaths(c) {
   c.fill();
 }
 function faceCenter(i, j) { const dx = C - (i + 0.5), dz = C - (j + 0.5); if (Math.abs(dx) > Math.abs(dz)) return dx > 0 ? 3 : 1; return dz > 0 ? 0 : 2; }
-function lockReason(t) { const T = TYPES[t]; if (!T) return ''; if (T.shop && !W.unlock.includes(t)) return 'marchand'; if (T.pop && W.v.length < T.pop) return T.pop + ' hab.'; return ''; }
+function lockReason(t) { const T = TYPES[t]; if (!T) return ''; if (T.shop && !W.unlock.includes(t)) return 'marchand'; if (T.advent && !W.unlock.includes(t)) return 'calendrier'; if (T.pop && W.v.length < T.pop) return T.pop + ' hab.'; return ''; }
 const costOf = (T) => (T === TYPES.lumber && W && !W.b.some((b) => b.t === 'lumber') ? { w: 0, s: 0, c: 0 } : { w: T.w || 0, s: T.s || 0, c: T.c || 0 });
 const afford = (g) => Object.keys(g).every((k) => !RES[k] || !g[k] || W[RES[k]] >= g[k]);
 const pay = (g, sign) => { for (const k of Object.keys(g)) if (RES[k] && g[k]) W[RES[k]] -= g[k] * (sign || 1); };
@@ -2880,6 +3009,116 @@ $('#mailList').addEventListener('click', (e) => {
   if (b.dataset.m === 'back') { mailOpen = 0; Snd.tap(); renderMail(); }
   else if (b.dataset.m === 'take') { const m = W.mail.find((x) => x.id === mailOpen); if (m && m.gift && !m.took) { m.took = true; takeGift(m.gift); Snd.win(); if (!m.gift.r) toast('🎁 Merci ' + m.from + ' ! +' + giftTxt(m.gift)); save(); renderMail(); } }
 });
+/* ---------- calendrier de l'Avent (vraie date) ---------- */
+const realNow = () => (window.__FAKE_DATE ? new Date(window.__FAKE_DATE) : new Date());
+function advState() { const d = realNow(), y = d.getFullYear(), dec = d.getMonth() === 11; if (!W.advent || W.advent.y !== y) W.advent = { y, open: [] }; return { dec, day: d.getDate(), y }; }
+const advAvail = () => { if (!W || VISIT) return false; const A = advState(); if (!A.dec) return false; for (let d = 1; d <= Math.min(24, A.day); d++) if (!W.advent.open.includes(d)) return true; return false; };
+function advTxt(g) { if (g.u) return '🎄 ' + TYPES[g.u].name; if (g.r) { const r = recipeOf(g.r); return r[2] + ' recette : ' + r[1]; } if (g.x) return g.x === 'pearl' ? '🦪 Perle' : g.x === 'seed' ? '🌱 Graine exotique' : g.x === 'fossil' ? '🦴 Fossile' : '🗝️ Trésor'; if (g.i) return ING[g.i][1] + ' ' + g.n + ' ' + ING[g.i][0].toLowerCase(); return [g.w ? '🪵 ' + g.w : '', g.s ? '🪨 ' + g.s : '', g.f ? '🧺 ' + g.f : '', g.c ? '🪙 ' + g.c : ''].filter(Boolean).join(' '); }
+const advEm = (L) => { const g = L[0]; return g.u ? '🎁' : g.r ? recipeOf(g.r)[2] : g.x ? (g.x === 'pearl' ? '🦪' : g.x === 'seed' ? '🌱' : g.x === 'fossil' ? '🦴' : '🗝️') : g.i ? ING[g.i][1] : g.c ? '🪙' : g.f ? '🧺' : '🪵'; };
+function openAdvent() { renderAdvent(); $('#advent').classList.add('show'); }
+function renderAdvent() {
+  const A = advState(), op = W.advent.open;
+  $('#advSub').textContent = A.dec ? (A.day <= 24 ? 'Une case par jour jusqu’au 24 décembre. Tu as oublié un jour ? Tu peux l’ouvrir en retard !' : 'Joyeuses fêtes ! Le calendrier est terminé pour cette année.') : 'Le calendrier s’ouvre le 1er décembre. Reviens à ce moment-là !';
+  $('#advGrid').innerHTML = ADVENT.map((L, k) => { const d = k + 1, isOpen = op.includes(d), can = A.dec && d <= A.day && !isOpen;
+    if (isOpen) return '<button class="adv open" disabled><b>' + advEm(L) + '</b><small>' + escH(advTxt(L[0])).replace(/^\S+ /, '') + '</small></button>';
+    return '<button class="adv c' + (k % 4) + (can ? ' now' : ' fut') + '" data-ad="' + d + '"' + (can ? '' : ' disabled') + '>' + d + (can ? '' : '<small style="color:#fff">🔒</small>') + '</button>'; }).join('');
+}
+$('#advGrid').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-ad]'); if (!b || b.disabled) return; Snd.init(); const d = +b.dataset.ad, A = advState(); if (!A.dec || d > A.day || W.advent.open.includes(d)) return;
+  W.advent.open.push(d); const got = [];
+  for (const g of ADVENT[d - 1]) {
+    if (g.u) { if (!W.unlock.includes(g.u)) W.unlock.push(g.u); got.push(advTxt(g) + ' (onglet Déco)'); }
+    else if (g.r) { if (!learnRecipe(g.r)) { W.coin += 8; got.push('🪙 8 pièces (recette déjà connue)'); } else got.push(advTxt(g)); }
+    else if (g.x) { const id = g.x === 'pearl' ? 'perle' : rollFind(g.x); addFind(id); const f = findOf(id); got.push(f[2] + ' ' + f[1]); }
+    else { takeGift(g); got.push(advTxt(g)); }
+  }
+  toast('🎄 ' + d + ' décembre : ' + got.join(', ') + ' !'); Snd.win(); for (let q = 0; q < 5; q++) fw.push({ r: 1, x: C + rand(-2, 2), y: 0.6, z: C + rand(-2, 2), vx: 0, vy: rand(6, 7), vz: 0, t: -q * 0.25, life: rand(1, 1.2), col: pick(['#ff5a6a', '#ffd23f', '#8bd06a', '#ffffff']) });
+  if (d === 24) { logE('Le Père Noël a déposé son traîneau sur l’île !'); setTimeout(() => toast('🎅 Ho ho ho ! Ce soir, regarde le ciel de ton île…'), 1800); }
+  checkTrophies(); refreshTools(); save(); renderAdvent();
+});
+function drawSanta(c, w, h, time, night) {
+  const d = realNow(), ok = d.getMonth() === 11 && (d.getDate() === 24 || d.getDate() === 25); if (!ok || night < 0.5) return;
+  const per = 38, t = (time % per) / per; if (t > 0.45) return; const k = t / 0.45, x = w * (1.15 - k * 1.4), y = h * (0.12 + 0.05 * Math.sin(k * 6));
+  c.save(); c.globalAlpha = Math.min(1, night * 1.5); c.font = Math.round(Math.min(34, w * 0.07)) + 'px sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('🦌🦌🛷', x, y);
+  c.fillStyle = 'rgba(255,240,180,0.9)'; for (let n = 0; n < 14; n++) { const tx = x + w * 0.18 + n * 9, ty = y + Math.sin(n + time * 6) * 5; c.globalAlpha = (1 - n / 14) * 0.9; c.beginPath(); c.arc(tx, ty, 2 - n * 0.1, 0, TAU); c.fill(); }
+  c.restore();
+}
+/* ---------- amis (appli) ---------- */
+let VISIT = null; const FR = { ready: false, err: '', inbox: [], loading: false, pubT: 0, giftFor: '' };
+function frCode() { if (META.code) return META.code; const u = (window.LUMENF && window.LUMENF.uid) || ''; if (!u) return ''; let h1 = 2166136261, h2 = 5381; for (const ch of u) { h1 = Math.imul(h1 ^ ch.charCodeAt(0), 16777619) >>> 0; h2 = ((h2 * 33) ^ ch.charCodeAt(0)) >>> 0; } const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let x = h1, y = h2, out = ''; for (let k = 0; k < 6; k++) { out += A[(k < 3 ? x : y) % 32]; if (k < 3) x = Math.floor(x / 32); else y = Math.floor(y / 32); } META.code = out; saveMeta(); return out; }
+const frPseudo = () => META.pseudo || (W && W.me && W.me.name) || 'Joueur';
+const dayKey = () => { const d = realNow(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+async function frDb() { if (!IS_APP || !window.claude) return null; try { return await window.claude.use('db'); } catch (e) { return null; } }
+async function pubProfile(force) {
+  if (!IS_APP || VISIT || !W || !curId) return; if (!force && Date.now() - FR.pubT < 180000) return; FR.pubT = Date.now();
+  const db = await frDb(), code = frCode(); if (!db || !code) return;
+  let raw = null; try { raw = localStorage.getItem(slotKey(curId)); } catch (e) {} if (!raw) return;
+  try { const z = b64u(await gzTxt(raw)); await db.doc('lumen_pub/' + code).set({ code, uid: window.LUMENF.uid || '', pseudo: frPseudo().slice(0, 20), isle: (W.name || 'Mon île').slice(0, 30), day: W.day, pop: W.v.length, sea: SEA, troph: (W.troph || []).length, me: { shirt: W.me.shirt, hair: W.me.hair, skin: W.me.skin }, z, t: Date.now() }); FR.err = ''; }
+  catch (e) { FR.err = (e && e.code) || 'err'; console.warn('lumen pub', e); }
+}
+async function frFetch(code) { const db = await frDb(); if (!db) return null; const s2 = await db.doc('lumen_pub/' + code).get(); return s2.exists ? s2.data() : null; }
+async function frInbox() { const db = await frDb(), code = frCode(); if (!db || !code || !db.collection) return []; try { const q = await db.collection('lumen_gifts').where('to', '==', code).get(); const seen = META.seenG || []; return q.docs.map((d) => Object.assign({ id: d.id }, d.data())).filter((g) => !seen.includes(g.id)).sort((a, b) => (b.t || 0) - (a.t || 0)).slice(0, 20); } catch (e) { FR.err = (e && e.code) || 'err'; return []; } }
+async function openFriends() { $('#friends').classList.add('show'); FR.loading = true; renderFriends(); if (IS_APP) { await pubProfile(true); FR.inbox = await frInbox(); for (const f of META.friends || []) { try { const d = await frFetch(f.code); if (d) Object.assign(f, { pseudo: d.pseudo, isle: d.isle, day: d.day, pop: d.pop, me: d.me }); } catch (e) {} } saveMeta(); } FR.loading = false; renderFriends(); }
+function renderFriends() {
+  const B2 = $('#frBody');
+  if (!IS_APP) { B2.innerHTML = '<div class="jl">👫 Les amis, c’est dans l’appli Lumen ! Installe-la (☰ → Mes îles → 📲 Installer l’appli), puis envoie ton code ami à tes potes.</div>'; return; }
+  const code = frCode(); if (!code) { B2.innerHTML = '<div class="jl">Connexion au serveur… (il faut internet)</div>'; return; }
+  const sent = META.sentG || {}, dk = dayKey(), L = [];
+  L.push('<div class="frcode"><small>Ton code ami</small><b>' + code + '</b><div class="two" style="margin-top:8px"><button class="big alt" data-fr="copy">📋 Copier</button><button class="big" data-fr="share">📤 Envoyer</button></div></div>');
+  if (FR.err && /denied|not_granted|permission/i.test(FR.err)) L.push('<div class="jl">⚠️ Le serveur refuse l’accès aux amis pour l’instant (règles Firebase à mettre à jour).</div>');
+  L.push('<div class="lab" style="text-align:left">Ton pseudo</div><div class="frin"><input id="frPseudo" maxlength="20" value="' + escH(frPseudo()) + '" aria-label="Ton pseudo"><button class="sbuy" data-fr="pseudo">OK</button></div>');
+  L.push('<div class="lab" style="text-align:left">Ajouter un ami</div><div class="frin"><input id="frAdd" maxlength="8" placeholder="Code ami (ex : K7M2QX)" autocapitalize="characters" aria-label="Code ami"><button class="sbuy" data-fr="add">Ajouter</button></div>');
+  if (FR.inbox.length) { L.push('<div class="lab" style="text-align:left">📬 Reçu de tes amis</div><div class="list">' + FR.inbox.map((g) => '<div class="frrow"><span class="av" style="background:#ffe2e8">' + (g.kind === 'like' ? '❤️' : '🎁') + '</span><div><b>' + escH(g.pseudo || '?') + '</b><small>' + (g.kind === 'like' ? 'a aimé ton île !' : 't’envoie ' + escH(frGiftTxt(g.g))) + '</small></div><div class="bt"><button class="v" data-fg="' + escH(g.id) + '">' + (g.kind === 'like' ? 'Merci' : 'Prendre') + '</button></div></div>').join('') + '</div>'); }
+  const F2 = META.friends || [];
+  L.push('<div class="lab" style="text-align:left;margin-top:8px">Mes amis (' + F2.length + ')</div>');
+  L.push(F2.length ? '<div class="list">' + F2.map((f) => { const lk = sent[f.code + 'L'] === dk, gf = sent[f.code + 'G'] === dk; return '<div class="frrow"><span class="av" style="background:' + escH((f.me && f.me.shirt) || '#ffd8b8') + '">🧑</span><div><b>' + escH(f.pseudo || f.code) + '</b><small>' + (f.isle ? escH(f.isle) + ' · jour ' + f.day + ' · ' + f.pop + ' hab.' : 'code ' + f.code) + '</small></div><div class="bt"><button class="v" data-fv="' + f.code + '">Visiter</button><button data-fl="' + f.code + '"' + (lk ? ' disabled' : '') + ' aria-label="J’aime">❤️</button><button data-fgi="' + f.code + '"' + (gf ? ' disabled' : '') + ' aria-label="Colis">🎁</button></div>' + (FR.giftFor === f.code ? '<div class="frgift">' + FR_GIFTS.map((g, k) => '<button data-fsend="' + f.code + '" data-k="' + k + '">' + frGiftTxt(g) + '</button>').join('') + '<button data-fdel="' + f.code + '" style="background:#f6e0dc">Retirer l’ami</button></div>' : '') + '</div>'; }).join('') + '</div>' : '<div class="jl">' + (FR.loading ? 'Chargement…' : 'Pas encore d’amis. Envoie ton code à tes potes, ou ajoute le leur ci-dessus !') + '</div>');
+  B2.innerHTML = L.join('');
+  for (const i of B2.querySelectorAll('input')) i.addEventListener('keydown', (e) => e.stopPropagation());
+}
+const FR_GIFTS = [{ c: 10 }, { i: 'oeufs', n: 3 }, { i: 'farine', n: 3 }, { i: 'lait', n: 2 }, { i: 'miel', n: 1 }, { w: 10 }];
+function frGiftTxt(g) { if (!g) return 'un colis'; if (g.i) return g.n + ' ' + ING[g.i][1]; if (g.c) return g.c + ' 🪙'; if (g.w) return g.w + ' 🪵'; return 'un colis'; }
+function canSend(g) { if (g.i) return (W.pantry[g.i] || 0) >= g.n; if (g.c) return W.coin >= g.c; if (g.w) return W.wood >= g.w; return false; }
+async function frSend(code, kind, g) {
+  const db = await frDb(), me = frCode(); if (!db || !me) { toast('Pas de connexion.'); return false; }
+  const dk = dayKey(); try { await db.doc('lumen_gifts/' + code + '~' + me + '~' + dk + '~' + kind).set({ to: code, from: me, pseudo: frPseudo().slice(0, 20), kind, g: g || null, t: Date.now() }); } catch (e) { FR.err = (e && e.code) || 'err'; toast('Envoi impossible pour le moment.'); Snd.no(); return false; }
+  META.sentG = META.sentG || {}; META.sentG[code + (kind === 'like' ? 'L' : 'G')] = dk; saveMeta(); return true;
+}
+$('#frBody').addEventListener('click', async (e) => {
+  const t = e.target.closest('button'); if (!t) return; Snd.init(); const d = t.dataset;
+  if (d.fr === 'copy') { const c = frCode(); try { await navigator.clipboard.writeText(c); toast('📋 Code copié : ' + c); } catch (er) { toast('Ton code : ' + c); } return; }
+  if (d.fr === 'share') { const c = frCode(), url = APP_URL + '#ami=' + c, txt = 'Viens visiter mon île sur Lumen ! Mon code ami : ' + c; try { if (navigator.share) await navigator.share({ title: 'Lumen', text: txt, url }); else { await navigator.clipboard.writeText(txt + ' ' + url); toast('📋 Lien copié, colle-le à tes potes !'); } } catch (er) {} return; }
+  if (d.fr === 'pseudo') { const v = $('#frPseudo').value.trim().slice(0, 20); if (v) { META.pseudo = v; saveMeta(); Cloud.dirty(curId); toast('Pseudo enregistré : ' + v); pubProfile(true); } return; }
+  if (d.fr === 'add') { const c = $('#frAdd').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); await frAdd(c); return; }
+  if (d.fg) { const g = FR.inbox.find((x) => x.id === d.fg); if (!g) return; if (g.kind === 'gift' && g.g) { takeGift(g.g); toast('🎁 Merci ' + (g.pseudo || '') + ' ! +' + frGiftTxt(g.g)); } else toast('❤️ ' + (g.pseudo || 'Ton ami') + ' aime ton île !'); META.seenG = (META.seenG || []).concat(g.id).slice(-300); saveMeta(); FR.inbox = FR.inbox.filter((x) => x !== g); Snd.win(); save(); renderFriends(); return; }
+  if (d.fv) { $('#friends').classList.remove('show'); visitFriend(d.fv); return; }
+  if (d.fl) { t.disabled = true; if (await frSend(d.fl, 'like')) { toast('❤️ Tu as aimé l’île de ton ami !'); Snd.win(); } renderFriends(); return; }
+  if (d.fgi) { FR.giftFor = FR.giftFor === d.fgi ? '' : d.fgi; renderFriends(); return; }
+  if (d.fsend) { const g = FR_GIFTS[+d.k]; if (!canSend(g)) { toast('Tu n’en as pas assez.'); Snd.no(); return; } if (await frSend(d.fsend, 'gift', g)) { if (g.i) W.pantry[g.i] -= g.n; else pay(g); toast('🎁 Colis envoyé : ' + frGiftTxt(g) + ' !'); Snd.win(); FR.giftFor = ''; save(); } renderFriends(); return; }
+  if (d.fdel) { META.friends = (META.friends || []).filter((f) => f.code !== d.fdel); META.delF = (META.delF || []).concat(d.fdel).slice(-100); saveMeta(); Cloud.dirty(curId); FR.giftFor = ''; toast('Ami retiré.'); renderFriends(); }
+});
+async function frAdd(c) {
+  if (!c || c.length < 5) { toast('Écris le code ami (6 lettres ou chiffres).'); return; }
+  if (c === frCode()) { toast('C’est ton propre code 😄'); return; }
+  if ((META.friends || []).some((f) => f.code === c)) { toast('Cet ami est déjà dans ta liste.'); return; }
+  let d = null; try { d = await frFetch(c); } catch (e) { FR.err = (e && e.code) || 'err'; }
+  if (!d) { toast('Aucun joueur avec ce code (il doit avoir ouvert ses amis au moins une fois).'); Snd.no(); return; }
+  META.friends = (META.friends || []).concat({ code: c, pseudo: d.pseudo, isle: d.isle, day: d.day, pop: d.pop, me: d.me }); META.delF = (META.delF || []).filter((x) => x !== c); saveMeta(); Cloud.dirty(curId); toast('👫 ' + d.pseudo + ' est maintenant ton ami !'); Snd.win(); renderFriends();
+}
+async function visitFriend(code) {
+  let d = null; try { d = await frFetch(code); } catch (e) {} if (!d || !d.z) { toast('Impossible d’ouvrir cette île pour le moment.'); return; }
+  let data = null; try { data = JSON.parse(await ungzTxt(unb64u(d.z))); } catch (e) {} if (!data || typeof data.seed !== 'number') { toast('Cette île n’a pas pu être chargée.'); return; }
+  if (W && curId) { saveThumb(); save(); }
+  const home = curId; VISIT = { code, pseudo: d.pseudo || code, home };
+  if (!load(data)) { VISIT = null; const d0 = store.get(slotKey(home), null); if (d0) load(d0); return; }
+  resetRuntime(); closeSheet(); hideQuick(); setTool('look'); document.body.classList.add('visiting'); $('#menu').hidden = true;
+  { const isle = data.name || 'Île'; $('#visitT').textContent = '🏝️ ' + (isle.includes(VISIT.pseudo) ? isle : isle + ' · chez ' + VISIT.pseudo); } $('#visitLike').disabled = (META.sentG || {})[code + 'L'] === dayKey();
+  cam.x = C; cam.z = C; Snd.horn && Snd.horn();
+}
+function endVisit() {
+  if (!VISIT) return; const home = VISIT.home; VISIT = null; document.body.classList.remove('visiting');
+  const d0 = store.get(slotKey(home), null); if (d0 && load(d0)) { curId = home; W.stats.visitsF = (W.stats.visitsF || 0) + 1; resetRuntime(); refreshTools(); checkTrophies(); save(); }
+  toast('🏠 De retour sur ton île !');
+}
 /* ---------- trouvailles, collections ---------- */
 const findOf = (id) => FINDS.find((f) => f[0] === id);
 function addFind(id, n) { W.finds[id] = (W.finds[id] || 0) + (n || 1); }
@@ -3084,7 +3323,7 @@ function offlineGain(ms) {
   return { g, ing, mins };
 }
 function applyOffline() {
-  if (!W) return; const now = Date.now();
+  if (!W || VISIT) return; const now = Date.now();
   if (!W.seen) { W.seen = now; return; }
   const ms = now - W.seen; W.seen = now; if (ms < 60000) return;
   const r = offlineGain(ms); if (!r) return;
@@ -3122,7 +3361,7 @@ function renderCook() {
   $('#dishList').innerHTML = ds.length ? '<span style="background:none;padding-left:0">Plats prêts :</span>' + ds.map((r) => '<span>' + r[2] + ' ×' + W.dishes[r[0]] + '</span>').join('') : '<span style="background:none;padding-left:0;font-weight:600;color:#7a6f80">Aucun plat prêt : le café sert juste du café (1 pièce).</span>';
   $('#cookList').innerHTML = RECIPES.map((r) => {
     const known = W.recipes.includes(r[0]);
-    if (!known) return '<div class="rrow lock"><span class="em">❔</span><div><b>Recette secrète</b><small>' + (r[5] === 2 ? 'Récompense d’un événement de saison' : 'Un habitant te l’enverra peut-être par courrier') + '</small></div><span></span></div>';
+    if (!known) return '<div class="rrow lock"><span class="em">❔</span><div><b>Recette secrète</b><small>' + (r[5] === 3 ? 'Cadeau du calendrier de l’Avent' : r[5] === 2 ? 'Récompense d’un événement de saison' : 'Un habitant te l’enverra peut-être par courrier') + '</small></div><span></span></div>';
     const need = Object.keys(r[3]).map((k) => { const ok = (W.pantry[k] || 0) >= r[3][k]; return (ok ? '' : '<i>') + ING[k][1] + ' ' + r[3][k] + (ok ? '' : '</i>'); }).join(' · ');
     return '<div class="rrow"><span class="em">' + r[2] + '</span><div><b>' + r[1] + '</b><small>' + need + ' · se vend ' + r[4] + ' pièces</small></div><button class="sbuy" data-ck="' + r[0] + '"' + (canCook(r) ? '' : ' disabled') + '>Cuisiner</button></div>';
   }).join('');
@@ -3354,7 +3593,7 @@ function defaults(d) {
   for (const v of d.v || []) { if (v.bday === undefined) v.bday = 1 + ((v.id * 7) % 16); if (!v.fav) v.fav = GIFTS[(v.id * 5) % GIFTS.length][0]; if (v.hearts === undefined) v.hearts = 0; if (v.perso === undefined) v.perso = (v.id * 3) % PERSOS.length; if (!v.favDish) v.favDish = RECIPES[(v.id * 5) % RECIPES.length][0]; }
   d.paths = d.paths || [];
   d.size = d.size || 0; d.pets = d.pets || []; d.rel = d.rel || {}; d.log = d.log || []; d.unlock = d.unlock || []; if (d.m === undefined) d.m = null;
-  d.stone = d.stone === undefined ? 10 : d.stone; d.coin = d.coin === undefined ? 12 : d.coin; d.quests = d.quests || []; d.fish = d.fish || {}; d.troph = d.troph || []; d.stats = Object.assign({ births: 0, fests: 0, buys: 0, quests: 0, visits: 0, wishes: 0, bdays: 0, eggs: 0, contests: 0, letters: 0, cooked: 0, sold: 0, goals: 0, events: 0, trains: 0, dives: 0, trips: 0, auroras: 0 }, d.stats || {}); d.islet = !!d.islet; if (d.vis === undefined) d.vis = null;
+  d.stone = d.stone === undefined ? 10 : d.stone; d.coin = d.coin === undefined ? 12 : d.coin; d.quests = d.quests || []; d.fish = d.fish || {}; d.troph = d.troph || []; d.stats = Object.assign({ births: 0, fests: 0, buys: 0, quests: 0, visits: 0, wishes: 0, bdays: 0, eggs: 0, contests: 0, letters: 0, cooked: 0, sold: 0, goals: 0, events: 0, trains: 0, dives: 0, trips: 0, auroras: 0, visitsF: 0 }, d.stats || {}); d.islet = !!d.islet; if (d.vis === undefined) d.vis = null;
 }
 function newWorld() {
   W = { ver: 3, seed: (Math.random() * 1e9) | 0, b: [], v: [], nextId: 1, wood: 24, food: 18, day: 1, hour: 7.6, rainS: -1, rainE: -1, hungry: false };
@@ -3392,6 +3631,7 @@ const metaOf = (id) => META.list.find((e) => e.id === id);
 function saveMeta() { store.set('lumen_islands', META); }
 function save() {
   if (!W || !curId) return true;
+  if (VISIT) return true;
   W.seen = Date.now(); W.paths = Array.from(PATHS); W.streams = Array.from(STREAMS);
   const ok = store.set(slotKey(curId), W), e = metaOf(curId);
   if (e) { e.day = W.day; e.pop = W.v.length; e.name = W.name || e.name; e.saved = Date.now(); }
@@ -3508,6 +3748,7 @@ const Cloud = (() => {
     const ms = await retry(() => metaRef().get()), cm = ms.exists ? ms.data() : null;
     if (!cm || !Array.isArray(cm.list)) { for (const e of META.list) dirtySet.add(e.id); return; }
     const del = new Set([...(cm.del || []), ...(META.del || [])]); META.del = [...del].slice(-200);
+    { const dF = new Set([...(cm.delF || []), ...(META.delF || [])]); const fm = new Map(); for (const f of [...(cm.friends || []), ...(META.friends || [])]) if (f && f.code && !dF.has(f.code)) fm.set(f.code, Object.assign(fm.get(f.code) || {}, f)); META.friends = [...fm.values()]; META.delF = [...dF].slice(-100); if (cm.code && !META.code) META.code = cm.code; if (cm.pseudo && !META.pseudo) META.pseudo = cm.pseudo; }
     const inCloud = new Map(cm.list.map((e) => [e.id, e])), got = [];
     for (const ce of cm.list) {
       if (del.has(ce.id) || !ce.id) continue;
@@ -3556,7 +3797,7 @@ const Cloud = (() => {
         await retry(() => isleRef(id).set(body));
       }
       for (const id of [...gone]) { gone.delete(id); try { await retry(() => isleRef(id).delete()); } catch (er) {} }
-      const cmeta = { cur: META.cur || curId || '', list: META.list.map((e) => ({ id: e.id, name: e.name || '', day: e.day || 1, pop: e.pop || 0, saved: e.saved || 0 })), del: (META.del || []).slice(-200), t: Date.now() };
+      const cmeta = { friends: (META.friends || []).map((f) => ({ code: f.code, pseudo: f.pseudo || '' })), delF: (META.delF || []).slice(-100), code: META.code || '', pseudo: META.pseudo || '', cur: META.cur || curId || '', list: META.list.map((e) => ({ id: e.id, name: e.name || '', day: e.day || 1, pop: e.pop || 0, saved: e.saved || 0 })), del: (META.del || []).slice(-200), t: Date.now() };
       await retry(() => metaRef().set(cmeta));
       lastOk = Date.now(); if (state !== 'on') { state = 'on'; } status();
     } catch (e) {
@@ -3568,7 +3809,7 @@ const Cloud = (() => {
   }
   return {
     init, status, flush,
-    async restart() { ready = false; db = null; uid = null; state = 'wait'; status(); await init(); renderAcct(); },
+    async restart() { ready = false; db = null; uid = null; state = 'wait'; status(); await init(); renderAcct(); pubProfile(true); },
     dirty(id) { if (!id) return; dirtySet.add(id); if (ready) flush(); },
     removed(id) { dirtySet.delete(id); gone.add(id); if (ready) flush(true); },
     async syncNow() { if (!ready || !db) { status(); return false; } try { await pull(false); state = 'on'; } catch (e) { state = 'err'; } if (W && curId) dirtySet.add(curId); await flush(true); status(); return state === 'on'; },
@@ -3685,6 +3926,7 @@ function toolClick(t) {
     $('#hint').textContent = (t === 'expand' ? 'Agrandir l’île' : 'Construire le pont vers l’île aux Mouettes') + ' coûte ' + costTxt(c) + '. Touche encore pour confirmer.'; return;
   }
   const lr = lockReason(t);
+  if (lr === 'calendrier') { toast('🎄 Se débloque dans le calendrier de l’Avent (☰ → Calendrier de l’Avent).'); return; }
   if (lr === 'marchand') { toast('Ce plan s’achète chez le marchand Bartolo. Son bateau passe tous les 3 jours.'); return; }
   if (lr) { toast(TYPES[t].name + ' : il faut ' + TYPES[t].pop + ' habitants sur l’île.'); return; }
   setTool(t);
@@ -3720,7 +3962,8 @@ function refreshTools() {
     if (b.dataset.k !== html) { b.dataset.k = html; sm.innerHTML = html; }
   }
 }
-function toast(msg) { const box = $('#toasts'); for (const t of box.children) if (t.textContent === msg) return; const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; box.appendChild(el); while (box.children.length > 2) box.firstChild.remove(); setTimeout(() => el.remove(), 3600); }
+function toast(msg) {
+  if (VISIT && !/^(🏠|❤️|🎁|Impossible|Cette île|Pas de|Envoi)/.test(msg)) return; const box = $('#toasts'); for (const t of box.children) if (t.textContent === msg) return; const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; box.appendChild(el); while (box.children.length > 2) box.firstChild.remove(); setTimeout(() => el.remove(), 3600); }
 const fmtH = (h) => String(Math.floor(h)).padStart(2, '0') + ':' + String(Math.floor((h % 1) * 6) * 10).padStart(2, '0');
 function activity(v) {
   if (v.asleep) return v.k === 'dinner' ? 'dîne à la maison' : 'dort';
@@ -3870,6 +4113,7 @@ function updateHUD(rdt) {
   $('#shopBtn').hidden = !(W.m && W.m.st === 'dock');
   { const n = W.mail.filter((m) => !m.read).length; $('#mailBadge').hidden = !n; $('#mailBadge').textContent = n; }
   { const n = goalsReady(); $('#goalBadge').hidden = !n; $('#goalBadge').textContent = n; }
+  { const a = advAvail() || (IS_APP && FR.inbox.length > 0); $('#menuBadge').hidden = !a; }
   refreshTools(); if (sheetKind === 'v') updateSheet();
 }
 
@@ -3898,6 +4142,7 @@ function tapVisitor(x, y) {
 }
 function tap(x, y) {
   if (zen) { peekZen(); return; }
+  if (VISIT) { setCam(cam); const v = pickVillager(x, y); if (v) { say(v, pick(['Bienvenue sur notre île !', 'Tu es un ami de ' + VISIT.pseudo + ' ?', 'Bonne visite !', 'Fais comme chez toi !'])); Snd.tap(); } return; }
   if (photo) return;
   setCam(cam);
   const [wx, wz] = unproject(x, y), i = Math.floor(wx), j = Math.floor(wz);
@@ -4053,6 +4298,12 @@ onTap('#collX', () => $('#coll').classList.remove('show'));
 onTap('#albumBtn', () => { $('#menu').hidden = true; openAlbum(); });
 onTap('#zenBtn', () => setZen(true));
 onTap('#zenX', () => setZen(false));
+onTap('#advBtn', () => { $('#menu').hidden = true; openAdvent(); });
+onTap('#advX', () => $('#advent').classList.remove('show'));
+onTap('#friendBtn', () => { $('#menu').hidden = true; openFriends(); });
+onTap('#frX', () => $('#friends').classList.remove('show'));
+onTap('#visitHome', endVisit);
+onTap('#visitLike', async () => { if (!VISIT) return; $('#visitLike').disabled = true; if (await frSend(VISIT.code, 'like')) { toast('❤️ Tu as aimé l’île de ' + VISIT.pseudo + ' !'); Snd.win(); } });
 onTap('#dOk', () => { DV.on = false; $('#dive').classList.remove('show'); logE('Plongée au récif : ' + DV.got.length + ' trouvaille(s).'); checkTrophies(); save(); });
 onTap('#albumBack', () => { albumSel = -1; renderAlbum(); });
 onTap('#albumDel', () => { const A = albumGet(); if (albumSel >= 0) { A.splice(albumSel, 1); store.set('lumen_album', A); toast('Photo supprimée.'); } albumSel = -1; renderAlbum(); });
@@ -4068,7 +4319,7 @@ $('#photoBar').addEventListener('click', (e) => {
 });
 onTap('#newBtn', () => { if (!META.list.length) { createIsland(ISLE_NAMES[0]); $('#start').classList.remove('show'); toast('Bienvenue sur ton île ! Lina et Tom viennent d’arriver.'); } else { openIsles(); openIform('new'); } });
 onTap('#contBtn', () => { setTool('look'); $('#start').classList.remove('show'); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { saveThumb(); save(); Cloud.flush(true); } else if (W && curId) { applyOffline(); if ($('#away').classList.contains('show')) save(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { saveThumb(); save(); Cloud.flush(true); pubProfile(true); } else if (W && curId) { applyOffline(); if ($('#away').classList.contains('show')) save(); } });
 window.addEventListener('pagehide', () => { if (W && curId) { save(); Cloud.flush(true); } });
 
 /* ================= BOUCLE ================= */
@@ -4098,13 +4349,16 @@ function start(data) {
   setTool('look'); refreshTools(); resize();
   const hx = IS_APP && /#lumen=/.test(location.hash) ? location.hash : '';
   if (hx) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  const ami = IS_APP && (location.hash.match(/#ami=([A-Za-z0-9]{4,8})/) || [])[1]; if (ami) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} setTimeout(async () => { await openFriends(); await frAdd(ami.toUpperCase()); }, 2500); }
+  if (IS_APP) setInterval(() => pubProfile(false), 60000);
+  setTimeout(() => { if (W && advAvail()) toast('🎄 Une case du calendrier de l’Avent t’attend ! (☰)'); }, 4000);
   (hx ? applyXfer(hx).then((n) => { if (n) { setTimeout(() => toast('🎉 Bienvenue dans l’appli ! ' + (n > 1 ? n + ' îles récupérées.' : 'Ton île est arrivée.')), 400); } else toast('Tes îles sont déjà là !'); }).catch(() => toast('Le lien de transfert est incomplet : utilise « Coller un code ».')) : Promise.resolve()).then(() => Cloud.init());
   requestAnimationFrame((t) => { last = t; requestAnimationFrame(frame); });
 }
 if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => W);
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || null);
 window.__RP = (cv, t) => renderPreview(cv, t);
-window.__IL = { openDive, startTrip, openTrips, tripLoot, openColl, setZen, openAlbum, albumAdd, drawAurora, isletPos, addFind, get DV() { return DV; }, applyOffline, offlineGain, cook, openCook, renderCook, giveDish, newGoals, goalHit, openGoals, startEvent, get TRAIN() { return TRAIN; }, getTrack, learnRecipe, Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE };
+window.__IL = { openAdvent, renderAdvent, advAvail, openFriends, renderFriends, visitFriend, endVisit, frAdd, frCode, pubProfile, get VISIT() { return VISIT; }, get FR() { return FR; }, openDive, startTrip, openTrips, tripLoot, openColl, setZen, openAlbum, albumAdd, drawAurora, isletPos, addFind, get DV() { return DV; }, applyOffline, offlineGain, cook, openCook, renderCook, giveDish, newGoals, goalHit, openGoals, startEvent, get TRAIN() { return TRAIN; }, getTrack, learnRecipe, Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE };
 }
 </script>
 </body>
