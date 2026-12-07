@@ -70,7 +70,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261207142931';</script>
+window.LUMEN_V='20261207144642';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -87,6 +87,11 @@ window.LUMEN_V='20261207142931';</script>
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;background:#2f97ad;color:var(--ink);font:15px/1.4 var(--f);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.fx{position:fixed;inset:0;pointer-events:none}
+#fxVig{background:radial-gradient(ellipse 85% 75% at 50% 46%,rgba(6,22,38,0) 55%,rgba(6,22,38,.42) 100%);opacity:.55}
+#fxNight{mix-blend-mode:screen;opacity:0;background:radial-gradient(circle at 85% 0%,rgba(150,180,255,.32),rgba(60,80,150,.2) 40%,rgba(30,45,100,.16) 100%)}
+#fxSun{mix-blend-mode:screen;opacity:0;background:radial-gradient(circle at 8% -5%,rgba(255,186,110,.42),rgba(255,160,90,.14) 45%,rgba(255,150,80,0) 90%)}
+#fxSun.am{background:radial-gradient(circle at 92% -5%,rgba(255,186,110,.42),rgba(255,160,90,.14) 45%,rgba(255,150,80,0) 90%)}
 button{font-family:var(--f);cursor:pointer;color:var(--ink)}
 .hud{position:fixed;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:6px;pointer-events:none;z-index:3}
 .top{width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
@@ -266,6 +271,7 @@ body.photo .photobar{display:flex}
 </head>
 <body>
 <canvas id="cv" aria-label="Ton île"></canvas>
+<div class="fx" id="fxNight" aria-hidden="true"></div><div class="fx" id="fxSun" aria-hidden="true"></div><div class="fx" id="fxVig" aria-hidden="true"></div>
 
 <div class="hud">
   <div class="top"><div class="res">
@@ -618,6 +624,7 @@ const TROPHIES = [
 /* ================= ÉTAT DU MONDE ================= */
 let W = null;
 const MESH = new Map();
+let gdet = [], gedges = [], srocks = [];
 let land = null, isle = null, sand = null, tileVar = null, tileCol = null, coast = [], sparks = [], tufts = [], ffPts = [], bridge = [], ISLE = { x: 0, z: 0 }, BDIR = [1, 0];
 const B = (id) => W.b.find((b) => b.id === id);
 const VIL = (id) => W.v.find((v) => v.id === id);
@@ -634,8 +641,9 @@ function prepTerrain() {
   land = genIsland(W.seed, W.size || 0); isle = []; sand = []; tileVar = []; coast = [];
   { const R = rng(W.seed + 99), a = R() * TAU, ph = R() * 6; ISLE = { x: C + Math.cos(a) * 17, z: C + Math.sin(a) * 17 };
     for (let i = 0; i < N; i++) { isle[i] = []; for (let j = 0; j < N; j++) { const dx = i + 0.5 - ISLE.x, dz = j + 0.5 - ISLE.z, r = Math.hypot(dx, dz), an = Math.atan2(dz, dx); const on = r < 3.1 + 0.5 * Math.sin(an * 3 + ph); isle[i][j] = on ? 1 : 0; if (on) land[i][j] = 1; } } }
-  const R = rng(W.seed + 7);
-  for (let i = 0; i < N; i++) { sand[i] = []; tileVar[i] = []; for (let j = 0; j < N; j++) { sand[i][j] = land[i][j] === 1 && nearWater(i, j); tileVar[i][j] = (R() - 0.5) * 14; } }
+  const R = rng(W.seed + 7), RN = rng(W.seed + 31), ph = [RN() * 6, RN() * 6, RN() * 6, RN() * 6];
+  const nz = (x, z) => Math.sin(x * 0.37 + ph[0]) * Math.cos(z * 0.31 + ph[1]) + 0.6 * Math.sin((x + z) * 0.21 + ph[2]) + 0.4 * Math.sin(x * 0.83 - z * 0.67 + ph[3]);
+  for (let i = 0; i < N; i++) { sand[i] = []; tileVar[i] = []; for (let j = 0; j < N; j++) { sand[i][j] = land[i][j] === 1 && nearWater(i, j); tileVar[i][j] = nz(i, j) * 6.5 + (R() - 0.5) * 3.5; } }
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (land[i][j]) {
     if (!isLand(i, j + 1)) coast.push([i, j + 1, i + 1, j + 1, 0, 1]);
     if (!isLand(i, j - 1)) coast.push([i + 1, j, i, j, 0, -1]);
@@ -646,12 +654,25 @@ function prepTerrain() {
   tufts = []; ffPts = [];
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (land[i][j] && !sand[i][j]) { const n = (R() * 3.2) | 0; for (let k = 0; k < n; k++) tufts.push([i + 0.15 + R() * 0.7, j + 0.15 + R() * 0.7, i, j]); if (R() < 0.08) ffPts.push([i + R(), j + R(), R() * 6]); }
   bridge = []; { const dx = C - ISLE.x, dz = C - ISLE.z, L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L; BDIR = [ux, uz]; let started = false; for (let s = 0; s < L; s += 0.25) { const x = ISLE.x + ux * s, z = ISLE.z + uz * s; if (!isLand(Math.floor(x), Math.floor(z))) { started = true; bridge.push([x, z]); } else if (started) break; } }
+  srocks = []; { const RS = rng(W.seed + 77); for (const e of coast) { if (RS() > 0.07) continue; const t = RS(), d = 0.25 + RS() * 0.55; srocks.push([e[0] + (e[2] - e[0]) * t + e[4] * d, e[1] + (e[3] - e[1]) * t + e[5] * d, 0.07 + RS() * 0.09, RS() * 6]); } }
+  gdet = []; gedges = []; { const RD = rng(W.seed + 55);
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      if (!land[i][j]) continue;
+      if (sand[i][j]) { if (RD() < 0.22) gdet.push([i + 0.2 + RD() * 0.6, j + 0.2 + RD() * 0.6, i, j, RD() < 0.6 ? 3 : 1, (RD() * 8) | 0, 0.8 + RD() * 0.5]); continue; }
+      const n = RD() < 0.36 ? 1 + ((RD() * 2.2) | 0) : 0;
+      for (let k = 0; k < n; k++) { const x = i + 0.15 + RD() * 0.7, z = j + 0.15 + RD() * 0.7, r = RD(), ci = (RD() * 8) | 0, sc = 0.8 + RD() * 0.6;
+        if (r < 0.5) { for (let q = 0; q < 3; q++) gdet.push([x + (RD() - 0.5) * 0.14, z + (RD() - 0.5) * 0.14, i, j, 0, ci, sc * (0.8 + RD() * 0.4)]); }
+        else if (r < 0.68) gdet.push([x, z, i, j, 1, ci, sc]);
+        else gdet.push([x, z, i, j, 2, ci, sc * 1.4]); }
+      const E = [[0, 1, i, j + 1, i + 1, j + 1], [0, -1, i + 1, j, i, j], [1, 0, i + 1, j + 1, i + 1, j], [-1, 0, i, j, i, j + 1]];
+      for (const e of E) { const a = i + e[0], b2 = j + e[1]; if (isLand(a, b2) && sand[a][b2]) gedges.push([e[2], e[3], e[4], e[5], e[0], e[1]]); }
+    } }
   recolor();
 }
 function recolor() {
   tileCol = [];
   const g = SEASONS[SEA].grass;
-  for (let i = 0; i < N; i++) { tileCol[i] = []; for (let j = 0; j < N; j++) { const v = tileVar[i][j]; tileCol[i][j] = sand[i][j] ? [236 + v * 0.8, 214 + v * 0.8, 160 + v * 0.8] : SEA === 3 ? [g[0] + v * 0.8, g[1] + v * 0.8, g[2] + v * 0.6] : [g[0] + v, g[1] + v * 1.2, g[2] + v]; } }
+  for (let i = 0; i < N; i++) { tileCol[i] = []; for (let j = 0; j < N; j++) { const v = tileVar[i][j]; tileCol[i][j] = sand[i][j] ? [236 + v * 0.8, 214 + v * 0.8, 160 + v * 0.8] : SEA === 3 ? [g[0] + v * 0.8, g[1] + v * 0.8, g[2] + v * 0.6] : [g[0] + v * 0.7, g[1] + v * 1.3, g[2] + v * 0.45]; } }
 }
 
 /* ================= MAQUETTES 3D (low poly) ================= */
@@ -724,6 +745,14 @@ function WINF(m, x, y, z, nx, nz, w, h, em) {
   const l = LAYER; LAYER = 1;
   QUADN(m, x, y, z, nx, nz, w + 0.022, h + 0.022, '#fbf3e4');
   QUADN(m, x + nx * 0.004, y, z + nz * 0.004, nx, nz, w, h, GLASS, em);
+  if (w > 0.03) {
+    const tx = -nz, tz = nx;
+    QUADN(m, x + nx * 0.007 - tx * w * 0.42, y + h * 0.42, z + nz * 0.007 - tz * w * 0.42, nx, nz, w * 0.34, h * 0.3, '#9fbad3', em);
+    QUADN(m, x + nx * 0.01, y, z + nz * 0.01, nx, nz, 0.006, h, '#fbf3e4'); QUADN(m, x + nx * 0.01, y + h * 0.05, z + nz * 0.01, nx, nz, w, 0.006, '#fbf3e4');
+    const y1 = y - h - 0.011, y0 = y1 - 0.014, o = 0.028; LAYER = 0;
+    if (nz) BOX(m, x - w - 0.016, y0, Math.min(z, z + nz * o), x + w + 0.016, y1, Math.max(z, z + nz * o), '#efe2cb');
+    else BOX(m, Math.min(x, x + nx * o), y0, z - w - 0.016, Math.max(x, x + nx * o), y1, z + w + 0.016, '#efe2cb');
+  }
   if (em) m.g.push({ p: [x, y, z], n: [nx, 0, nz] });
   LAYER = l;
 }
@@ -1331,7 +1360,7 @@ function setEnv(h, wet) {
   ENV.night = 1 - day; ENV.sun = clamp(up * 3, 0, 1) * (wet ? 0.35 : 1); ENV.amb = lerp(0.5, 0.55, day); ENV.dif = lerp(0.2, 0.58, day);
   const T = [lerp(0.5, 1, day) * (1 + 0.14 * warm), lerp(0.56, 1, day) * (1 - 0.06 * warm), lerp(0.86, 1, day) * (1 - 0.24 * warm)];
   if (wet) { const k = wet; T[0] *= 1 - 0.18 * k; T[1] *= 1 - 0.15 * k; T[2] *= 1 - 0.1 * k; }
-  ENV.T = T;
+  ENV.T = T; ENV.warm = warm * (wet ? 0.3 : 1);
 }
 let CUR_SNOW = 0;
 function shade(col, n, em, sn) {
@@ -1369,6 +1398,89 @@ function drawFaces(c, faces) {
   for (const f of faces) { if (f.n[0] * VX + f.n[1] * VY + f.n[2] * VZ <= 0.001) continue; f.dd = P(f.cen[0], f.cen[1], f.cen[2], pB)[2]; vis.push(f); }
   vis.sort((a, b) => (a.L - b.L) || (a.dd - b.dd));
   for (const f of vis) { poly(c, f.p); c.fillStyle = shade(f.c, f.n, f.em, f.sn); c.fill(); }
+}
+let waveTex = null, wavePat = null, vigC = null, vigK = '';
+function getWavePat(c) {
+  if (wavePat) return wavePat;
+  const S = 192, t = document.createElement('canvas'); t.width = t.height = S; const g = t.getContext('2d'), RW = rng(4242); g.lineCap = 'round';
+  for (let k = 0; k < 24; k++) { const x = RW() * S, y = RW() * S, L = 9 + RW() * 20, a = 0.14 + RW() * 0.18; g.strokeStyle = 'rgba(255,255,255,' + a + ')'; g.lineWidth = 1.4 + RW() * 1.6;
+    for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) { g.beginPath(); g.moveTo(x + dx - L, y + dy); g.quadraticCurveTo(x + dx, y + dy - L * 0.4, x + dx + L, y + dy); g.stroke(); } }
+  waveTex = t; wavePat = c.createPattern(t, 'repeat'); return wavePat;
+}
+const crests = []; { const RC = rng(777); for (let k = 0; k < 170; k++) crests.push([RC() * (42 + 28) - 14, RC() * (42 + 28) - 14, RC() * 6, 0.18 + RC() * 0.3]); }
+function drawWaves(c, time, night) {
+  const span = 70, buckets = [[], [], []];
+  for (const cr of crests) {
+    const x = ((cr[0] + time * 0.09 + 14) % span + span) % span - 14, z = ((cr[1] + time * 0.035 + 14) % span + span) % span - 14;
+    if (isLand(Math.floor(x), Math.floor(z)) || isLand(Math.floor(x + 0.6), Math.floor(z)) || isLand(Math.floor(x - 0.6), Math.floor(z))) continue;
+    const a = Math.sin(time * 0.55 + cr[2]); if (a < 0.1) continue; buckets[a > 0.7 ? 2 : a > 0.4 ? 1 : 0].push([x, z, cr[3]]);
+  }
+  c.lineWidth = Math.max(1, CAM.s * 0.035); c.lineCap = 'round';
+  buckets.forEach((L, k) => { if (!L.length) return; c.strokeStyle = 'rgba(255,255,255,' + ((0.1 + k * 0.08) * (1 - night * 0.6)) + ')'; c.beginPath(); for (const [x, z, l] of L) { mv(c, x - l, -0.3, z + l * 0.12); ln(c, x - l * 0.35, -0.3, z - l * 0.08); ln(c, x + l * 0.35, -0.3, z - l * 0.08); ln(c, x + l, -0.3, z + l * 0.12); } c.stroke(); });
+  c.lineCap = 'butt';
+}
+function drawGround(c, night) {
+  const g0 = SEASONS[SEA].grass, up = [0, 1, 0];
+  // sable mouillé au bord de l'eau
+  c.beginPath(); for (const e of coast) { const ox = -e[4] * 0.17, oz = -e[5] * 0.17; mv(c, e[0], 0, e[1]); ln(c, e[2], 0, e[3]); ln(c, e[2] + ox, 0, e[3] + oz); ln(c, e[0] + ox, 0, e[1] + oz); c.closePath(); }
+  c.fillStyle = shade([214, 190, 140], up); c.fill();
+  // ourlet d'herbe et petite ombre sur le sable
+  if (gedges.length) {
+    c.beginPath(); for (const e of gedges) { const ox = e[4] * 0.07, oz = e[5] * 0.07; mv(c, e[0], 0, e[1]); ln(c, e[2], 0, e[3]); ln(c, e[2] + ox, 0, e[3] + oz); ln(c, e[0] + ox, 0, e[1] + oz); c.closePath(); }
+    c.fillStyle = 'rgba(70,55,30,0.09)'; c.fill();
+    c.beginPath(); for (const e of gedges) { const ox = -e[4] * 0.075, oz = -e[5] * 0.075; mv(c, e[0], 0, e[1]); ln(c, e[2], 0, e[3]); ln(c, e[2] + ox, 0, e[3] + oz); ln(c, e[0] + ox, 0, e[1] + oz); c.closePath(); }
+    c.fillStyle = shade(SEA === 3 ? [214, 224, 236] : [g0[0] * 0.8, g0[1] * 0.84, g0[2] * 0.78], up); c.fill();
+  }
+  // fleurs, cailloux, coquillages, feuilles mortes
+  const fl = SEA === 0 ? ['#ffffff', '#ffc9dc', '#fff09a', '#d8c4ff'] : SEA === 1 ? ['#ffffff', '#ffd84a', '#ff8a7a', '#9cc0ff'] : SEA === 2 ? ['#e8873a', '#c9502e', '#e0b048', '#a8632f'] : null;
+  const groups = new Map();
+  for (const d of gdet) {
+    const i = d[2], j = d[3]; if (W.occ[i][j] || PATHS.has(i * N + j) || STREAMS.has(i * N + j)) continue;
+    const k = d[4]; let col;
+    if (k === 0) { if (!fl) continue; col = fl[d[5] % 4]; }
+    else if (k === 1) col = d[5] % 2 ? '#a7a29b' : '#c8c2b8';
+    else if (k === 2) { if (SEA === 3) continue; col = SEA === 2 ? '#a9a456' : SEA === 1 ? '#7cc463' : '#84cf6c'; }
+    else col = d[5] % 3 ? '#fff6ec' : '#f6c4bb';
+    let L = groups.get(col); if (!L) groups.set(col, L = []); L.push(d);
+  }
+  const S0 = CAM.s;
+  for (const [col, L] of groups) {
+    c.fillStyle = shade(hex(col), up); c.beginPath();
+    for (const d of L) { const q = P(d[0], 0.005, d[1], pA), k = d[4], rx = S0 * (k === 0 ? 0.026 : k === 1 ? 0.042 : k === 2 ? 0.06 : 0.028) * d[6]; c.moveTo(q[0] + rx, q[1]); c.ellipse(q[0], q[1], rx, rx * (k === 0 ? 0.85 : k === 2 ? 0.5 : 0.58), 0, 0, TAU); }
+    c.fill();
+  }
+}
+function drawContactAO(c, night) {
+  const spr = glowSprite('#0c2030'); c.globalAlpha = 0.22 * (1 - night * 0.4);
+  for (const b of W.b) {
+    const T = TYPES[b.t]; if (!T || T.tree) continue;
+    const m = getMesh(b); if (!m.sv || !m.sv.length) continue;
+    if (m.aor === undefined) { let r = 0, hy = 0; for (const p of m.sv) { r = Math.max(r, Math.hypot(p[0] - m.cx, p[2] - m.cz)); hy = Math.max(hy, p[1]); } m.aor = hy > 0.25 ? Math.min(r, 1.6) : 0; }
+    if (!m.aor) continue; const q = P(m.cx, 0, m.cz, pA), r = m.aor * CAM.s * 1.15; c.drawImage(spr, q[0] - r, q[1] - r * sinE, r * 2, r * 2 * sinE);
+  }
+  c.globalAlpha = 1;
+}
+const motes = []; for (let k = 0; k < 44; k++) motes.push([Math.random(), Math.random(), Math.random() * 6, Math.random()]);
+function drawMotes(c, time, night) {
+  if (W.rain || WX === 'snow' || night > 0.55 || photo && false) return; const Rr = 8.5 + (W.size || 0) * 1.3;
+  if (SEA === 2) {
+    const cols = ['#e8873a', '#c9502e', '#e0b048'];
+    for (let k = 0; k < 18; k++) { const m = motes[k], t = (time * 0.045 * (0.7 + m[3]) + m[0]) % 1, x = C + (m[1] - 0.5) * Rr * 2 + Math.sin(time * 0.8 + m[2]) * 0.5 + t * 1.6, z = C + (m[0] - 0.5) * Rr * 2 + t * 1.1, q = P(x, 2.4 * (1 - t), z, pA), r = Math.max(2, CAM.s * 0.055);
+      c.globalAlpha = Math.min(1, t * 6, (1 - t) * 6) * (1 - night); c.fillStyle = tint(cols[k % 3]); c.save(); c.translate(q[0], q[1]); c.rotate(time * (1.5 + m[3]) + m[2]); c.beginPath(); c.ellipse(0, 0, r, r * 0.45, 0, 0, TAU); c.fill(); c.restore(); }
+  } else if (SEA <= 1) {
+    const bk = [[], [], []];
+    for (const m of motes) { const x = C + (m[1] - 0.5) * Rr * 2 + Math.sin(time * 0.21 + m[2]) * 1.1, z = C + (m[0] - 0.5) * Rr * 2 + Math.cos(time * 0.17 + m[2] * 1.3) * 1.1, tw = 0.5 + 0.5 * Math.sin(time * 1.7 + m[2] * 5); if (tw < 0.25) continue; bk[tw > 0.8 ? 2 : tw > 0.55 ? 1 : 0].push([x, 0.7 + 0.45 * Math.sin(time * 0.5 + m[2]), z]); }
+    const r = Math.max(1, CAM.s * 0.022), fade = 1 - night * 1.6; if (fade > 0.02) bk.forEach((L, k) => { if (!L.length) return; c.fillStyle = 'rgba(255,250,215,' + ((0.3 + k * 0.22) * fade) + ')'; c.beginPath(); for (const p of L) { const q = P(p[0], p[1], p[2], pA); c.moveTo(q[0] + r, q[1]); c.arc(q[0], q[1], r, 0, TAU); } c.fill(); });
+  }
+  c.globalAlpha = 1;
+}
+let fxW = -1, fxV = -1, fxAm = null, fxN = -1;
+function drawGrade(c, w, h, night) {
+  const wv = Math.round((ENV.warm > 0.04 ? ENV.warm : 0) * 50) / 50, vv = Math.round((0.55 + night * 0.45) * 50) / 50, am = W.hour < 12;
+  if (wv !== fxW) { fxW = wv; $('#fxSun').style.opacity = wv; }
+  if (vv !== fxV) { fxV = vv; $('#fxVig').style.opacity = vv; }
+  if (am !== fxAm) { fxAm = am; $('#fxSun').classList.toggle('am', am); }
+  const nv = Math.round(clamp((night - 0.25) / 0.75, 0, 1) * 50) / 50; if (nv !== fxN) { fxN = nv; $('#fxNight').style.opacity = nv; }
 }
 function drawDecals(c, list) { const up = [0, 1, 0]; for (const f of list) { c.globalAlpha = f.a === undefined ? 1 : f.a; poly(c, f.p); c.fillStyle = shade(f.c, up); c.fill(); } c.globalAlpha = 1; }
 function drawDots(c, m) {
@@ -1520,6 +1632,7 @@ function render() {
   const up = [0, 1, 0], night = ENV.night;
   QSET = new Set(W.quests.map((q) => q.vid));
   { const q = P(C, -0.3, C, pA), rr = CAM.s * (9.5 + (W.size || 0) * 1.3); c.save(); c.translate(q[0], q[1]); c.scale(1, sinE); const gr = c.createRadialGradient(0, 0, rr * 0.5, 0, 0, rr * 1.5); gr.addColorStop(0, 'rgba(110,215,212,' + (0.45 - night * 0.25) + ')'); gr.addColorStop(1, 'rgba(110,215,212,0)'); c.fillStyle = gr; c.beginPath(); c.arc(0, 0, rr * 1.5, 0, TAU); c.fill(); c.restore(); }
+  drawWaves(c, time, night);
   c.strokeStyle = night > 0.5 ? 'rgba(200,220,255,0.5)' : 'rgba(255,255,255,0.75)'; c.lineWidth = 1.4; c.beginPath();
   for (const s of sparks) { const a = Math.sin(time * 1.3 + s[2]); if (a < 0.35) continue; const q = P(s[0] + Math.sin(time * 0.3 + s[2]) * 0.2, -0.3, s[1], pA), L = s[3] * CAM.s * (a - 0.3); c.moveTo(q[0] - L, q[1]); c.lineTo(q[0] + L, q[1]); }
   c.stroke();
@@ -1529,17 +1642,27 @@ function render() {
     for (const e of coast) { const ox = e[4] * o, oz = e[5] * o; mv(c, e[0], -0.25, e[1]); ln(c, e[2], -0.25, e[3]); ln(c, e[2] + ox, -0.25, e[3] + oz); ln(c, e[0] + ox, -0.25, e[1] + oz); c.closePath(); }
     c.fill();
   }
+  c.fillStyle = 'rgba(8,52,64,' + (0.17 * (1 - night * 0.5)) + ')'; c.beginPath(); for (const e of coast) { const ox = e[4] * 0.2, oz = e[5] * 0.2; mv(c, e[0], -0.25, e[1]); ln(c, e[2], -0.25, e[3]); ln(c, e[2] + ox, -0.25, e[3] + oz); ln(c, e[0] + ox, -0.25, e[1] + oz); c.closePath(); } c.fill();
+  if (srocks.length) { const S0 = CAM.s; c.strokeStyle = 'rgba(255,255,255,' + (0.55 - night * 0.3) + ')'; c.lineWidth = Math.max(1, S0 * 0.025); c.beginPath(); for (const r of srocks) { const q = P(r[0], -0.3, r[1], pA), k = 1.35 + 0.2 * Math.sin(time * 1.4 + r[3]), rr = r[2] * S0 * k; c.moveTo(q[0] + rr, q[1]); c.ellipse(q[0], q[1], rr, rr * sinE, 0, 0, TAU); } c.stroke();
+    for (const [col, dy, sc] of [[[120, 118, 112], 0, 1], [[164, 160, 152], -0.035, 0.62]]) { c.fillStyle = shade(col, [0, 1, 0]); c.beginPath(); for (const r of srocks) { const q = P(r[0], -0.27 + r[2] * 0.5 + dy, r[1], pA), rr = r[2] * S0 * sc; c.moveTo(q[0] + rr, q[1]); c.ellipse(q[0] - (sc < 1 ? rr * 0.2 : 0), q[1], rr, rr * 0.62, 0, 0, TAU); } c.fill(); } }
   if (W.vis && W.vis.k === 'whale') drawWhale(c, W.vis);
   for (const e of coast) {
     const n = [e[4], 0, e[5]]; if (n[0] * VX + n[2] * VZ <= 0) continue;
-    poly(c, [[e[0], 0, e[1]], [e[2], 0, e[3]], [e[2], -0.16, e[3]], [e[0], -0.16, e[1]]]); c.fillStyle = shade([214, 178, 118], n); c.fill();
-    poly(c, [[e[0], -0.16, e[1]], [e[2], -0.16, e[3]], [e[2], -0.6, e[3]], [e[0], -0.6, e[1]]]); c.fillStyle = shade([150, 128, 104], n); c.fill();
+    poly(c, [[e[0], 0, e[1]], [e[2], 0, e[3]], [e[2], -0.12, e[3]], [e[0], -0.12, e[1]]]); c.fillStyle = shade([222, 186, 126], n); c.fill();
+    poly(c, [[e[0], -0.12, e[1]], [e[2], -0.12, e[3]], [e[2], -0.3, e[3]], [e[0], -0.3, e[1]]]); c.fillStyle = shade([162, 134, 104], n); c.fill();
+    poly(c, [[e[0], -0.3, e[1]], [e[2], -0.3, e[3]], [e[2], -0.6, e[3]], [e[0], -0.6, e[1]]]); c.fillStyle = shade([128, 106, 88], n); c.fill();
   }
+  c.strokeStyle = 'rgba(255,244,214,' + (0.55 - night * 0.3) + ')'; c.lineWidth = Math.max(1, CAM.s * 0.025); c.beginPath();
+  for (const e of coast) { if (e[4] * VX + e[5] * VZ <= 0) continue; mv(c, e[0], 0, e[1]); ln(c, e[2], 0, e[3]); } c.stroke();
   c.strokeStyle = 'rgba(255,255,255,' + (0.6 - night * 0.3) + ')'; c.lineWidth = Math.max(1, CAM.s * 0.05); c.beginPath();
   for (const e of coast) { const o = 0.07 + 0.05 * Math.sin(time * 1.6 + e[0] * 0.7 + e[1]); mv(c, e[0] + e[4] * o, -0.22, e[1] + e[5] * o); ln(c, e[2] + e[4] * o, -0.22, e[3] + e[5] * o); }
   c.stroke();
-  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (land[i][j]) { poly(c, [[i, 0, j], [i + 1, 0, j], [i + 1, 0, j + 1], [i, 0, j + 1]]); let tc = tileCol[i][j]; if (TR && tileColFrom) { const w = waveT(i + 0.5, j + 0.5); if (w < 1) { const a = tileColFrom[i][j]; tc = [lerp(a[0], tc[0], w), lerp(a[1], tc[1], w), lerp(a[2], tc[2], w)]; } } c.fillStyle = shade(tc, up); c.fill(); }
-  if (SEA !== 3) { c.strokeStyle = shade(SEA === 2 ? [120, 140, 60] : [70, 150, 60], up); c.lineWidth = Math.max(1, CAM.s * 0.035); c.beginPath(); for (const t of tufts) { if (W.occ[t[2]][t[3]] || PATHS.has(pkey(t[2], t[3])) || STREAMS.has(pkey(t[2], t[3]))) continue; mv(c, t[0] - 0.04, 0.07, t[1]); ln(c, t[0], 0, t[1]); ln(c, t[0] + 0.04, 0.08, t[1]); } c.stroke(); }
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (land[i][j]) { poly(c, [[i - 0.012, 0, j - 0.012], [i + 1.012, 0, j - 0.012], [i + 1.012, 0, j + 1.012], [i - 0.012, 0, j + 1.012]]); let tc = tileCol[i][j]; if (TR && tileColFrom) { const w = waveT(i + 0.5, j + 0.5); if (w < 1) { const a = tileColFrom[i][j]; tc = [lerp(a[0], tc[0], w), lerp(a[1], tc[1], w), lerp(a[2], tc[2], w)]; } } c.fillStyle = shade(tc, up); c.fill(); }
+  drawGround(c, night);
+  if (SEA !== 3) { const tcs = SEA === 2 ? [[118, 132, 58], [156, 158, 74]] : SEA === 1 ? [[58, 134, 52], [92, 170, 70]] : [[64, 142, 58], [104, 184, 82]]; c.lineWidth = Math.max(1, CAM.s * 0.03); c.lineCap = 'round';
+    for (let ps = 0; ps < 2; ps++) { c.strokeStyle = shade(tcs[ps], up); c.beginPath(); for (let k = ps; k < tufts.length; k += 2) { const t = tufts[k]; if (W.occ[t[2]][t[3]] || PATHS.has(pkey(t[2], t[3])) || STREAMS.has(pkey(t[2], t[3]))) continue; mv(c, t[0] - 0.055, 0.075, t[1] + 0.01); ln(c, t[0] - 0.012, 0, t[1]); mv(c, t[0] + 0.004, 0.115, t[1]); ln(c, t[0], 0, t[1]); mv(c, t[0] + 0.055, 0.085, t[1] - 0.01); ln(c, t[0] + 0.012, 0, t[1]); } c.stroke(); }
+    c.lineCap = 'butt'; }
+  else if (night < 0.6) { c.fillStyle = '#ffffff'; for (let k = 0; k < gdet.length; k += 3) { const d = gdet[k]; if (d[4] === 3 || W.occ[d[2]][d[3]]) continue; const tw = Math.sin(clockT * 2.3 + k * 1.7); if (tw < 0.55) continue; const q = P(d[0], 0.01, d[1], pA), r = Math.max(1, CAM.s * 0.028) * (tw - 0.5) * 2; c.globalAlpha = (tw - 0.5) * 2 * (1 - night); c.beginPath(); c.moveTo(q[0] - r * 2, q[1]); c.lineTo(q[0], q[1] - r * 0.5); c.lineTo(q[0] + r * 2, q[1]); c.lineTo(q[0], q[1] + r * 0.5); c.closePath(); c.moveTo(q[0], q[1] - r * 1.6); c.lineTo(q[0] + r * 0.4, q[1]); c.lineTo(q[0], q[1] + r * 1.6); c.lineTo(q[0] - r * 0.4, q[1]); c.closePath(); c.fill(); } c.globalAlpha = 1; }
   drawPaths(c);
   drawStreams(c);
   if (W.islet && bridge.length) {
@@ -1553,6 +1676,7 @@ function render() {
     c.stroke();
   }
   for (const b of W.b) drawDecals(c, getMesh(b).d);
+  drawContactAO(c, night);
   if (ENV.sun > 0.02) {
     c.beginPath();
     for (const b of W.b) { const hp = shadowOf(getMesh(b)); if (!hp || hp.length < 3) continue; for (let k = 0; k < hp.length; k++) { const q = P(hp[k][0], 0, hp[k][1], pA); if (k) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); } c.closePath(); }
@@ -1628,6 +1752,7 @@ function render() {
   for (const p of smoke) { const q = P(p.x, p.y, p.z, pA), k = p.t / p.life; c.fillStyle = 'rgba(235,235,240,' + (0.5 * (1 - k)) + ')'; c.beginPath(); c.arc(q[0], q[1], CAM.s * (0.05 + k * 0.12), 0, TAU); c.fill(); }
   for (const p of parts) { const q = P(p.x, p.y, p.z, pA), r = Math.max(1.5, CAM.s * 0.05); c.globalAlpha = Math.min(1, (p.life - p.t) * 2); c.fillStyle = tint(p.col); c.beginPath(); c.ellipse(q[0], q[1], r, r * 0.5, p.t * 3 + p.ph, 0, TAU); c.fill(); }
   c.globalAlpha = 1;
+  drawMotes(c, time, night);
   if (SEA <= 1 && night < 0.4 && !W.rain) { const fl = W.b.filter((b) => b.t === 'flowers' || b.t === 'garden').slice(0, 6); fl.forEach((b, k) => { const ph = k * 1.7, x = b.i + 0.5 + Math.cos(time * 0.6 + ph) * 0.55, z = b.j + 0.5 + Math.sin(time * 0.8 + ph) * 0.55, y = 0.35 + Math.sin(time * 2 + ph) * 0.1, q = P(x, y, z, pA), fw2 = Math.abs(Math.sin(time * 16 + ph)) * CAM.s * 0.07 + 1; c.fillStyle = ['#ffd23f', '#ff9fc0', '#ffffff', '#9ad0ff', '#ffb36b', '#c9a8ff'][k]; c.beginPath(); c.ellipse(q[0] - fw2 * 0.6, q[1], fw2, fw2 * 0.7, 0, 0, TAU); c.ellipse(q[0] + fw2 * 0.6, q[1], fw2, fw2 * 0.7, 0, 0, TAU); c.fill(); }); }
   if (night < 0.5) { c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = Math.max(1.2, CAM.s * 0.04); c.beginPath(); for (let k = 0; k < 3; k++) { const a = time * 0.18 + k * 2.1, rr = 6.5 + k * 1.5 + (W.size || 0), q = P(C + Math.cos(a) * rr, 3.2 + k * 0.4, C + Math.sin(a) * rr * 0.8, pA), wv = CAM.s * 0.22, fl = Math.sin(time * 5 + k) * wv * 0.4; c.moveTo(q[0] - wv, q[1] - fl); c.quadraticCurveTo(q[0] - wv * 0.4, q[1] - wv * 0.3, q[0], q[1]); c.quadraticCurveTo(q[0] + wv * 0.4, q[1] - wv * 0.3, q[0] + wv, q[1] - fl); } c.stroke(); }
   if (night > 0.05) {
@@ -1654,6 +1779,7 @@ function render() {
   if (fw.length) { c.globalCompositeOperation = 'lighter'; for (const p of fw) { const q = P(p.x, p.y, p.z, pA), k = p.r ? 0 : p.t / p.life; c.globalAlpha = 1 - k; c.fillStyle = p.col; c.beginPath(); c.arc(q[0], q[1], Math.max(1.5, CAM.s * (p.r ? 0.05 : 0.08)), 0, TAU); c.fill(); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
   if (WX === 'rain') { c.strokeStyle = 'rgba(220,235,255,0.45)'; c.lineWidth = 1; c.beginPath(); for (const r of drops) { c.moveTo(r[0], r[1]); c.lineTo(r[0] - 3, r[1] + 12); } c.stroke(); }
   if (WX === 'snow') { c.fillStyle = 'rgba(255,255,255,0.92)'; c.beginPath(); for (const r of drops) { c.moveTo(r[0] + r[2], r[1]); c.arc(r[0], r[1], r[2], 0, TAU); } c.fill(); }
+  drawGrade(c, w, h, night);
   if (photo) return;
   c.textAlign = 'center'; c.textBaseline = 'middle';
   for (const f of floaters) { const q = P(f.x, f.y + f.t * 0.5, f.z, pA); c.globalAlpha = 1 - f.t / f.life; c.font = '700 ' + Math.round(clamp(CAM.s * 0.42, 12, 20)) + 'px ' + FONT; c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,0.9)'; c.strokeText(f.text, q[0], q[1]); c.fillStyle = f.col; c.fillText(f.text, q[0], q[1]); }
