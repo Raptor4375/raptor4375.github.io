@@ -70,7 +70,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261207150402';</script>
+window.LUMEN_V='20261207153938';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -218,6 +218,26 @@ button{font-family:var(--f);cursor:pointer;color:var(--ink)}
 .iform small{grid-column:1/-1;text-align:left;color:#7a6f80;font-size:13px}
 .two{display:flex;gap:8px}
 .two .big{flex:1;font-size:17px}
+.goal{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 11px;text-align:left}
+.goal b{display:block;font-size:15px}
+.goal span{display:block;font-size:12.5px;color:#7a6f80;margin-top:3px}
+.goal.ok{background:#eef8e8}
+.goal.claimed{opacity:.6}
+.gbar{height:7px;border-radius:5px;background:#efe6d6;margin-top:5px;overflow:hidden}
+.gbar i{display:block;height:100%;background:linear-gradient(90deg,#8bd06a,#5fb34a);border-radius:5px}
+.evcard{background:linear-gradient(135deg,#fff1d6,#ffe0e8);border-radius:16px;padding:11px 12px;text-align:left;box-shadow:inset 0 0 0 2px #ffd6a0}
+.evcard h4{margin:0 0 3px;font-size:16px}
+.evcard p{margin:0;font-size:13.5px;color:#6a5a50}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.pchips span{background:#fff;border-radius:999px;padding:5px 10px;font-weight:700;font-size:13.5px}
+.rrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:9px 10px;text-align:left}
+.rrow .em{font-size:26px;width:34px;text-align:center}
+.rrow b{display:block;font-size:15px}
+.rrow small{display:block;font-size:12.5px;color:#7a6f80}
+.rrow small i{font-style:normal;color:#d0503a;font-weight:700}
+.rrow.lock{opacity:.55}
+.dishes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.dishes span{background:#fff4e2;border-radius:12px;padding:5px 9px;font-weight:700;font-size:14px}
 .acct{background:#fff;border-radius:14px;padding:11px 12px;margin:-2px 0 10px;text-align:left;font-size:14px}
 .acct p{margin:0 0 8px}
 .acct .g{display:grid;grid-template-columns:1fr;gap:7px}
@@ -285,6 +305,7 @@ body.photo .photobar{display:flex}
   <div class="clock"><span id="clockIc"></span><span id="clock">08:00</span><small><i id="seasonDot"></i><span id="season">Jour 1 · Printemps</span></small></div></div>
   <div class="btns">
     <button class="rb pulse" id="shopBtn" aria-label="Le marchand" hidden><svg viewBox="0 0 24 24"><path d="M3 15h18l-3 5H6z" fill="#8a4a32"/><path d="M12 3v12" stroke="#6b4a3a" stroke-width="1.6"/><path d="M12.8 4l6 9.5h-6z" fill="#fff8ec" stroke="#cdb894" stroke-width=".8"/><path d="M11.2 5.5l-5 8h5z" fill="#f3e6cf"/></svg></button>
+    <button class="rb" id="goalBtn" aria-label="Objectifs du jour"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff8ec" stroke="#e8585a" stroke-width="2"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="#e8585a" stroke-width="2"/><circle cx="12" cy="12" r="1.8" fill="#e8585a"/></svg><span class="badge" id="goalBadge" hidden>0</span></button>
     <button class="rb" id="walkBtn" aria-label="Mode balade"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2.4" fill="#2d2a35"/><path d="M12 8l-3 4 3 1 1 4-2 5M12 8l3 3 3 1M13 13l3 3 1 5" fill="none" stroke="#2d2a35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="rb" id="mailBtn" aria-label="Courrier"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5" fill="#fff8ec" stroke="#2d2a35" stroke-width="1.8"/><path d="M4 7.5l8 6 8-6" fill="none" stroke="#2d2a35" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="badge" id="mailBadge" hidden>0</span></button>
     <button class="rb" id="speedBtn" aria-label="Vitesse du temps">×1</button>
@@ -292,6 +313,7 @@ body.photo .photobar{display:flex}
     <button class="rb" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14" stroke="#2d2a35" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   </div>
   <div class="menu" id="menu" hidden>
+    <button id="cookBtn" aria-label="Cuisine">🍳 Cuisine</button>
     <button id="islesBtn" aria-label="Mes îles"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="9" ry="4" fill="#5fb3d9"/><ellipse cx="12" cy="14.5" rx="6" ry="3" fill="#ead49c"/><ellipse cx="12" cy="13.6" rx="4.4" ry="2.1" fill="#7cc96a"/><path d="M12 13V6" stroke="#8a5a3c" stroke-width="1.6"/><path d="M12 6c-2-1.6-4.4-1-5 .5 2-.4 3.6 0 5 1.2M12 6c2-1.6 4.4-1 5 .5-2-.4-3.6 0-5 1.2" fill="#4f9a4a"/></svg> Mes îles</button>
     <button id="photoBtn" aria-label="Mode photo"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" fill="#2d2a35"/><path d="M8 7l1.5-2.5h5L16 7z" fill="#2d2a35"/><circle cx="12" cy="13.5" r="4" fill="#fff8ec"/><circle cx="12" cy="13.5" r="2.2" fill="#5c9de8"/></svg> Mode photo</button>
     <button id="sndBtn" aria-label="Ambiance musicale"></button>
@@ -345,6 +367,24 @@ body.photo .photobar{display:flex}
     <h2 id="xfT">📲 L’appli Lumen</h2>
     <div class="xf" id="xfBody"></div>
     <button class="big alt" id="xfX">Fermer</button>
+  </div>
+</div>
+<div class="screen" id="goals">
+  <div class="card">
+    <h2>🎯 Objectifs du jour</h2>
+    <p class="sub" id="goalsSub">De nouveaux objectifs chaque matin.</p>
+    <div class="list" id="goalList"></div>
+    <button class="big alt" id="goalsX">Fermer</button>
+  </div>
+</div>
+<div class="screen" id="cook">
+  <div class="card">
+    <h2>🍳 Cuisine du café</h2>
+    <p class="sub">Les ingrédients viennent de tes fermes, du potager, des ruches et de la pêche.</p>
+    <div class="pchips" id="pantry"></div>
+    <div class="dishes" id="dishList"></div>
+    <div class="list" id="cookList"></div>
+    <button class="big alt" id="cookX">Fermer</button>
   </div>
 </div>
 <div class="screen" id="mail">
@@ -515,15 +555,17 @@ const TYPES = {
   tower: { name: 'Tour de l’horloge', w: 0, desc: 'Grand projet en 4 étapes : une tour avec horloge et cloche.', solid: 1, decor: 25, project: 1 },
   greenhouse: { name: 'Grande serre', w: 0, desc: 'Grand projet en 3 étapes : on y cultive même en hiver.', solid: 1, decor: 12, project: 1 },
   pier: { name: 'Ponton', w: 6, desc: 'Sur la plage : le bateau du marchand y accoste.', beach: 1, decor: 2 },
+  cafe: { name: 'Café', w: 10, s: 4, desc: 'On y cuisine de bons petits plats, servis en terrasse. Rapporte des pièces.', job: 1, solid: 1, decor: 6, pop: 5 },
+  station: { name: 'Gare', w: 16, s: 10, desc: 'Sur la plage : un petit train fait le tour de l’île et apporte des livraisons.', beach: 1, solid: 1, decor: 6, pop: 6 },
   lighthouse: { name: 'Phare', w: 25, s: 10, desc: 'Son faisceau balaie la mer la nuit.', decor: 15, solid: 1, shop: 1 },
 };
 const CATS = [
   ['home', 'Maisons', ['house', 'school', 'market', 'inn', 'library', 'townhall', 'observatory']],
-  ['work', 'Métiers', ['field', 'lumber', 'fish', 'port', 'quarry', 'bakery', 'mill', 'coop', 'sheep', 'barn', 'garden', 'hives', 'pottery', 'tailor']],
+  ['work', 'Métiers', ['field', 'lumber', 'fish', 'port', 'station', 'quarry', 'bakery', 'cafe', 'mill', 'coop', 'sheep', 'barn', 'garden', 'hives', 'pottery', 'tailor']],
   ['deco', 'Déco', ['tree', 'cherry', 'flowers', 'hedge', 'path', 'stream', 'footbridge', 'pond', 'lamp', 'bench', 'well', 'arch', 'rock', 'swing', 'tent', 'xmas', 'fountain', 'playground', 'statue', 'kiosk']],
   ['more', 'Plus', ['fishing', 'tower', 'greenhouse', 'pier', 'lighthouse', 'erase', 'expand', 'bridge']],
 ];
-const JOBS = { field: ['fermier', 'fermière'], lumber: ['bûcheron', 'bûcheronne'], fish: ['pêcheur', 'pêcheuse'], bakery: ['boulanger', 'boulangère'], mill: ['meunier', 'meunière'], quarry: ['tailleur de pierre', 'tailleuse de pierre'], coop: ['éleveur de poules', 'éleveuse de poules'], sheep: ['berger', 'bergère'], barn: ['vacher', 'vachère'], pottery: ['potier', 'potière'], tailor: ['tailleur', 'couturière'], school: ['instituteur', 'institutrice'], market: ['marchand', 'marchande'], inn: ['aubergiste', 'aubergiste'], library: ['bibliothécaire', 'bibliothécaire'], townhall: ['maire', 'maire'], port: ['marin', 'marin'], observatory: ['astronome', 'astronome'], kiosk: ['musicien', 'musicienne'] };
+const JOBS = { cafe: ['cafetier', 'cafetière'], field: ['fermier', 'fermière'], lumber: ['bûcheron', 'bûcheronne'], fish: ['pêcheur', 'pêcheuse'], bakery: ['boulanger', 'boulangère'], mill: ['meunier', 'meunière'], quarry: ['tailleur de pierre', 'tailleuse de pierre'], coop: ['éleveur de poules', 'éleveuse de poules'], sheep: ['berger', 'bergère'], barn: ['vacher', 'vachère'], pottery: ['potier', 'potière'], tailor: ['tailleur', 'couturière'], school: ['instituteur', 'institutrice'], market: ['marchand', 'marchande'], inn: ['aubergiste', 'aubergiste'], library: ['bibliothécaire', 'bibliothécaire'], townhall: ['maire', 'maire'], port: ['marin', 'marin'], observatory: ['astronome', 'astronome'], kiosk: ['musicien', 'musicienne'] };
 const FOODJOB = { port: 1, field: 1, fish: 1, bakery: 1, mill: 1, coop: 1, sheep: 1, barn: 1 };
 const NAMES = [['Lina', 1], ['Tom', 0], ['Rose', 1], ['Hugo', 0], ['Jade', 1], ['Léo', 0], ['Mila', 1], ['Noé', 0], ['Zoé', 1], ['Paul', 0], ['Inès', 1], ['Malo', 0], ['Lou', 1], ['Sacha', 0], ['Nina', 1], ['Gabin', 0], ['Alma', 1], ['Timéo', 0], ['Elsa', 1], ['Robin', 0], ['Iris', 1], ['Basile', 0], ['Capucine', 1], ['Jules', 0],
   ['Anna', 1], ['Victor', 0], ['Léna', 1], ['Arthur', 0], ['Margot', 1], ['Louis', 0], ['Chloé', 1], ['Gaspard', 0], ['Emma', 1], ['Lucas', 0], ['Clara', 1], ['Adam', 0], ['Louise', 1], ['Nathan', 0], ['Agathe', 1], ['Simon', 0], ['Héloïse', 1], ['Oscar', 0], ['Maëlle', 1], ['Eliott', 0], ['Suzanne', 1], ['Marius', 0], ['Apolline', 1], ['Achille', 0]];
@@ -589,6 +631,50 @@ const WILD = [
 const ME_HATS = [['', 'Aucun'], ['cap', 'Casquette'], ['straw', 'Paille'], ['beret', 'Béret'], ['beanie', 'Bonnet'], ['top', 'Haut-de-forme'], ['flat', 'Gavroche']];
 const WALLS2 = ['#f7e6c4', '#f2d0c4', '#d9e8f0', '#e8f0d0', '#f5d6e6', '#fff2c8', '#ffffff', '#d9c2a8', '#cfd4e8', '#f7c9a8', '#c9d8c0', '#e8e0f5'];
 const ROOFS2 = ['#d9604c', '#4f7fbf', '#8a5a3c', '#5c9e6a', '#c46aa0', '#e08a3a', '#3b3b44', '#7a4a8a', '#2f7a7a', '#b85a2a', '#e8c04a', '#6a8fb0'];
+const ING = { farine: ['Farine', '🌾'], oeufs: ['Œufs', '🥚'], lait: ['Lait', '🥛'], legumes: ['Légumes', '🥕'], fruits: ['Fruits', '🍒'], miel: ['Miel', '🍯'], poisson: ['Poisson', '🐟'] };
+const RECIPES = [
+  ['pain', 'Pain de campagne', '🍞', { farine: 2 }, 4, 0],
+  ['omelette', 'Omelette', '🍳', { oeufs: 2, legumes: 1 }, 5, 0],
+  ['soupe', 'Soupe de légumes', '🥣', { legumes: 3 }, 5, 0],
+  ['poisson', 'Poisson grillé', '🐟', { poisson: 2, legumes: 1 }, 7, 1],
+  ['crepes', 'Crêpes', '🥞', { farine: 1, oeufs: 1, lait: 1 }, 7, 1],
+  ['tarte', 'Tarte aux fruits', '🥧', { farine: 1, fruits: 2, oeufs: 1 }, 9, 1],
+  ['gateau', 'Gâteau au miel', '🍰', { farine: 1, miel: 1, oeufs: 1, lait: 1 }, 10, 1],
+  ['salade', 'Salade printanière', '🥗', { legumes: 2, oeufs: 1 }, 6, 2],
+  ['glace', 'Glace aux fruits', '🍨', { lait: 2, fruits: 1 }, 8, 2],
+  ['potiron', 'Soupe de potiron', '🎃', { legumes: 3, lait: 1 }, 8, 2],
+  ['chocolat', 'Chocolat chaud', '☕', { lait: 2, miel: 1 }, 8, 2],
+];
+const ING_PROD = { field: ['farine', 0.3], mill: ['farine', 0.5], coop: ['oeufs', 0.5], barn: ['lait', 0.5], sheep: ['lait', 0.15], fish: ['poisson', 0.3], port: ['poisson', 0.5], garden: ['legumes', 0.35], hives: ['miel', 0.15], greenhouse: ['legumes', 0.5] };
+const PERSOS = [['Joyeux', 'Joyeuse', '😄'], ['Timide', 'Timide', '🙈'], ['Gourmand', 'Gourmande', '🍰'], ['Rêveur', 'Rêveuse', '🌙'], ['Sportif', 'Sportive', '⚽'], ['Artiste', 'Artiste', '🎨'], ['Bavard', 'Bavarde', '💬'], ['Ronchon', 'Ronchonne', '😤']];
+const PLINES = [
+  ['Quelle journée géniale !', 'Je suis de super bonne humeur !', 'Hihi, tout me fait rire aujourd’hui.', 'La vie est belle sur cette île !'],
+  ['Oh… bonjour…', 'Je préfère les coins calmes.', 'C’est gentil de passer me voir.', 'Je… j’aime bien ta compagnie.'],
+  ['J’ai faim… comme toujours !', 'Tu sens cette bonne odeur ?', 'Rien ne vaut un bon petit plat.', 'Tu as goûté les crêpes du café ?'],
+  ['Tu crois qu’il y a de la vie sur les étoiles ?', 'J’ai rêvé d’une île volante…', 'Les nuages ont de drôles de formes.', 'La nuit, la mer brille un peu, tu as vu ?'],
+  ['Allez, un petit footing !', 'Je me sens en pleine forme !', 'Tu fais la course avec moi ?', 'Dix fois le tour de la plage ce matin !'],
+  ['Ce paysage mérite un tableau.', 'Les couleurs sont magnifiques aujourd’hui.', 'J’ai une idée de sculpture…', 'Il manque juste quelques fleurs ici.'],
+  ['Tu savais que… ah, je te l’ai déjà raconté ?', 'Il paraît que le marchand revient bientôt !', 'Alors, quoi de neuf ?', 'J’ai plein de choses à te raconter !'],
+  ['Pff, encore une journée…', 'Il fait trop chaud. Ou trop froid.', 'Bon… c’est pas si mal ici, je l’avoue.', 'Hmpf. Bonjour quand même.'],
+];
+const GOALDEF = [
+  ['talk', 'Parler à 1 habitant en balade', 'Parler à {n} habitants en balade', 2, 3, 5],
+  ['gift', 'Offrir 1 cadeau', 'Offrir {n} cadeaux', 1, 2, 6],
+  ['cook', 'Cuisiner 1 plat', 'Cuisiner {n} plats', 1, 3, 6, () => has('cafe')],
+  ['sell', 'Vendre 1 plat au café', 'Vendre {n} plats au café', 1, 2, 6, () => has('cafe')],
+  ['fish', 'Pêcher 1 poisson', 'Pêcher {n} poissons', 1, 3, 5],
+  ['wild', 'Observer 1 animal sauvage', 'Observer {n} animaux sauvages', 1, 2, 5],
+  ['deco', 'Poser 1 décoration', 'Poser {n} décorations', 1, 3, 4],
+  ['item', 'Ramasser 1 trésor sur l’île', 'Ramasser {n} trésors sur l’île', 1, 2, 4, () => SEA !== 3],
+  ['food', 'Récolter {n} nourriture', 'Récolter {n} nourriture', 12, 24, 5],
+  ['train', 'Recevoir 1 livraison du train', 'Recevoir {n} livraisons du train', 1, 2, 5, () => has('station')],
+];
+const EVENTS = [
+  { name: 'Fête des fleurs', k: 'flowers', need: 3, txt: 'Planter 3 fleurs, haies, arches ou cerisiers aujourd’hui.', r: 'salade', em: '🌷' },
+  { name: 'Concours de pêche', k: 'fish', need: 3, txt: 'Pêcher 3 poissons aujourd’hui.', r: 'glace', em: '🎣' },
+  { name: 'Fête des récoltes', k: 'harvest', need: 3, txt: 'Cuisiner 3 plats aujourd’hui (ou récolter 30 nourriture sans café).', r: 'potiron', em: '🎃' },
+  { name: 'Marché d’hiver', k: 'gift', need: 3, txt: 'Offrir 3 cadeaux aujourd’hui.', r: 'chocolat', em: '🎁' },
+];
 const TROPHIES = [
   ['pop10', '10 habitants', 'Le village compte 10 habitants.', () => W.v.length >= 10],
   ['pop20', '20 habitants', 'Le village compte 20 habitants.', () => W.v.length >= 20],
@@ -615,6 +701,11 @@ const TROPHIES = [
   ['stars', 'Astronome', 'Découvrir 4 constellations.', () => W.consts.length >= 4],
   ['starsall', 'Le ciel entier', 'Découvrir toutes les constellations.', () => W.consts.length >= CONSTS.length],
   ['project', 'Grand bâtisseur', 'Terminer un grand projet.', () => W.b.some((b) => TYPES[b.t].project && (b.stage || 0) >= PROJECTS[b.t].length)],
+  ['chef', 'Petit chef', 'Cuisiner 10 plats.', () => W.stats.cooked >= 10],
+  ['cafe', 'Café du coin', 'Vendre 20 plats au café.', () => W.stats.sold >= 20],
+  ['goals', 'Bien organisé', 'Réussir 15 objectifs du jour.', () => W.stats.goals >= 15],
+  ['train', 'Tchou tchou !', 'Ouvrir la gare du petit train.', () => has('station')],
+  ['events', 'Toutes les saisons', 'Réussir les 4 événements de saison.', () => (W.evDone || []).length >= 4],
   ['nature5', 'Naturaliste', 'Observer 5 animaux sauvages.', () => Object.keys(W.fauna).length >= 5],
   ['natureall', 'Ami de la nature', 'Observer tous les animaux sauvages.', () => Object.keys(W.fauna).length >= WILD.length],
   ['letters', 'Boîte bien remplie', 'Recevoir 10 lettres.', () => W.stats.letters >= 10],
@@ -638,6 +729,7 @@ function genIsland(seed, size) {
   return L;
 }
 function prepTerrain() {
+  TRACK = null; TRAIN.sid = '';
   land = genIsland(W.seed, W.size || 0); isle = []; sand = []; tileVar = []; coast = [];
   { const R = rng(W.seed + 99), a = R() * TAU, ph = R() * 6; ISLE = { x: C + Math.cos(a) * 17, z: C + Math.sin(a) * 17 };
     for (let i = 0; i < N; i++) { isle[i] = []; for (let j = 0; j < N; j++) { const dx = i + 0.5 - ISLE.x, dz = j + 0.5 - ISLE.z, r = Math.hypot(dx, dz), an = Math.atan2(dz, dx); const on = r < 3.1 + 0.5 * Math.sin(an * 3 + ph); isle[i][j] = on ? 1 : 0; if (on) land[i][j] = 1; } } }
@@ -1296,6 +1388,39 @@ function buildLocal(b) {
       BALL(m, 0, 1.0, 0, 0.04, '#f0c64a', '#ffe08a', 5);
       m.kiosk = true;
       break;
+    case 'cafe': {
+      DECAL(m, -0.47, 0.04, 0.47, 0.47, SEA === 3 ? '#e6ecf2' : '#dcc9a2');
+      BOX(m, -0.42, 0, -0.44, 0.24, 0.44, -0.02, '#f4e3c8'); BANDS(m, -0.42, 0.24, -0.44, -0.02, [0.03], 0.03, '#8a5a3c');
+      GABLE(m, -0.47, 0.29, -0.5, 0.04, 0.44, 0.68, '#3f7f6a', '#f4e3c8');
+      BOX(m, 0.06, 0.55, -0.32, 0.14, 0.8, -0.24, '#a0705a', '#6e4a3c'); m.smoke = [0.1, 0.84, -0.28];
+      DOOR(m, -0.3, 0, -0.018, 0, 1, 0.06, 0.25, '#5a3a22'); WINF(m, -0.02, 0.2, -0.018, 0, 1, 0.12, 0.08, true); WINF(m, 0.242, 0.24, -0.23, 1, 0, 0.07, 0.06, true); WINF(m, -0.422, 0.24, -0.23, -1, 0, 0.07, 0.06, true);
+      for (let k = 0; k < 6; k++) { const x0 = -0.42 + k * 0.11, x1 = x0 + 0.11; F(m, [[x0, 0.4, -0.015], [x1, 0.4, -0.015], [x1, 0.33, 0.11], [x0, 0.33, 0.11]], k % 2 ? '#ffffff' : '#3f9f7a', [(x0 + x1) / 2, 0.2, -0.3]); }
+      for (const [x, z, col] of [[-0.18, 0.3, '#e8585a'], [0.26, 0.22, '#5c9de8']]) {
+        PRISM(m, x, z, 0.014, 0, 0.15, 4, '#3b3b44'); PRISM(m, x, z, 0.085, 0.15, 0.168, 8, '#fbf6ee', '#ffffff');
+        BOX(m, x - 0.15, 0, z - 0.035, x - 0.09, 0.09, z + 0.035, '#8a5a32'); BOX(m, x - 0.15, 0.09, z - 0.035, x - 0.135, 0.17, z + 0.035, '#8a5a32');
+        BOX(m, x + 0.09, 0, z - 0.035, x + 0.15, 0.09, z + 0.035, '#8a5a32'); BOX(m, x + 0.135, 0.09, z - 0.035, x + 0.15, 0.17, z + 0.035, '#8a5a32');
+        PRISM(m, x, z, 0.008, 0.168, 0.4, 4, '#f4efe6'); CONE(m, x, z, 0.2, 0.36, 0.47, 8, col);
+        BOX(m, x - 0.02, 0.168, z - 0.02, x + 0.02, 0.2, z + 0.02, '#ffffff');
+      }
+      BOX(m, 0.33, 0, -0.0, 0.43, 0.22, 0.03, '#2d3a36', '#3a4a44'); LAYER = 1; QUADN(m, 0.38, 0.13, 0.032, 0, 1, 0.038, 0.06, '#f4efe6'); LAYER = 0;
+      PRISM(m, -0.4, 0.43, 0.05, 0, 0.09, 6, '#c46a4a', '#6e4a30'); m.spr = SEA < 3 ? [[-0.4, 0.43, pick(FLOWER_C), 0.13], [-0.38, 0.41, pick(FLOWER_C), 0.12]] : [];
+      break;
+    }
+    case 'station': {
+      BOX(m, -0.47, 0, 0.0, 0.47, 0.06, 0.46, '#b98a5a', '#c99a68');
+      LAYER = 1; for (let x = -0.4; x <= 0.41; x += 0.1) F(m, [[x, 0.062, 0.0], [x + 0.008, 0.062, 0.0], [x + 0.008, 0.062, 0.46], [x, 0.062, 0.46]], '#9a6e44', [x, 0, 0.2]); LAYER = 0;
+      BOX(m, -0.38, 0.06, -0.44, 0.28, 0.44, -0.04, '#f2e2c4'); BANDS(m, -0.38, 0.28, -0.44, -0.04, [0.09], 0.03, '#8a5a3c');
+      GABLE(m, -0.44, 0.34, -0.5, 0.02, 0.44, 0.66, '#2f6f8f', '#f2e2c4');
+      DOOR(m, -0.2, 0.06, -0.038, 0, 1, 0.06, 0.24, '#5a3a22'); WINF(m, 0.08, 0.26, -0.038, 0, 1, 0.08, 0.07, true); WINF(m, 0.282, 0.26, -0.24, 1, 0, 0.07, 0.06, true);
+      LAYER = 1; QUADN(m, -0.2, 0.39, -0.036, 0, 1, 0.035, 0.035, '#fbf6ee'); QUADN(m, -0.2, 0.395, -0.033, 0, 1, 0.003, 0.025, '#2d2a35'); QUADN(m, -0.193, 0.39, -0.033, 0, 1, 0.012, 0.003, '#2d2a35'); LAYER = 0;
+      for (const x of [-0.4, 0, 0.4]) BOX(m, x - 0.016, 0.06, 0.36, x + 0.016, 0.42, 0.392, '#6b4a3a');
+      F(m, [[-0.46, 0.46, -0.04], [0.46, 0.46, -0.04], [0.46, 0.41, 0.44], [-0.46, 0.41, 0.44]], '#d9604c', [0, 0, 0.2]);
+      F(m, [[-0.46, 0.41, 0.44], [0.46, 0.41, 0.44], [0.46, 0.385, 0.44], [-0.46, 0.385, 0.44]], '#a8473a', [0, 0.2, 0]);
+      BOX(m, 0.1, 0.06, 0.12, 0.3, 0.1, 0.2, '#8a5a32'); BOX(m, 0.1, 0.1, 0.12, 0.3, 0.16, 0.135, '#8a5a32');
+      BOX(m, -0.36, 0.06, 0.14, -0.26, 0.14, 0.24, '#c49a64', '#d8b07a'); BOX(m, -0.34, 0.14, 0.16, -0.27, 0.2, 0.22, '#b07a46', '#c49a64');
+      BOX(m, 0.39, 0.06, 0.12, 0.41, 0.36, 0.14, '#3b3b44'); BOX(m, 0.375, 0.36, 0.105, 0.425, 0.42, 0.155, '#fff1b0', null, true); m.lamp = [0.4, 0.39, 0.13];
+      break;
+    }
     case 'lighthouse': {
       PRISM(m, 0, 0, 0.38, 0, 0.12, 8, '#b9ad9c', '#cfc5b6', Math.PI / 8);
       const ys = [0.12, 0.5, 0.88, 1.26, 1.6], rr = (y) => 0.28 - (y - 0.12) * 0.065;
@@ -1521,7 +1646,7 @@ function drawDots(c, m) {
   if (m.dots) for (const d of m.dots) { const q = P(d[0], d[3] || 0.05, d[1], pA), r = Math.max(1.2, CAM.s * 0.045); c.fillStyle = tint('#3f8a3a'); c.fillRect(q[0] - 0.6, q[1] - r * 2, 1.2, r * 2); c.fillStyle = shade(hex(d[2]), up); c.beginPath(); c.arc(q[0], q[1] - r * 2, r, 0, TAU); c.fill(); }
   if (m.spr) for (const d of m.spr) { const q = P(d[0], d[3], d[1], pA), r = Math.max(1, CAM.s * 0.03); c.fillStyle = shade(hex(d[2]), up); c.beginPath(); c.arc(q[0], q[1], r, 0, TAU); c.fill(); }
 }
-const HATS = { port: 'cap', observatory: 'flat', kiosk: 'beret', field: 'straw', coop: 'straw', sheep: 'straw', barn: 'straw', lumber: 'beanie', quarry: 'beanie', fish: 'cap', market: 'cap', bakery: 'toque', inn: 'toque', mill: 'flat', pottery: 'flat', school: 'flat', townhall: 'top' };
+const HATS = { cafe: 'beret', port: 'cap', observatory: 'flat', kiosk: 'beret', field: 'straw', coop: 'straw', sheep: 'straw', barn: 'straw', lumber: 'beanie', quarry: 'beanie', fish: 'cap', market: 'cap', bakery: 'toque', inn: 'toque', mill: 'flat', pottery: 'flat', school: 'flat', townhall: 'top' };
 let QSET = new Set();
 function drawVillager(c, v, sel) {
   const p = P(v.x, 0, v.z, pA), u = CAM.s * cosE * 0.016 * (v.kid ? 0.68 : 1), sx = p[0], sy = p[1];
@@ -1698,6 +1823,7 @@ function render() {
   else if (night < 0.6) { c.fillStyle = '#ffffff'; for (let k = 0; k < gdet.length; k += 3) { const d = gdet[k]; if (d[4] === 3 || W.occ[d[2]][d[3]]) continue; const tw = Math.sin(clockT * 2.3 + k * 1.7); if (tw < 0.55) continue; const q = P(d[0], 0.01, d[1], pA), r = Math.max(1, CAM.s * 0.028) * (tw - 0.5) * 2; c.globalAlpha = (tw - 0.5) * 2 * (1 - night); c.beginPath(); c.moveTo(q[0] - r * 2, q[1]); c.lineTo(q[0], q[1] - r * 0.5); c.lineTo(q[0] + r * 2, q[1]); c.lineTo(q[0], q[1] + r * 0.5); c.closePath(); c.moveTo(q[0], q[1] - r * 1.6); c.lineTo(q[0] + r * 0.4, q[1]); c.lineTo(q[0], q[1] + r * 1.6); c.lineTo(q[0] - r * 0.4, q[1]); c.closePath(); c.fill(); } c.globalAlpha = 1; }
   drawPaths(c);
   drawStreams(c);
+  drawTrack(c);
   if (W.islet && bridge.length) {
     const px = -BDIR[1] * 0.38, pz = BDIR[0] * 0.38, dx = BDIR[0] * 0.11, dz = BDIR[1] * 0.11;
     c.beginPath(); for (const p of bridge) { mv(c, p[0] - px - dx, 0.05, p[1] - pz - dz); ln(c, p[0] + px - dx, 0.05, p[1] + pz - dz); ln(c, p[0] + px + dx, 0.05, p[1] + pz + dz); ln(c, p[0] - px + dx, 0.05, p[1] - pz + dz); c.closePath(); }
@@ -1736,6 +1862,7 @@ function render() {
   if (W.m) objs.push({ d: P(W.m.x, 0.3, W.m.z, pB)[2], boat: 1 });
   for (const it of W.items) objs.push({ d: P(it.x, 0.1, it.z, pB)[2], it });
   if (W.me) objs.push({ d: P(W.me.x, 0.3, W.me.z, pB)[2] + 0.025, me: W.me });
+  for (const c2 of trainCars()) objs.push({ d: P(c2[0], 0.15, c2[1], pB)[2], tr: meshAt(trainMesh(c2[3]), c2[0], c2[1], c2[2], -0.03) });
   for (const a of wild) { const p = wildPos(a); objs.push({ d: P(p[0], 0.2 + p[1], p[2], pB)[2], wa: a }); }
   if (W.vis && W.vis.k === 'painter') objs.push({ d: P(W.vis.x, 0.3, W.vis.z, pB)[2] + 0.02, painter: W.vis });
   objs.sort((a, b) => a.d - b.d);
@@ -1747,6 +1874,7 @@ function render() {
     if (o.sb) { drawFaces(c, meshAt(smallBoat(o.sb.col), o.sb.x, o.sb.z, o.sb.hd, -0.2 + Math.sin(time * 1.7 + o.sb.x) * 0.02)); continue; }
     if (o.it) { drawItem(c, o.it); continue; }
     if (o.wa) { drawWild(c, o.wa); continue; }
+    if (o.tr) { drawFaces(c, o.tr); continue; }
     if (o.me) { const M = o.me; drawVillager(c, M, false); if (!photo) { const q = P(M.x, 0, M.z, pA), u = CAM.s * cosE * 0.016, yy = q[1] - 30 * u - 6, lab = meName() || 'Toi'; c.font = '700 12px ' + FONT; const tw = c.measureText(lab).width + 14; c.fillStyle = tool === 'walk' ? '#ff8a5c' : 'rgba(255,138,92,0.85)'; c.beginPath(); c.roundRect ? c.roundRect(q[0] - tw / 2, yy - 18, tw, 18, 9) : c.rect(q[0] - tw / 2, yy - 18, tw, 18); c.fill(); c.beginPath(); c.moveTo(q[0] - 4, yy); c.lineTo(q[0] + 4, yy); c.lineTo(q[0], yy + 5); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lab, q[0], yy - 8.5); } continue; }
     if (o.painter) { const V = o.painter; if (V.st === 'paint') { const q = P(V.x + 0.25, 0, V.z, pA), u = CAM.s * cosE * 0.016; c.strokeStyle = tint('#8a5a32'); c.lineWidth = 1.2 * u; c.beginPath(); c.moveTo(q[0] - 3 * u, q[1]); c.lineTo(q[0], q[1] - 16 * u); c.lineTo(q[0] + 3 * u, q[1]); c.stroke(); c.fillStyle = tint('#fbf6ee'); c.fillRect(q[0] - 5 * u, q[1] - 17 * u, 10 * u, 8 * u); c.fillStyle = tint('#5c9de8'); c.fillRect(q[0] - 4 * u, q[1] - 16 * u, 8 * u, 3 * u); c.fillStyle = tint('#6cc17a'); c.fillRect(q[0] - 4 * u, q[1] - 13 * u, 8 * u, 3 * u); } drawVillager(c, V, false); continue; }
     const m = o.m, moving = tool === 'move' && m.id === moveId; CUR_SNOW = snowAt(m.cx, m.cz);
@@ -1980,6 +2108,9 @@ function place(t, i, j) {
   if (t === 'erase') return erase(B(W.occ[i][j]));
   if (t === 'path') return addPath(i, j);
   const b = addBuilding(t, i, j, r.rot);
+  const T2 = TYPES[t]; if (T2.decor && !T2.job && !T2.project) goalHit('deco'); if (['flowers', 'cherry', 'hedge', 'arch'].includes(t)) goalHit('flowers');
+  if (t === 'station') { toast('🚂 La gare est ouverte ! Le petit train va faire le tour de l’île.'); logE('La gare est ouverte : un petit train fait le tour de l’île.'); }
+  if (t === 'cafe') setTimeout(() => toast('🍳 Touche le café pour cuisiner des plats avec les ingrédients de l’île !'), 1200);
   pathDirty = true; Snd.place(); sparkle(i, j); assign(); checkQuests(); save(); return b;
 }
 function erase(b) {
@@ -2018,6 +2149,7 @@ function newVillager(x, z, o) {
   const used = new Set(W.v.map((v) => v.name)), free = NAMES.filter((n) => !used.has(n[0])); if (!free.length) return null;
   o = o || {};
   const n = pick(free), v = { id: W.nextId++, name: n[0], g: n[1], shirt: pick(SHIRTS), skin: o.skin || pick(SKINS), hair: o.hair || pick(HAIRS), home: 0, job: 0, partner: 0, bday: 1 + ((Math.random() * 16) | 0), fav: pick(GIFTS)[0], hearts: 0, kid: !!o.kid, born: W.day, parents: o.parents || null, x, z, tx: x, tz: z, k: '', mood: 70, think: '', asleep: false, wait: 0, walk: 0, fx: 1, chatT: 0, boost: 0 };
+  v.perso = (Math.random() * PERSOS.length) | 0; v.favDish = pick(RECIPES)[0];
   W.v.push(v); return v;
 }
 function randLand(near, r) {
@@ -2064,7 +2196,7 @@ function phaseOf(h, kid, v) {
   if (v && !kid && v.deco === W.day - 1 && !festDay() && h >= 8 && h < 10.8 && !decoDown()) return 'undeco';
   if (festDay() && h >= 18 && h < 22.5) return 'fest';
   if (kid) { if (h < 7 || h >= 20.5) return 'sleep'; if (h < 8.5) return 'morning'; if (h < 16) return W.b.some((b) => b.t === 'school') ? 'school' : 'play'; if (h < 19) return 'play'; if (h < 20) return 'dinner'; return 'home'; }
-  if (h < 6.5 || h >= (festDay() ? 22.5 : 21.5)) return 'sleep';
+  if (h < 6.5 || h >= (festDay() ? 22.5 : v && v.perso === 3 ? 23 : 21.5)) return 'sleep';
   if (h < 8) return 'morning'; if (h < 17) return 'work'; if (h < 19) return 'leisure'; if (h < 20) return 'dinner';
   return W.rain ? 'home' : 'evening';
 }
@@ -2083,7 +2215,9 @@ function choose(v) {
       const jb = v.job && B(v.job); if (jb && jb.t === 'kiosk') { t = [jb.i + 0.5 + rand(-0.15, 0.15), jb.j + 0.5 + rand(-0.15, 0.15)]; v.tx = t[0]; v.tz = t[1]; v.arrived = false; v.wait = 9; return; }
       const doy = dayOfYear(), bd = W.v.find((o) => o.bday === doy && o !== v && (o.id === v.partner || (W.rel[relKey(v.id, o.id)] || 0) >= 2 || (o.parents && o.parents.includes(v.id)) || (v.parents && v.parents.includes(o.id))));
       if (bd && B(bd.home) && Math.random() < 0.6) { const f2 = frontOf(B(bd.home), 0.95); t = [f2[0] + rand(-0.4, 0.4), f2[1] + rand(-0.25, 0.25)]; v.tx = t[0]; v.tz = t[1]; v.arrived = false; v.wait = rand(4, 7); return; }
-      const inn = W.b.filter((b) => b.t === 'inn'), f = W.b.filter((b) => ['fountain', 'kiosk', 'statue', 'bench', 'well', 'market', 'arch', 'library', 'townhall', 'pond', 'tent', 'swing', 'observatory', 'tower', 'xmas', 'greenhouse'].includes(b.t)), lamps = W.b.filter((b) => b.t === 'lamp' || b.t === 'flowers' || b.t === 'cherry');
+      if (v.perso === 4 && Math.random() < 0.4) { const s2 = beachSpot(); v.tx = s2[0]; v.tz = s2[1]; v.arrived = false; v.wait = rand(1, 2); return; }
+      if (v.perso === 2 && Math.random() < 0.5 && has('cafe')) { const f2 = frontOf(pick(W.b.filter((b) => b.t === 'cafe')), 0.8); v.tx = f2[0] + rand(-0.3, 0.3); v.tz = f2[1] + rand(-0.1, 0.15); v.arrived = false; v.wait = rand(4, 7); return; }
+      const inn = W.b.filter((b) => b.t === 'inn'), f = W.b.filter((b) => ['fountain', 'kiosk', 'statue', 'bench', 'well', 'market', 'arch', 'library', 'townhall', 'pond', 'tent', 'swing', 'observatory', 'tower', 'xmas', 'greenhouse', 'cafe', 'cafe', 'station'].includes(b.t)), lamps = W.b.filter((b) => b.t === 'lamp' || b.t === 'flowers' || b.t === 'cherry');
       if (k === 'evening' && inn.length && Math.random() < 0.35) { const f2 = frontOf(pick(inn), 0.75); t = [f2[0] + rand(-0.3, 0.3), f2[1] + rand(-0.15, 0.2)]; }
       else if (f.length && Math.random() < 0.7) { const fb = pick(f), a = rand(0, TAU), rr = fb.t === 'bench' || fb.t === 'arch' ? 0.42 : 0.74; t = [fb.i + 0.5 + Math.cos(a) * rr, fb.j + 0.5 + Math.sin(a) * rr]; }
       else if (lamps.length && Math.random() < 0.6) { const lb = pick(lamps); t = randLand([lb.i + 0.5, lb.j + 0.5], 1.2); }
@@ -2098,6 +2232,7 @@ const LINES = {
   field: [['Les pousses sortent de terre !', 'Le printemps, c’est la vie.'], ['Les blés sont dorés !', 'Quelle chaleur aux champs.'], ['Regarde ces citrouilles !', 'C’est la saison des récoltes.'], ['Rien ne pousse en hiver…', 'Le champ se repose.']],
   lumber: ['Attention, ça tombe !', 'Du bon bois, ça.', 'Encore une bûche !'],
   fish: ['Ça mord aujourd’hui !', 'Regarde ce poisson !', 'La mer est calme.'],
+  cafe: ['Un petit café ?', 'Aujourd’hui : plat du jour maison !', 'Installez-vous en terrasse !', 'Ça sent bon en cuisine.'],
   bakery: ['Pain tout chaud !', 'Ça sent bon le croissant.', 'Une baguette ?'],
   mill: ['Les ailes tournent bien.', 'Belle farine aujourd’hui.', 'Le vent est avec nous !'],
   quarry: ['Quelle belle pierre !', 'Ça, c’est du solide.', 'Encore un bloc !'],
@@ -2156,6 +2291,7 @@ function lineFor(v) {
   if (questOf(v) && Math.random() < 0.5) return questOf(v).txt;
   if (W.rain) return pick(SEA === 3 ? LINES.snow : LINES.rain);
   if (v.kid) return pick(LINES.kid);
+  if (v.perso !== undefined && Math.random() < 0.25) return pick(PLINES[v.perso]);
   if (v.k === 'work') { if (!v.job) return pick(LINES.wander); const t = B(v.job).t; return t === 'field' ? pick(LINES.field[SEA]) : pick(LINES[t] || LINES.leisure); }
   if (Math.random() < 0.3) return wish(v);
   if (Math.random() < 0.3) return pick(LINES.season[SEA]);
@@ -2196,7 +2332,7 @@ function updateVillager(v, dt, h) {
     else { v.wait -= dt; if (v.wait <= 0 && !HOMEK[k] && k !== 'fest') choose(v); }
   }
   v.chatT -= dt;
-  if (Math.random() < dt * (k === 'fest' ? 0.08 : 0.045)) say(v, lineFor(v));
+  if (Math.random() < dt * (k === 'fest' ? 0.08 : 0.045) * (v.perso === 6 ? 1.8 : v.perso === 1 ? 0.5 : 1)) say(v, lineFor(v));
   if ((k === 'leisure' || k === 'evening' || k === 'fest' || k === 'play') && v.chatT <= 0) {
     const o = W.v.find((u) => u !== v && !u.asleep && Math.hypot(u.x - v.x, u.z - v.z) < 1.6 && u.chatT <= 0);
     if (o && Math.random() < 0.7) { chat(v, o); v.chatT = o.chatT = rand(6, 11); if (k !== 'fest') v.wait = o.wait = 4; }
@@ -2323,7 +2459,7 @@ function checkTrophies() { if (!W) return; for (const t of TROPHIES) if (!W.trop
 function catchFish() {
   const night = W.hour < 6 || W.hour > 20, pool = FISH.filter((f) => f[2].includes(SEA) && (!f[4] || night)), tot = pool.reduce((s, f) => s + f[3], 0);
   let r = Math.random() * tot, F2 = pool[0]; for (const f of pool) { r -= f[3]; if (r <= 0) { F2 = f; break; } }
-  const first = !W.fish[F2[0]]; W.fish[F2[0]] = (W.fish[F2[0]] || 0) + 1; W.food += 2;
+  const first = !W.fish[F2[0]]; W.fish[F2[0]] = (W.fish[F2[0]] || 0) + 1; W.food += 2; W.pantry.poisson = (W.pantry.poisson || 0) + 1; goalHit('fish');
   toast('🎣 ' + F2[1] + ' ' + F2[0] + (first ? ' : nouvelle espèce !' : ' !') + ' (+2 nourriture)'); Snd.win();
   if (first) logE('Nouvelle prise pour la collection : ' + F2[0] + '.');
   floaters.push({ x: rod.x, y: 0.2, z: rod.z, t: 0, life: 1.6, text: F2[1], col: '#2d2a35' });
@@ -2362,6 +2498,14 @@ function hourly(h) {
   if (h === 15 && festDay()) { const team = adults().filter((v) => !v.asleep).sort(() => Math.random() - 0.5).slice(0, 3); for (const v of team) { v.deco = W.day; v.k = ''; } if (team.length) { toast('🎈 ' + team.map((v) => v.name).join(', ') + ' installent les décorations de la fête !'); for (const v of team) setTimeout(() => say(v, pick(LINES.deco)), 400 + Math.random() * 1500); } }
   if (h === 8 && !festDay() && W.v.some((v) => v.deco === W.day - 1) && !decoDown()) toast('🧺 L’équipe de la fête range les décorations.');
   if (h === 9 || h === 16) deliverMail();
+  if (h >= 9 && h <= 17 && SEA <= 1) { const nc = W.b.filter((b) => b.t === 'cherry' || (b.t === 'tree' && b.v === 2)).length; if (nc) W.pantry.fruits = (W.pantry.fruits || 0) + nc * 0.04; }
+  if (h >= 10 && h <= 18) for (const b of W.b) {
+    if (b.t !== 'cafe' || !b.workers.length) continue; const wv = VIL(b.workers[0]); if (!wv || wv.k !== 'work') continue;
+    const stock = RECIPES.filter((r) => (W.dishes[r[0]] || 0) >= 1);
+    if (stock.length) { const r = pick(stock); W.dishes[r[0]]--; W.coin += r[4]; W.stats.sold++; goalHit('sell'); floaters.push({ x: b.i + 0.5, y: 1.1, z: b.j + 0.5, t: 0, life: 1.8, text: r[2] + ' +' + r[4] + ' pièces', col: RESCOL.c }); const cl = adults().filter((u) => !u.asleep && u !== wv); if (cl.length) { const u = pick(cl); u.boost = (u.boost || 0) + (u.perso === 2 ? 8 : 4); } }
+    else if (W.food >= 2) { W.food -= 1; W.coin += 1; floaters.push({ x: b.i + 0.5, y: 1.1, z: b.j + 0.5, t: 0, life: 1.6, text: '☕ +1 pièce', col: RESCOL.c }); }
+  }
+  if (h === 18 && festDay()) { let n = 0; for (const r of RECIPES) while ((W.dishes[r[0]] || 0) >= 1 && n < 3) { W.dishes[r[0]]--; n++; } if (n) { for (const v of W.v) v.boost = (v.boost || 0) + 5 * n; setTimeout(() => toast('🍽️ Banquet de la fête : ' + n + ' plat' + (n > 1 ? 's' : '') + ' fait maison partagé' + (n > 1 ? 's' : '') + ' ! Tout le monde se régale.'), 1500); } }
   if (h === 7 && festDay()) { const v = pick(adults()); if (v) queueLetter(v, 'fest'); }
   spawnWild(h);
   if (h === 8 && festDay()) toast('🎉 Ce soir, c’est ' + SEASONS[SEA].fest + ' sur la place !');
@@ -2381,6 +2525,7 @@ function hourly(h) {
     else if (b.t === 'greenhouse' && (b.stage || 0) >= PROJECTS.greenhouse.length) pr = { f: 1.2 };
     if (!pr) continue;
     let y = 1;
+    { const ip = ING_PROD[b.t]; if (ip) W.pantry[ip[0]] = (W.pantry[ip[0]] || 0) + ip[1] * ((b.lv || 1) >= 2 ? 1.5 : 1) * (b.t === 'field' ? FIELD_F[SEA] * 1.6 : 1); if (b.t === 'field' && (b.lv || 1) >= 2) W.pantry.fruits = (W.pantry.fruits || 0) + 0.3; if (b.t === 'garden' && SEA === 1) W.pantry.fruits = (W.pantry.fruits || 0) + 0.08; if (pr.f) goalHit('food', pr.f); }
     for (const k of Object.keys(pr)) { W[RES[k]] += pr[k]; if (pr[k] >= 0.1) { floaters.push({ x: b.i + 0.5, y, z: b.j + 0.5, t: 0, life: 1.6, text: '+' + fr(pr[k]) + ' ' + RESNAME[k], col: RESCOL[k] }); y += 0.35; } }
   }
   if (h === 19) { W.food -= W.v.reduce((s, v) => s + (v.kid ? 0.5 : 1), 0) * (SEA === 3 ? 1.15 : 1); W.hungry = W.food < 0; if (W.food < 0) { W.food = 0; toast('Les habitants n’ont pas assez mangé ce soir…'); } }
@@ -2389,6 +2534,7 @@ function hourly(h) {
     const hb = v.home && B(v.home);
     let t = 50 + (W.hungry ? -25 : 15) + (v.kid ? (has('school') ? 8 : 0) + (has('playground') ? 8 : 0) : (v.job ? 10 : -6)) + (hb ? Math.min(20, decorNear(hb.i, hb.j, 2.5)) : -20) + (has('fountain') ? 5 : 0) + (has('bakery') ? 4 : 0) + (has('lamp') ? 3 : 0) + (has('kiosk') ? 4 : 0) + (hasStaffed('kiosk') ? 3 : 0) + (has('pond') ? 2 : 0) + (W.b.some((b) => TYPES[b.t].project && (b.stage || 0) >= PROJECTS[b.t].length) ? 6 : 0) + (hasStaffed('library') ? 4 : 0) + (mayor ? 5 : 0) + (hasStaffed('inn') ? 3 : 0) + (has('market') ? 2 : 0) + (has('playground') && !v.kid ? 2 : 0) - (W.rain ? 3 : 0);
     t += (v.partner ? 5 : 0) + (petOf(v) ? 5 : 0) + Math.min(6, friendsOf(v).length * 2) + (festActive() ? 10 : 0) + (v.boost || 0);
+    t += [6, 0, has('cafe') ? 6 : 0, has('observatory') ? 5 : 0, has('playground') || has('swing') ? 5 : 0, hb ? Math.min(6, decorNear(hb.i, hb.j, 2.5) / 4) : 0, Math.min(6, friendsOf(v).length * 2), -6][v.perso || 0] || 0;
     v.boost = (v.boost || 0) * 0.85; if (v.boost < 0.5) v.boost = 0;
     v.mood = clamp(lerp(v.mood, t, 0.25), 0, 100); v.think = wish(v);
   }
@@ -2427,8 +2573,8 @@ function updMe(rdt) {
 function meArrive(a) {
   const M = W.me;
   if (a.k === 'talk') { const v = VIL(a.id); if (!v) return; v.tx = v.x; v.tz = v.z; v.wait = Math.max(v.wait || 0, 4); v.fx = M.x > v.x ? 1 : -1; M.fx = -v.fx; const nm = meName() ? ' ' + meName() : '', nc = meName() ? ', ' + meName() : '';
-    say(v, pick(['Salut' + nm + ' !', 'Oh, bonjour' + nm + ' !', 'Quelle belle journée' + nc + ' !', 'Tu passes me voir ? Ça me fait plaisir !', 'Coucou' + nm + ', tu as vu la mer ce matin ?']));
-    if (v.talkDay !== W.day) { v.talkDay = W.day; v.talks = (v.talks || 0) + 1; v.boost = (v.boost || 0) + 3; if (v.talks % 3 === 0 && (v.hearts || 0) < 5) { v.hearts = (v.hearts || 0) + 1; floaters.push({ x: v.x, y: 0.9, z: v.z, t: 0, life: 1.6, text: '♥', col: '#ff6b8a' }); toast('♥ ' + v.name + ' t’apprécie de plus en plus !'); checkTrophies(); } }
+    if (v.perso !== undefined && Math.random() < 0.45) say(v, pick(PLINES[v.perso])); else say(v, pick(['Salut' + nm + ' !', 'Oh, bonjour' + nm + ' !', 'Quelle belle journée' + nc + ' !', 'Tu passes me voir ? Ça me fait plaisir !', 'Coucou' + nm + ', tu as vu la mer ce matin ?']));
+    if (v.talkDay !== W.day) { v.talkDay = W.day; v.talks = (v.talks || 0) + 1; goalHit('talk'); v.boost = (v.boost || 0) + 3; if (v.talks % 3 === 0 && (v.hearts || 0) < 5) { v.hearts = (v.hearts || 0) + 1; floaters.push({ x: v.x, y: 0.9, z: v.z, t: 0, life: 1.6, text: '♥', col: '#ff6b8a' }); toast('♥ ' + v.name + ' t’apprécie de plus en plus !'); checkTrophies(); } }
     openSheetV(v); Snd.tap(); }
   else if (a.k === 'item') { const k = W.items.indexOf(a.it); if (k >= 0) collectItem(k); }
   else if (a.k === 'bld') { const b = B(a.id); if (b) { openSheetB(b); Snd.tap(); } }
@@ -2498,7 +2644,7 @@ function updWild(dt, rdt) {
 function wildPos(a) { if (a.sp === 'owl') return [a.x, (a.tree ? 0.95 : 0.8), a.z]; if (a.sp === 'butterfly') return [a.hx + Math.cos(a.t * 0.7) * 0.5, 0.45 + Math.sin(a.t * 2.3) * 0.12, a.hz + Math.sin(a.t * 0.9) * 0.5]; return [a.x, 0, a.z]; }
 function pickWild(x, y) { for (const a of wild) { const p = wildPos(a), q = P(p[0], p[1] + 0.08, p[2], pA); if (Math.hypot(q[0] - x, q[1] - y + 6) < Math.max(26, CAM.s * 0.45)) return a; } return null; }
 function observeWild(a) {
-  const sp = WILD.find((w) => w[0] === a.sp), first = !W.fauna[a.sp]; W.fauna[a.sp] = (W.fauna[a.sp] || 0) + 1; Snd.win();
+  const sp = WILD.find((w) => w[0] === a.sp), first = !W.fauna[a.sp]; W.fauna[a.sp] = (W.fauna[a.sp] || 0) + 1; Snd.win(); goalHit('wild');
   if (first) { W.coin += 3; toast(sp[2] + ' Nouvel animal observé : ' + sp[1] + ' ! (+3 pièces)'); logE('Animal sauvage observé pour la première fois : ' + sp[1] + '.'); } else toast(sp[2] + ' ' + sp[1] + ' (vu ' + W.fauna[a.sp] + ' fois)');
   const p = wildPos(a); floaters.push({ x: p[0], y: p[1] + 0.5, z: p[2], t: 0, life: 1.4, text: '✦', col: '#ffd23f' }); checkTrophies(); save();
 }
@@ -2533,10 +2679,13 @@ function writeLetter(v, kind, extra) {
     couple: ['Je voulais te le dire en premier… je suis amoureux' + (v.g ? 'se' : '') + ' de ' + extra + ' ! Nous allons vivre ensemble. Merci pour cette île où tout est possible.'],
     fest: ['Ce soir, c’est ' + SEASONS[SEA].fest + ' ! Tout le village sera sur la place. Tu viens danser avec nous ?'],
     contest: ['On a gagné le concours de jardinage ! Je n’en reviens pas. Viens voir nos fleurs, elles sont magnifiques.'],
+    recipe: ['J’ai envie de partager ma recette de ' + ((recipeOf(extra) || [])[1] || '') + ' avec toi. Essaie-la au café, tu m’en diras des nouvelles !', 'Ma grand-mère m’a appris à faire ' + ((recipeOf(extra) || [])[1] || '') + '. Je te confie la recette, prends-en soin !'],
     random: ['Petit mot pour te dire que je me plais beaucoup ici. Être ' + job + ' sur cette île, c’est un rêve.', 'Le ' + sea + ' est ma saison préférée sur l’île. Le matin, la lumière sur la mer est magique.', 'J’ai trouvé un joli coquillage sur la plage et j’ai pensé à toi. Je te le donne !', 'Hier soir, j’ai regardé les étoiles depuis ma fenêtre. Quelle chance on a de vivre ici.', pet ? pet.name + ' a encore fait des bêtises aujourd’hui, mais je l’adore. Il te passe le bonjour !' : 'J’aimerais bien adopter un petit animal un jour. Un chat, peut-être ?', 'Merci de prendre soin de nous tous. On se sent bien sur cette île.'],
   };
   txt = pick(T2[kind] || T2.random);
-  if (kind === 'random' && txt.includes('coquillage')) gift = { c: 4 };
+  if (kind === 'recipe') gift = { r: extra };
+  else if (kind === 'random' && txt.includes('coquillage')) gift = { c: 4 };
+  else if (kind === 'random' && v.perso === 2 && Math.random() < 0.5) gift = pick([{ i: 'oeufs', n: 3 }, { i: 'lait', n: 2 }, { i: 'farine', n: 3 }, { i: 'miel', n: 1 }]);
   else if (kind !== 'fest' && kind !== 'baby' && Math.random() < 0.35) gift = pick([{ c: 5 }, { w: 6 }, { f: 6 }, { s: 4 }]);
   W.mail.unshift({ id: W.nextId++, from: v.name, vid: v.id, day: W.day, sea: SEA, txt, gift, read: false });
   if (W.mail.length > 40) W.mail.length = 40;
@@ -2545,6 +2694,7 @@ function writeLetter(v, kind, extra) {
 function deliverMail() {
   let n = 0;
   while (W.mailQ.length && n < 2) { const q = W.mailQ.shift(), v = VIL(q.vid); if (v) { writeLetter(v, q.kind, q.extra); n++; } }
+  { const pend = W.mail.filter((m) => m.gift && m.gift.r && !m.took).map((m) => m.gift.r), lockedR = RECIPES.filter((r) => r[5] === 1 && !W.recipes.includes(r[0]) && !pend.includes(r[0])); if (n < 2 && lockedR.length && has('cafe') && Math.random() < 0.35) { const c2 = adults().filter((v) => (v.hearts || 0) >= 1 || v.perso === 2); if (c2.length) { writeLetter(pick(c2), 'recipe', pick(lockedR)[0]); n++; } } }
   if (n < 2 && Math.random() < 0.4) { const c = adults().filter((v) => (v.hearts || 0) >= 1 || (v.talks || 0) >= 1); const v = pick(c.length ? c : adults()); if (v) { writeLetter(v, 'random'); n++; } }
   if (n) { toast('✉️ Tu as reçu ' + (n > 1 ? n + ' lettres' : 'une lettre de ' + W.mail[0].from) + ' !'); Snd.arrive(); checkTrophies(); }
 }
@@ -2555,7 +2705,7 @@ function renderMail() {
   if (mailOpen) {
     const m = W.mail.find((x) => x.id === mailOpen); if (!m) { mailOpen = 0; return renderMail(); }
     m.read = true;
-    L.innerHTML = '<div class="paper"><div class="pd">Jour ' + m.day + ' · ' + SEASONS[m.sea || 0].n + '</div><p>' + escH(hello()) + '</p><p>' + escH(m.txt) + '</p><p class="sig">— ' + escH(m.from) + '</p>' + (m.gift ? (m.took ? '<p class="pd">Cadeau reçu : ' + costTxt(m.gift) + ' ✔</p>' : '<button class="big" data-m="take">🎁 Prendre le cadeau (' + costTxt(m.gift) + ')</button>') : '') + '</div><button class="big alt" data-m="back">← Toutes les lettres</button>';
+    L.innerHTML = '<div class="paper"><div class="pd">Jour ' + m.day + ' · ' + SEASONS[m.sea || 0].n + '</div><p>' + escH(hello()) + '</p><p>' + escH(m.txt) + '</p><p class="sig">— ' + escH(m.from) + '</p>' + (m.gift ? (m.took ? '<p class="pd">Cadeau reçu : ' + giftTxt(m.gift) + ' ✔</p>' : '<button class="big" data-m="take">🎁 Prendre le cadeau (' + giftTxt(m.gift) + ')</button>') : '') + '</div><button class="big alt" data-m="back">← Toutes les lettres</button>';
   } else L.innerHTML = W.mail.map((m) => '<button class="mrow' + (m.read ? ' read' : '') + '" data-mid="' + m.id + '"><i></i><div class="t"><b>' + escH(m.from) + (m.gift && !m.took ? ' 🎁' : '') + '</b><span>' + escH(m.txt) + '</span></div><span style="flex:none">J' + m.day + '</span></button>').join('') || '<div class="jl">Pas encore de lettre. Parle aux habitants et offre-leur des cadeaux : ils t’écriront !</div>';
 }
 $('#mailList').addEventListener('click', (e) => {
@@ -2563,8 +2713,145 @@ $('#mailList').addEventListener('click', (e) => {
   if (r) { mailOpen = +r.dataset.mid; Snd.tap(); renderMail(); return; }
   if (!b) return;
   if (b.dataset.m === 'back') { mailOpen = 0; Snd.tap(); renderMail(); }
-  else if (b.dataset.m === 'take') { const m = W.mail.find((x) => x.id === mailOpen); if (m && m.gift && !m.took) { m.took = true; pay(m.gift, -1); Snd.win(); toast('🎁 Merci ' + m.from + ' ! ' + costTxt(m.gift)); save(); renderMail(); } }
+  else if (b.dataset.m === 'take') { const m = W.mail.find((x) => x.id === mailOpen); if (m && m.gift && !m.took) { m.took = true; takeGift(m.gift); Snd.win(); if (!m.gift.r) toast('🎁 Merci ' + m.from + ' ! +' + giftTxt(m.gift)); save(); renderMail(); } }
 });
+/* ---------- cuisine ---------- */
+const recipeOf = (id) => RECIPES.find((r) => r[0] === id);
+const dishCount = () => Object.values(W.dishes || {}).reduce((a, n) => a + (n || 0), 0);
+function giftTxt(g) { if (!g) return ''; if (g.r) { const r = recipeOf(g.r); return 'la recette « ' + (r ? r[1] : '?') + ' »'; } if (g.i) return g.n + ' ' + ING[g.i][0].toLowerCase() + ' ' + ING[g.i][1]; return costTxt(g); }
+function takeGift(g) { if (!g) return; if (g.r) learnRecipe(g.r); else if (g.i) W.pantry[g.i] = (W.pantry[g.i] || 0) + g.n; else pay(g, -1); }
+function learnRecipe(id, from) { if (!recipeOf(id) || W.recipes.includes(id)) return false; W.recipes.push(id); const r = recipeOf(id); toast('📖 Nouvelle recette : ' + r[2] + ' ' + r[1] + ' !'); logE('Nouvelle recette apprise : ' + r[1] + (from ? ' (grâce à ' + from + ')' : '') + '.'); return true; }
+function canCook(r) { for (const k in r[3]) if ((W.pantry[k] || 0) < r[3][k]) return false; return true; }
+function cook(id) {
+  const r = recipeOf(id); if (!r || !W.recipes.includes(id)) return;
+  if (!canCook(r)) { toast('Il manque des ingrédients pour ' + r[1] + '.'); Snd.no(); return; }
+  for (const k in r[3]) W.pantry[k] -= r[3][k]; W.dishes[id] = (W.dishes[id] || 0) + 1; W.stats.cooked++; goalHit('cook');
+  Snd.place(); toast(r[2] + ' ' + r[1] + ' est prêt ! (' + W.dishes[id] + ' en réserve)');
+  const cb = W.b.find((b) => b.t === 'cafe'); if (cb) floaters.push({ x: cb.i + 0.5, y: 1, z: cb.j + 0.5, t: 0, life: 1.4, text: r[2], col: '#2d2a35' });
+  checkTrophies(); save(); renderCook();
+}
+function openCook() { if (!has('cafe')) { toast('🍳 Construis d’abord un Café (onglet Métiers) pour cuisiner.'); Snd.no(); return; } renderCook(); $('#cook').classList.add('show'); }
+function renderCook() {
+  $('#pantry').innerHTML = Object.keys(ING).map((k) => '<span>' + ING[k][1] + ' ' + ING[k][0] + ' ' + Math.floor(W.pantry[k] || 0) + '</span>').join('');
+  const ds = RECIPES.filter((r) => (W.dishes[r[0]] || 0) >= 1);
+  $('#dishList').innerHTML = ds.length ? '<span style="background:none;padding-left:0">Plats prêts :</span>' + ds.map((r) => '<span>' + r[2] + ' ×' + W.dishes[r[0]] + '</span>').join('') : '<span style="background:none;padding-left:0;font-weight:600;color:#7a6f80">Aucun plat prêt : le café sert juste du café (1 pièce).</span>';
+  $('#cookList').innerHTML = RECIPES.map((r) => {
+    const known = W.recipes.includes(r[0]);
+    if (!known) return '<div class="rrow lock"><span class="em">❔</span><div><b>Recette secrète</b><small>' + (r[5] === 2 ? 'Récompense d’un événement de saison' : 'Un habitant te l’enverra peut-être par courrier') + '</small></div><span></span></div>';
+    const need = Object.keys(r[3]).map((k) => { const ok = (W.pantry[k] || 0) >= r[3][k]; return (ok ? '' : '<i>') + ING[k][1] + ' ' + r[3][k] + (ok ? '' : '</i>'); }).join(' · ');
+    return '<div class="rrow"><span class="em">' + r[2] + '</span><div><b>' + r[1] + '</b><small>' + need + ' · se vend ' + r[4] + ' pièces</small></div><button class="sbuy" data-ck="' + r[0] + '"' + (canCook(r) ? '' : ' disabled') + '>Cuisiner</button></div>';
+  }).join('');
+}
+$('#cookList').addEventListener('click', (e) => { const b = e.target.closest('[data-ck]'); if (!b || b.disabled) return; Snd.init(); cook(b.dataset.ck); });
+function giveDish(v, id) {
+  const r = recipeOf(id); if (!r || !(W.dishes[id] >= 1)) return;
+  if (v.giftDay === W.day) { toast(v.name + ' a déjà reçu un cadeau aujourd’hui.'); return; }
+  W.dishes[id]--; v.giftDay = W.day; const fav = v.favDish === id, gour = v.perso === 2;
+  v.hearts = Math.min(5, (v.hearts || 0) + 1 + (fav ? 1 : 0) + (gour ? 1 : 0)); v.boost = (v.boost || 0) + 12 + (fav ? 12 : 0) + (gour ? 6 : 0); if (fav) v.favDishKnown = true;
+  say(v, fav ? 'Mon plat préféré !! Comment tu savais ?' : gour ? 'Miam ! Tu me connais bien !' : pick(['Fait maison ? Merci !', 'Ça a l’air délicieux !', 'Quel régal, merci !']));
+  toast(r[2] + ' ' + (fav ? v.name + ' adore ce plat !' : v.name + ' se régale !')); Snd.win(); queueLetter(v, 'gift'); goalHit('gift');
+  for (let k = 0; k < (fav ? 5 : 3); k++) floaters.push({ x: v.x, y: 0.9, z: v.z, t: k * 0.2, life: 1.6, text: '♥', col: '#ff6b8a' });
+  if (v.hearts >= 5 && !v.bff) { v.bff = true; logE(v.name + ' te considère comme son meilleur ami.'); }
+  checkTrophies(); save(); lastSheetHTML = ''; updateSheet();
+}
+const persoName = (v) => PERSOS[v.perso || 0][v.g ? 1 : 0];
+function persoTag(v) { const P2 = PERSOS[v.perso || 0], r = recipeOf(v.favDish), known = r && W.recipes.includes(r[0]); return P2[2] + ' ' + persoName(v) + ' · Plat préféré : ' + (known ? r[2] + ' ' + r[1] : 'un plat que tu ne sais pas encore cuisiner'); }
+/* ---------- objectifs du jour ---------- */
+function goalTxt(g) { const d = GOALDEF.find((x) => x[0] === g.k); return (g.need === 1 && d[0] !== 'food' ? d[1] : d[2]).replace('{n}', g.need); }
+function newGoals() {
+  const pool = GOALDEF.filter((d) => !d[6] || d[6]()).sort(() => Math.random() - 0.5).slice(0, 3);
+  W.dg = { day: W.day, bonus: false, list: pool.map((d, k) => { const need = d[3] + ((Math.random() * (d[4] - d[3] + 1)) | 0); return { k: d[0], need, n: 0, claimed: false, rw: Object.assign({ c: d[5] + Math.min(4, need) }, k === 0 ? { w: 3 } : k === 1 ? { f: 3 } : {}) }; }) };
+}
+function startEvent() { const E = EVENTS[SEA]; W.ev = { day: W.day, sea: SEA, n: 0, need: E.k === 'harvest' && !has('cafe') ? 30 : E.need, claimed: false }; if (W.hour < 20) { toast(E.em + ' Événement du jour : ' + E.name + ' ! (touche 🎯)'); logE('Événement de saison : ' + E.name + '.'); } }
+function goalHit(k, amt) {
+  if (!W || !W.dg) return; amt = amt || 1;
+  for (const g of W.dg.list) { if (g.k !== k || g.claimed || g.n >= g.need) continue; g.n = Math.min(g.need, g.n + amt); if (g.n >= g.need) { toast('🎯 Objectif réussi : ' + goalTxt(g) + ' !'); Snd.win(); } }
+  const ev = W.ev; if (ev && ev.day === W.day && !ev.claimed && ev.n < ev.need) { const E = EVENTS[ev.sea]; let hit = E.k === k; if (E.k === 'harvest') hit = has('cafe') ? k === 'cook' : k === 'food'; if (hit) { ev.n = Math.min(ev.need, ev.n + amt); if (ev.n >= ev.need) { toast(E.em + ' Événement réussi : ' + E.name + ' ! Va chercher ta récompense (🎯).'); Snd.win(); } } }
+}
+const goalsReady = () => !W || !W.dg ? 0 : W.dg.list.filter((g) => g.n >= g.need && !g.claimed).length + (W.ev && W.ev.day === W.day && W.ev.n >= W.ev.need && !W.ev.claimed ? 1 : 0) + (W.dg.list.every((g) => g.claimed) && !W.dg.bonus ? 1 : 0);
+function openGoals() { renderGoals(); $('#goals').classList.add('show'); }
+function renderGoals() {
+  const L = []; const ev = W.ev && W.ev.day === W.day ? W.ev : null;
+  if (ev) { const E = EVENTS[ev.sea], r = recipeOf(E.r), done = ev.n >= ev.need; L.push('<div class="evcard"><h4>' + E.em + ' ' + E.name + '</h4><p>' + (E.k === 'harvest' && !has('cafe') ? 'Récolter 30 nourriture aujourd’hui.' : E.txt) + '</p><div class="gbar"><i style="width:' + Math.round(100 * ev.n / ev.need) + '%"></i></div><p style="margin-top:4px">' + Math.floor(ev.n) + ' / ' + ev.need + ' · Récompense : 15 pièces + recette ' + r[2] + ' ' + r[1] + '</p>' + (ev.claimed ? '<p><b>✔ Récompense reçue</b></p>' : done ? '<button class="big" data-gk="ev" style="margin-top:8px">🎁 Récupérer</button>' : '') + '</div>'); }
+  else { const next = DPS - ((W.day - 1) % DPS) - 1; L.push('<div class="evcard"><h4>' + EVENTS[SEA].em + ' Prochain événement : ' + EVENTS[SEA].name + '</h4><p>' + (next ? 'Dans ' + next + ' jour' + (next > 1 ? 's' : '') + ', le jour de la fête.' : 'Aujourd’hui, dès 6 h du matin.') + '</p></div>'); }
+  W.dg.list.forEach((g, k) => { const done = g.n >= g.need; L.push('<div class="goal' + (g.claimed ? ' claimed' : done ? ' ok' : '') + '"><div><b>' + goalTxt(g) + '</b><div class="gbar"><i style="width:' + Math.round(100 * g.n / g.need) + '%"></i></div><span>' + Math.floor(g.n) + ' / ' + g.need + ' · 🎁 ' + costTxt(g.rw) + '</span></div><button class="sbuy" data-gk="' + k + '"' + (done && !g.claimed ? '' : ' disabled') + '>' + (g.claimed ? '✔' : 'Récupérer') + '</button></div>'); });
+  const all = W.dg.list.every((g) => g.claimed);
+  L.push(W.dg.bonus ? '<div class="jl">✔ Coffre du jour ouvert. Reviens demain pour de nouveaux objectifs !</div>' : all ? '<button class="big" data-gk="bonus">🎁 Ouvrir le coffre du jour</button>' : '<div class="jl">Réussis les 3 objectifs pour ouvrir le coffre du jour 🎁</div>');
+  $('#goalList').innerHTML = L.join('');
+  $('#goalsSub').textContent = 'Jour ' + W.day + ' · ' + SEASONS[SEA].n + ' · de nouveaux objectifs chaque matin.';
+}
+$('#goalList').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-gk]'); if (!b || b.disabled) return; Snd.init(); const k = b.dataset.gk;
+  if (k === 'ev') { const ev = W.ev, E = EVENTS[ev.sea]; if (ev.claimed || ev.n < ev.need) return; ev.claimed = true; W.coin += 15; learnRecipe(E.r); W.stats.events++; W.evDone = W.evDone || []; if (!W.evDone.includes(ev.sea)) W.evDone.push(ev.sea); toast(E.em + ' ' + E.name + ' : +15 pièces et une nouvelle recette !'); Snd.win(); for (let q = 0; q < 6; q++) fw.push({ r: 1, x: C + rand(-2, 2), y: 0.6, z: C + rand(-2, 2), vx: 0, vy: rand(6, 7), vz: 0, t: -q * 0.3, life: rand(1, 1.2), col: pick(['#ff6b8a', '#ffd23f', '#7ad7ff', '#b8ff7a']) }); }
+  else if (k === 'bonus') { if (W.dg.bonus || !W.dg.list.every((g) => g.claimed)) return; W.dg.bonus = true; W.coin += 10; const ks = Object.keys(ING).sort(() => Math.random() - 0.5).slice(0, 3); for (const i of ks) W.pantry[i] = (W.pantry[i] || 0) + 2; let extra = ''; const lockedR = RECIPES.filter((r) => r[5] === 1 && !W.recipes.includes(r[0])); if (lockedR.length && Math.random() < 0.35) { const r = pick(lockedR); learnRecipe(r[0]); extra = ' et la recette ' + r[1]; } toast('🎁 Coffre du jour : +10 pièces, des ingrédients (' + ks.map((i) => ING[i][1]).join(' ') + ')' + extra + ' !'); Snd.win(); }
+  else { const g = W.dg.list[+k]; if (!g || g.claimed || g.n < g.need) return; g.claimed = true; pay(g.rw, -1); W.stats.goals++; toast('🎯 Récompense : ' + costTxt(g.rw) + ' !'); Snd.win(); }
+  checkTrophies(); save(); renderGoals();
+});
+/* ---------- petit train ---------- */
+let TRACK = null; const TRAIN = { s: 0, stop: 0, sid: '', ss: 0, smoke: 0, lastDel: -99 }, TMESH = [];
+function getTrack() {
+  if (TRACK) return TRACK;
+  const n = 120, rs = [];
+  for (let k = 0; k < n; k++) { const a = k / n * TAU, ca = Math.cos(a), sa = Math.sin(a); let re = 3; for (let r = 0; r < 22; r += 0.2) { const i = Math.floor(C + ca * r), j = Math.floor(C + sa * r); if (i >= 0 && j >= 0 && i < N && j < N && land[i][j] && !isle[i][j]) re = r; } rs.push(re + 1.55); }
+  for (let ps = 0; ps < 3; ps++) { const o = rs.slice(); for (let k = 0; k < n; k++) { let sm = 0; for (let d = -3; d <= 3; d++) sm += o[(k + d + n) % n]; rs[k] = Math.max(o[k], sm / 7); } }
+  for (let ps = 0; ps < 4; ps++) { const o = rs.slice(); for (let k = 0; k < n; k++) rs[k] = (o[(k + n - 1) % n] + 2 * o[k] + o[(k + 1) % n]) / 4 + 0.03; }
+  const pts = []; for (let k = 0; k < n; k++) { const a = k / n * TAU; pts.push([C + Math.cos(a) * rs[k], C + Math.sin(a) * rs[k], 0]); }
+  let L = 0; for (let k = 0; k < n; k++) { pts[k][2] = L; const q = pts[(k + 1) % n]; L += Math.hypot(q[0] - pts[k][0], q[1] - pts[k][1]); }
+  TRACK = { pts, L }; return TRACK;
+}
+function trackAt(sv) { const T = getTrack(), Pt = T.pts, n = Pt.length; sv = ((sv % T.L) + T.L) % T.L; let k = 0; while (k < n - 1 && Pt[k + 1][2] <= sv) k++; const a = Pt[k], b = Pt[(k + 1) % n], segL = (k + 1 < n ? b[2] : T.L) - a[2], t = segL > 0 ? (sv - a[2]) / segL : 0; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, Math.atan2(b[1] - a[1], b[0] - a[0])]; }
+function nearestTrack(x, z) { const Pt = getTrack().pts; let bk = 0, bd = 1e9; Pt.forEach((p, k) => { const d = Math.hypot(p[0] - x, p[1] - z); if (d < bd) { bd = d; bk = k; } }); return bk; }
+function trainMesh(kind) {
+  if (TMESH[kind]) return TMESH[kind]; const m = mk(), l0 = LAYER; LAYER = 0;
+  BOX(m, -0.2, 0.025, -0.07, 0.21, 0.065, 0.07, '#3b3b44');
+  for (const x of kind === 0 ? [-0.12, 0.0, 0.13] : [-0.11, 0.11]) for (const z of [-0.075, 0.075]) BOX(m, x - 0.034, 0, z - 0.012, x + 0.034, 0.065, z + 0.012, '#1f1f24');
+  if (kind === 0) {
+    LOGX(m, -0.04, 0.2, 0.135, 0, 0.068, '#c0392b', '#3b3b44');
+    BOX(m, -0.2, 0.065, -0.08, -0.04, 0.26, 0.08, '#c0392b'); BOX(m, -0.22, 0.26, -0.095, -0.02, 0.285, 0.095, '#2d2a35');
+    WINF(m, -0.12, 0.2, 0.082, 0, 1, 0.035, 0.03, false); WINF(m, -0.12, 0.2, -0.082, 0, -1, 0.035, 0.03, false);
+    PRISM(m, 0.15, 0, 0.022, 0.2, 0.3, 6, '#2d2a35'); FRUST(m, 0.15, 0, 0.024, 0.038, 0.3, 0.335, 6, '#2d2a35');
+    BOX(m, 0.03, 0.2, -0.025, 0.08, 0.24, 0.025, '#e8c25a'); BOX(m, 0.21, 0.02, -0.06, 0.25, 0.06, 0.06, '#e8c25a');
+  } else if (kind === 1) {
+    BOX(m, -0.18, 0.065, -0.078, 0.18, 0.22, 0.078, '#2f7a6a'); BOX(m, -0.2, 0.22, -0.09, 0.2, 0.245, 0.09, '#f2e6c8');
+    for (const x of [-0.1, 0.0, 0.1]) { WINF(m, x, 0.16, 0.08, 0, 1, 0.03, 0.03, false); WINF(m, x, 0.16, -0.08, 0, -1, 0.03, 0.03, false); }
+  } else {
+    BOX(m, -0.17, 0.065, -0.075, 0.17, 0.14, 0.075, '#8a5a3c', '#5a3a26');
+    LOGX(m, -0.15, 0.15, 0.17, -0.035, 0.035, '#7a5232', '#c49a64'); LOGX(m, -0.15, 0.15, 0.17, 0.035, 0.035, '#7a5232', '#c49a64'); LOGX(m, -0.14, 0.14, 0.225, 0, 0.033, '#8a5a32', '#d8b07a');
+  }
+  LAYER = l0; TMESH[kind] = m; return m;
+}
+const TRAIN_GIFTS = [{ w: 4 }, { s: 3 }, { f: 5 }, { c: 4 }, { i: 'lait', n: 2 }, { i: 'farine', n: 2 }, { i: 'fruits', n: 2 }, { i: 'miel', n: 1 }, { i: 'oeufs', n: 2 }];
+function updTrain(rdt) {
+  const st = W.b.find((b) => b.t === 'station'); if (!st || !land) { TRAIN.sid = ''; return; }
+  const key = st.id + ':' + st.i + ':' + st.j + ':' + (W.size || 0);
+  if (TRAIN.sid !== key) { TRAIN.sid = key; const f = frontOf(st, 0.5); TRAIN.ss = getTrack().pts[nearestTrack(f[0], f[1])][2]; TRAIN.s = TRAIN.ss; TRAIN.stop = 2; }
+  const day = W.hour >= 6.5 && W.hour < 21.5, sp = photo ? 0 : speed;
+  if (TRAIN.stop > 0) { TRAIN.stop -= rdt * sp; if (TRAIN.stop <= 0 && !day) TRAIN.stop = 0.5; if (TRAIN.stop <= 0) { Snd.note(392, 0.22, 0.035, 'triangle'); Snd.note(494, 0.3, 0.035, 'triangle', 0.24); } return; }
+  const T = getTrack(), v = rdt * 1.15 * sp, before = TRAIN.s, dist = (((TRAIN.ss - before) % T.L) + T.L) % T.L;
+  if (dist <= v && v > 0) { TRAIN.s = TRAIN.ss; TRAIN.stop = 5; trainArrive(st); } else TRAIN.s = (before + v) % T.L;
+  TRAIN.smoke += rdt * sp; if (TRAIN.smoke > 0.25) { TRAIN.smoke = 0; const p = trackAt(TRAIN.s); smoke.push({ x: p[0] + Math.cos(p[2]) * 0.15, y: 0.3, z: p[1] + Math.sin(p[2]) * 0.15, t: 0, life: 1.6 }); }
+}
+function trainArrive(st) {
+  const now = W.day * 24 + W.hour; if (now - TRAIN.lastDel < 3 || W.hour < 7 || W.hour > 21) return; TRAIN.lastDel = now;
+  const g = pick(TRAIN_GIFTS); takeGift(g); W.stats.trains++; goalHit('train');
+  floaters.push({ x: st.i + 0.5, y: 1.1, z: st.j + 0.5, t: 0, life: 2, text: '🚂 +' + giftTxt(g), col: '#2d2a35' }); Snd.note(659, 0.12, 0.03, 'sine');
+}
+function trainCars() { const out = []; if (!TRAIN.sid) return out; for (let k = 0; k < 4; k++) { const p = trackAt(TRAIN.s - k * 0.5); out.push([p[0], p[1], p[2], k === 0 ? 0 : k === 3 ? 2 : 1]); } return out; }
+function tapTrain(x, y) { for (const c2 of trainCars()) { const q = P(c2[0], 0.15, c2[1], pA); if (Math.hypot(q[0] - x, q[1] - y) < Math.max(22, CAM.s * 0.4)) { Snd.init(); Snd.note(523, 0.25, 0.05, 'triangle'); Snd.note(659, 0.35, 0.05, 'triangle', 0.27); toast('🚂 Tchou tchou ! Le petit train fait le tour de l’île et livre la gare à chaque passage.'); return true; } } return false; }
+function drawTrack(c) {
+  if (!TRAIN.sid) return; const st = W.b.find((b) => b.t === 'station'); if (!st) return;
+  const T = getTrack(), Pt = T.pts, n = Pt.length, S0 = CAM.s, up = [0, 1, 0];
+  { const f = frontOf(st, 0.46), tp = Pt[nearestTrack(f[0], f[1])], dx = tp[0] - f[0], dz = tp[1] - f[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l * 0.17, nz = dx / l * 0.17;
+    c.beginPath(); mv(c, f[0] - nx, -0.01, f[1] - nz); ln(c, f[0] + nx, -0.01, f[1] + nz); ln(c, tp[0] + nx, -0.03, tp[1] + nz); ln(c, tp[0] - nx, -0.03, tp[1] - nz); c.closePath(); c.fillStyle = shade([190, 146, 98], up); c.fill(); }
+  c.strokeStyle = shade([96, 70, 48], up); c.lineWidth = Math.max(1.2, S0 * 0.035); c.beginPath(); for (let k = 0; k < n; k += 2) { const p = Pt[k]; mv(c, p[0], -0.05, p[1]); ln(c, p[0], -0.34, p[1]); } c.stroke();
+  c.lineJoin = 'round'; c.strokeStyle = shade([128, 94, 62], up); c.lineWidth = Math.max(2, S0 * 0.26); c.beginPath(); Pt.forEach((p, k) => (k ? ln : mv)(c, p[0], -0.045, p[1])); c.closePath(); c.stroke();
+  c.strokeStyle = shade([88, 62, 42], up); c.lineWidth = Math.max(1, S0 * 0.04); c.beginPath();
+  for (let k = 0; k < n; k++) { const a = Pt[k], b = Pt[(k + 1) % n], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l * 0.15, nz = dx / l * 0.15; for (let q = 0; q < 3; q++) { const t = q / 3, x = a[0] + dx * t, z = a[1] + dz * t; mv(c, x - nx, -0.03, z - nz); ln(c, x + nx, -0.03, z + nz); } }
+  c.stroke();
+  c.strokeStyle = shade([178, 184, 194], up); c.lineWidth = Math.max(1, S0 * 0.022);
+  for (const sd of [-0.075, 0.075]) { c.beginPath(); for (let k = 0; k <= n; k++) { const a = Pt[(k + n - 1) % n], b = Pt[(k + 1) % n], p = Pt[k % n], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1; (k ? ln : mv)(c, p[0] - dz / l * sd, -0.02, p[1] + dx / l * sd); } c.stroke(); }
+  c.lineJoin = 'miter';
+}
 function gardenContest() {
   const hs = W.b.filter((b) => b.t === 'house' && b.res.length); if (hs.length < 2) return;
   let best = null, bs = -1; for (const b of hs) { const s = decorNear(b.i, b.j, 2.5) + (b.lv || 1) * 3; if (s > bs) { bs = s; best = b; } }
@@ -2594,7 +2881,8 @@ function collectItem(k) {
   { const it = W.items[k]; W.items.splice(k, 1); Snd.win();
     if (it.k === 'egg') { W.coin += 3; W.stats.eggs++; toast('🥚 Œuf trouvé ! +3 pièces (' + W.stats.eggs + ' en tout)'); }
     else if (it.k === 'shell') { W.coin += 2; toast('🐚 Joli coquillage ! +2 pièces'); }
-    else { W.food += 3; toast('🍄 Des champignons ! +3 nourriture'); }
+    else { W.food += 3; W.pantry.legumes = (W.pantry.legumes || 0) + 2; toast('🍄 Des champignons ! +3 nourriture et +2 légumes pour la cuisine'); }
+    goalHit('item');
     floaters.push({ x: it.x, y: 0.3, z: it.z, t: 0, life: 1.2, text: '✦', col: '#ffd23f' }); checkTrophies(); save();
   }
 }
@@ -2606,7 +2894,7 @@ function giveGift(v, gid) {
   toast(g[2] + ' ' + (fav ? v.name + ' adore ce cadeau !' : v.name + ' te remercie !')); Snd.win();
   for (let k = 0; k < (fav ? 5 : 2); k++) floaters.push({ x: v.x, y: 0.9, z: v.z, t: k * 0.2, life: 1.6, text: '♥', col: '#ff6b8a' });
   if (v.hearts >= 5 && !v.bff) { v.bff = true; logE(v.name + ' te considère comme son meilleur ami.'); }
-  checkTrophies(); save(); updateSheet(true);
+  goalHit('gift'); checkTrophies(); save(); updateSheet(true);
 }
 function advanceProject(b) {
   const stages = PROJECTS[b.t], st = b.stage || 0; if (st >= stages.length) return;
@@ -2635,7 +2923,9 @@ function update(rdt) {
   setEnv(photo ? photoH : W.hour, W.rain ? (SEA === 3 ? 0.5 : 1) : 0);
   for (const v of W.v) updateVillager(v, dt, W.hour);
   for (const p of W.pets) updatePet(p, dt);
-  updMerchant(dt); updVisitor(dt); updDeco(dt); updMe(rdt); updWild(dt, rdt);
+  updMerchant(dt); updVisitor(dt); updDeco(dt); updMe(rdt); updWild(dt, rdt); updTrain(rdt);
+  if (!W.dg || W.dg.day !== W.day) newGoals();
+  if (festDay() && W.hour >= 6 && (!W.ev || W.ev.day !== W.day)) startEvent();
   { const wasRain = W._wr; if (wasRain && !W.rain && SEA !== 3 && W.hour > 8 && W.hour < 17.5) W.rainbow = 2; W._wr = W.rain; if (W.rainbow > 0) W.rainbow -= dt / 8; }
   if (!W.rain && ENV.night > 0.75 && !photo && shoot.length < 2 && Math.random() < rdt * 0.05) { const dir = Math.random() < 0.5 ? -1 : 1; shoot.push({ x: rand(LY.w * 0.15, LY.w * 0.85), y: rand(LY.h * 0.14, LY.h * 0.4), vx: dir * rand(110, 150), vy: rand(40, 70), t: 0, life: 2.6 }); }
   for (let i = shoot.length - 1; i >= 0; i--) { const s = shoot[i]; s.t += rdt; s.x += s.vx * rdt; s.y += s.vy * rdt; if (s.t > s.life) shoot.splice(i, 1); }
@@ -2673,11 +2963,12 @@ function ensureIslet() {
 /* ================= NOUVELLE ÎLE & SAUVEGARDE ================= */
 function defaults(d) {
   d.mail = d.mail || []; d.mailQ = d.mailQ || []; d.fauna = d.fauna || {};
+  d.pantry = Object.assign({ farine: 2, oeufs: 2, legumes: 3, lait: 1, fruits: 0, miel: 0, poisson: 0 }, d.pantry || {}); d.dishes = d.dishes || {}; d.recipes = d.recipes || RECIPES.filter((r) => r[5] === 0).map((r) => r[0]); d.evDone = d.evDone || [];
   d.streams = d.streams || []; d.items = d.items || []; d.consts = d.consts || [];
-  for (const v of d.v || []) { if (v.bday === undefined) v.bday = 1 + ((v.id * 7) % 16); if (!v.fav) v.fav = GIFTS[(v.id * 5) % GIFTS.length][0]; if (v.hearts === undefined) v.hearts = 0; }
+  for (const v of d.v || []) { if (v.bday === undefined) v.bday = 1 + ((v.id * 7) % 16); if (!v.fav) v.fav = GIFTS[(v.id * 5) % GIFTS.length][0]; if (v.hearts === undefined) v.hearts = 0; if (v.perso === undefined) v.perso = (v.id * 3) % PERSOS.length; if (!v.favDish) v.favDish = RECIPES[(v.id * 5) % RECIPES.length][0]; }
   d.paths = d.paths || [];
   d.size = d.size || 0; d.pets = d.pets || []; d.rel = d.rel || {}; d.log = d.log || []; d.unlock = d.unlock || []; if (d.m === undefined) d.m = null;
-  d.stone = d.stone === undefined ? 10 : d.stone; d.coin = d.coin === undefined ? 12 : d.coin; d.quests = d.quests || []; d.fish = d.fish || {}; d.troph = d.troph || []; d.stats = Object.assign({ births: 0, fests: 0, buys: 0, quests: 0, visits: 0, wishes: 0, bdays: 0, eggs: 0, contests: 0, letters: 0 }, d.stats || {}); d.islet = !!d.islet; if (d.vis === undefined) d.vis = null;
+  d.stone = d.stone === undefined ? 10 : d.stone; d.coin = d.coin === undefined ? 12 : d.coin; d.quests = d.quests || []; d.fish = d.fish || {}; d.troph = d.troph || []; d.stats = Object.assign({ births: 0, fests: 0, buys: 0, quests: 0, visits: 0, wishes: 0, bdays: 0, eggs: 0, contests: 0, letters: 0, cooked: 0, sold: 0, goals: 0, events: 0, trains: 0 }, d.stats || {}); d.islet = !!d.islet; if (d.vis === undefined) d.vis = null;
 }
 function newWorld() {
   W = { ver: 3, seed: (Math.random() * 1e9) | 0, b: [], v: [], nextId: 1, wood: 24, food: 18, day: 1, hour: 7.6, rainS: -1, rainE: -1, hungry: false };
@@ -3079,14 +3370,15 @@ function prodText(b) {
   return '';
 }
 let lastSheetHTML = '';
+function dishRow(v) { const ds = RECIPES.filter((r) => (W.dishes[r[0]] || 0) >= 1); if (!ds.length) return ''; const today = v.giftDay === W.day; return '<div class="gh" style="margin-top:8px"><span>Plats faits maison</span></div><div class="grow">' + ds.map((r) => '<button class="gift" data-d="' + r[0] + '"' + (today ? ' disabled' : '') + ' aria-label="' + r[1] + '"><b>' + r[2] + '</b><small>×' + W.dishes[r[0]] + '</small></button>').join('') + '</div>'; }
 function giftHTML(v) {
   const today = v.giftDay === W.day, bd = v.bday === dayOfYear(), g = GIFTS.find((x) => x[0] === v.fav);
-  return '<div class="gifts"><div class="gh"><span>' + (bd ? '🎂 Anniversaire aujourd’hui !' : 'Offrir un cadeau') + '</span><span class="hearts">' + '♥'.repeat(v.hearts || 0) + '♡'.repeat(5 - (v.hearts || 0)) + '</span></div><div class="grow">' + GIFTS.map((x) => '<button class="gift" data-g="' + x[0] + '"' + (today || W.coin < x[3] ? ' disabled' : '') + ' aria-label="' + x[1] + '"><b>' + x[2] + '</b><small>' + x[3] + ' p.</small></button>').join('') + '</div><span class="fav">' + (today ? 'Déjà un cadeau aujourd’hui. ' : '') + (v.favKnown ? 'Adore : ' + g[1] + ' ' + g[2] : 'Sa couleur préférée : ' + (COLNAMES[v.shirt] || 'le bleu') + '. Son cadeau préféré ? À toi de deviner !') + ' · Anniversaire : ' + bdayTxt(v.bday) + '</span></div>';
+  return '<div class="gifts"><div class="gh"><span>' + (bd ? '🎂 Anniversaire aujourd’hui !' : 'Offrir un cadeau') + '</span><span class="hearts">' + '♥'.repeat(v.hearts || 0) + '♡'.repeat(5 - (v.hearts || 0)) + '</span></div><div class="grow">' + GIFTS.map((x) => '<button class="gift" data-g="' + x[0] + '"' + (today || W.coin < x[3] ? ' disabled' : '') + ' aria-label="' + x[1] + '"><b>' + x[2] + '</b><small>' + x[3] + ' p.</small></button>').join('') + '</div>' + dishRow(v) + '<span class="fav">' + (today ? 'Déjà un cadeau aujourd’hui. ' : '') + (v.favKnown ? 'Adore : ' + g[1] + ' ' + g[2] : 'Sa couleur préférée : ' + (COLNAMES[v.shirt] || 'le bleu') + '. Son cadeau préféré ? À toi de deviner !') + ' · Anniversaire : ' + bdayTxt(v.bday) + '</span></div>';
 }
 function updateSheet(force) {
   if (sheetKind === 'v') {
     const v = VIL(selV); if (!v) return closeSheet(); const rl = relLine(v), q = questOf(v);
-    const html = '<h3><span class="dot" style="background:' + v.shirt + '"></span>' + v.name + '</h3><div class="job">' + jobName(v) + ' · ' + activity(v) + '</div>' +
+    const html = '<h3><span class="dot" style="background:' + v.shirt + '"></span>' + v.name + '</h3><div class="job">' + jobName(v) + ' · ' + activity(v) + '</div><div class="job">' + persoTag(v) + '</div>' +
       '<div class="bar"><i style="width:' + Math.round(v.mood) + '%"></i></div><div class="job">' + moodWord(v, v.mood) + ' (' + Math.round(v.mood) + ' %)</div>' +
       (rl ? '<p>' + rl + '</p>' : '') + (q ? '<div class="req">📜 <b>Demande :</b> ' + q.txt + '<br>Récompense : ' + q.c + ' pièces' + (q.w ? ' + ' + q.w + ' bois' : '') + '</div>' : '<p>« ' + (v.think || wish(v)) + ' »</p>') + giftHTML(v);
     if (html !== lastSheetHTML) { lastSheetHTML = html; $('#sheetBody').innerHTML = html; } return;
@@ -3104,6 +3396,8 @@ function updateSheet(force) {
     if (u) info += '<br><b>Amélioration :</b> ' + u.name + ' (' + u.info + ') : ' + costTxt(u) + '.';
     let extra = '';
     if (b.t === 'house') extra = '<button class="act up" data-a="paint">🎨 Personnaliser</button>';
+    if (b.t === 'cafe') { extra = '<button class="act up" data-a="cook">🍳 Cuisiner</button>'; info += '<br>Plats prêts à servir : ' + dishCount() + '. Sans plat, le café sert juste du café (1 pièce).'; }
+    if (b.t === 'station') info += '<br>Le train s’arrête ici à chaque tour et apporte une livraison (bois, pierre, nourriture, ingrédients…). ' + W.stats.trains + ' livraison' + (W.stats.trains > 1 ? 's' : '') + ' reçue' + (W.stats.trains > 1 ? 's' : '') + '.';
     if (T.project) { const stages = PROJECTS[b.t], st = b.stage || 0, done = st >= stages.length; info = done ? (b.t === 'tower' ? 'Terminée ! Sa cloche sonne les heures et rend tout le village plus heureux.' : 'Terminée ! La serre donne de la nourriture toute l’année, même en hiver.') : T.desc + '<br><b>Étape ' + (st + 1) + ' / ' + stages.length + ' :</b> ' + costTxt(stages[st]) + '.'; info += '<div class="bar"><i style="width:' + Math.round((st / stages.length) * 100) + '%"></i></div>'; if (!done) extra = '<button class="act up" data-a="stage"' + (afford(stages[st]) ? '' : ' disabled') + '>🏗 Construire l’étape ' + (st + 1) + '</button>'; }
     if (b.t === 'observatory') { info += '<br>Constellations découvertes : ' + W.consts.length + ' / ' + CONSTS.length + '.'; extra = '<button class="act up" data-a="sky">🔭 Voir le ciel</button>'; }
     $('#sheetBody').innerHTML = '<h3>' + T.name + (b.lv > 1 ? ' ★'.repeat(b.lv - 1) : '') + '</h3><p>' + info + '</p><div class="acts">' + extra + '<button class="act" data-a="rot">↻ Tourner</button><button class="act" data-a="move">✋ Déplacer</button>' + (u ? '<button class="act up" data-a="up"' + (afford(u) ? '' : ' disabled') + '>⬆ Améliorer</button>' : '') + '<button class="act red" data-a="del"' + (b.res.length ? ' disabled' : '') + '>Démolir</button></div>';
@@ -3124,11 +3418,13 @@ $('#quick').addEventListener('click', (e) => {
   if (a.dataset.q === 'rot') rotateB(b); else if (a.dataset.q === 'move') startMove(b); else { Snd.tap(); hideQuick(); }
 });
 $('#sheetBody').addEventListener('click', (e) => {
+  const db = e.target.closest('[data-d]'); if (db) { if (!db.disabled) { Snd.init(); const v = VIL(selV); if (v) giveDish(v, db.dataset.d); } return; }
   const gb = e.target.closest('[data-g]'); if (gb) { if (!gb.disabled) { Snd.init(); const v = VIL(selV); if (v) { giveGift(v, gb.dataset.g); lastSheetHTML = ''; updateSheet(); } } return; }
   const me = e.target.closest('[data-me]'); if (me) { Snd.init(); Snd.tap(); const M = W.me, k = me.dataset.me; M[k] = k === 'g' ? +me.dataset.v : me.dataset.v; renderMeSheet(); save(); return; }
   const pp = e.target.closest('[data-p]'); if (pp) { Snd.init(); Snd.tap(); const b = B(selB); if (!b) return; const k = pp.dataset.p; if (k === 'wall' || k === 'roof') b[k] = pp.dataset.v; else b[k] = !b[k]; MESH.delete(b.id); pathDirty = true; updateSheet(true); save(); return; }
   const a = e.target.closest('[data-a]'); if (!a || a.disabled) return; Snd.init(); const b = B(selB); if (!b) return;
   if (a.dataset.a === 'paint') { sheetKind = 'paint'; updateSheet(true); return; }
+  if (a.dataset.a === 'cook') { closeSheet(); openCook(); return; }
   if (a.dataset.a === 'back') { sheetKind = 'b'; updateSheet(true); return; }
   if (a.dataset.a === 'ok') { Snd.place(); sparkle(b.i, b.j); closeSheet(); return; }
   if (a.dataset.a === 'stage') { advanceProject(b); return; } if (a.dataset.a === 'sky') { bookTab = 's'; closeSheet(); openBook(); return; }
@@ -3139,7 +3435,7 @@ function openBook() { renderBook(); $('#book').classList.add('show'); }
 function renderBook() {
   for (const t of document.querySelectorAll('.tab')) t.classList.toggle('on', t.dataset.tab === bookTab);
   let h = '';
-  if (bookTab === 'v') h = W.v.map((v) => { const rl = relLine(v); return '<div class="row"><span class="face' + (v.kid ? ' kid' : '') + '" style="background:' + v.skin + ';--h:' + v.hair + '"></span><div><b>' + v.name + '</b><span>' + jobName(v) + ' · ' + activity(v) + '</span>' + (rl ? '<span>' + rl + '</span>' : '') + '</div><div class="mood">' + Math.round(v.mood) + ' %</div></div>'; }).join('') || '<p>Personne pour l’instant.</p>';
+  if (bookTab === 'v') h = W.v.map((v) => { const rl = relLine(v); return '<div class="row"><span class="face' + (v.kid ? ' kid' : '') + '" style="background:' + v.skin + ';--h:' + v.hair + '"></span><div><b>' + v.name + ' ' + PERSOS[v.perso || 0][2] + '</b><span>' + jobName(v) + ' · ' + activity(v) + '</span>' + (rl ? '<span>' + rl + '</span>' : '') + '</div><div class="mood">' + Math.round(v.mood) + ' %</div></div>'; }).join('') || '<p>Personne pour l’instant.</p>';
   else if (bookTab === 'q') h = (W.quests.map((q) => { const v = VIL(q.vid); return '<div class="jl"><b>' + (v ? v.name : '?') + '</b> · ' + q.txt + '<br><span style="color:#7a6f80">Récompense : ' + q.c + ' pièces' + (q.w ? ' + ' + q.w + ' bois' : '') + '</span></div>'; }).join('') || '<div class="jl">Aucune demande pour l’instant. Les habitants en ont parfois le matin ou l’après-midi.</div>') + '<div class="jl">Demandes réalisées : <b>' + W.stats.quests + '</b></div>';
   else if (bookTab === 'n') h = '<div class="grid">' + WILD.map((w) => { const n = W.fauna[w[0]]; return '<div class="cell' + (n ? '' : ' no') + '"><b>' + w[2] + '</b><strong>' + (n ? w[1] : '???') + '</strong>' + (n ? 'vu ×' + n : ['Pr', 'Ét', 'Au', 'Hi'].filter((_, i) => w[3].includes(i)).join(' ') + ' · ' + (w[4][0][0] >= 17 || w[4][0][0] >= 20 ? 'soir/nuit' : w[4][0][0] <= 6 && w[4].length > 1 ? 'aube/soir' : 'jour')) + '</div>'; }).join('') + '</div><div class="jl" style="margin-top:8px">' + Object.keys(W.fauna).length + ' / ' + WILD.length + ' animaux. Ils apparaissent selon la saison, l’heure et le décor (arbres, fleurs, mare, ruisseau). Touche-les pour les observer !</div>';
   else if (bookTab === 's') h = '<div class="grid">' + CONSTS.map((cs, k) => { const ok = W.consts.includes(k); return '<div class="cell' + (ok ? '' : ' no') + '">' + (ok ? constSVG(cs) : '<b>✦</b>') + '<strong>' + (ok ? cs[0] : '???') + '</strong></div>'; }).join('') + '</div><div class="jl" style="margin-top:8px">' + W.consts.length + ' / ' + CONSTS.length + ' constellations. Construis un observatoire : l’astronome en découvre la nuit, quand il ne pleut pas.</div>';
@@ -3179,6 +3475,7 @@ function updateHUD(rdt) {
   const sn = 'Jour ' + W.day + ' · ' + SEASONS[SEA].n + (festDay() ? ' 🎉' : ''); if ($('#season').textContent !== sn) { $('#season').textContent = sn; $('#seasonDot').style.background = SEASONS[SEA].dot; }
   $('#shopBtn').hidden = !(W.m && W.m.st === 'dock');
   { const n = W.mail.filter((m) => !m.read).length; $('#mailBadge').hidden = !n; $('#mailBadge').textContent = n; }
+  { const n = goalsReady(); $('#goalBadge').hidden = !n; $('#goalBadge').textContent = n; }
   refreshTools(); if (sheetKind === 'v') updateSheet();
 }
 
@@ -3211,6 +3508,7 @@ function tap(x, y) {
   const [wx, wz] = unproject(x, y), i = Math.floor(wx), j = Math.floor(wz);
   if (tool === 'move') { const b = B(moveId); if (b && moveB(b, i, j)) { setTool('look'); toast('Déplacement réussi !'); showQuick(b); } return; }
   if (tapVisitor(x, y)) return;
+  if (tapTrain(x, y)) return;
   if (tool === 'walk') { for (let k = shoot.length - 1; k >= 0; k--) { const s = shoot[k]; if (Math.hypot(s.x - x, s.y - y) < 48) { shoot.splice(k, 1); makeWish(s); return; } } walkTap(x, y, i, j, wx, wz); return; }
   if (tool === 'look') { const wa = pickWild(x, y); if (wa) { observeWild(wa); return; } }
   for (let k = shoot.length - 1; k >= 0; k--) { const s = shoot[k]; if (Math.hypot(s.x - x, s.y - y) < 48) { shoot.splice(k, 1); makeWish(s); return; } }
@@ -3346,6 +3644,10 @@ onTap('#photoBtn', () => { $('#menu').hidden = true; setPhoto(true); });
 onTap('#menuBtn', () => { $('#menu').hidden = !$('#menu').hidden; });
 onTap('#walkBtn', () => { if (tool === 'walk') setTool('look'); else { setTool('walk'); meFollow = true; if (W.me && !meName()) setTimeout(() => toast('👋 Voici ton personnage ! Touche-le pour choisir ton prénom et ton style.'), 300); } });
 onTap('#mailBtn', openMail);
+onTap('#goalBtn', openGoals);
+onTap('#goalsX', () => $('#goals').classList.remove('show'));
+onTap('#cookBtn', () => { $('#menu').hidden = true; openCook(); });
+onTap('#cookX', () => $('#cook').classList.remove('show'));
 onTap('#mailX', () => { $('#mail').classList.remove('show'); save(); });
 document.addEventListener('pointerdown', (e) => { const mn = $('#menu'); if (!mn.hidden && !e.target.closest('#menu') && !e.target.closest('#menuBtn')) mn.hidden = true; }, true);
 $('#photoBar').addEventListener('click', (e) => {
@@ -3392,7 +3694,7 @@ function start(data) {
 if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => W);
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || null);
 window.__RP = (cv, t) => renderPreview(cv, t);
-window.__IL = { Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE };
+window.__IL = { cook, openCook, renderCook, giveDish, newGoals, goalHit, openGoals, startEvent, get TRAIN() { return TRAIN; }, getTrack, learnRecipe, Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE };
 }
 </script>
 </body>
