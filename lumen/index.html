@@ -70,7 +70,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261207155145';</script>
+window.LUMEN_V='20261207161907';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -218,6 +218,40 @@ button{font-family:var(--f);cursor:pointer;color:var(--ink)}
 .iform small{grid-column:1/-1;text-align:left;color:#7a6f80;font-size:13px}
 .two{display:flex;gap:8px}
 .two .big{flex:1;font-size:17px}
+#dive{padding:0;background:#0b3a5a;z-index:12}
+#dive.show{display:block}
+#dcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.dhud{position:absolute;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));display:flex;gap:10px;align-items:center;pointer-events:none}
+.o2{flex:1;height:14px;border-radius:8px;background:rgba(255,255,255,.25);overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.o2 i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#7ad7ff,#e8fbff);border-radius:8px}
+.dhud span{background:rgba(255,255,255,.9);border-radius:999px;padding:5px 12px;font-weight:700;font-size:15px}
+.dhint{position:absolute;left:0;right:0;top:calc(max(12px,env(safe-area-inset-top)) + 26px);text-align:center;color:#fff;font-weight:700;font-size:14.5px;text-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
+.dend{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,90%);background:var(--cream);border-radius:24px;padding:20px 16px 16px;text-align:center;box-shadow:0 16px 50px rgba(0,0,0,.35)}
+.dend[hidden]{display:none}
+.dend h3{margin:0 0 8px;font-size:22px}
+.trow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 11px;text-align:left}
+.trow .em{font-size:28px}
+.trow b{display:block;font-size:15.5px}
+.trow small{display:block;font-size:12.5px;color:#7a6f80}
+.ctabs{display:flex;gap:6px;margin:0 0 10px}
+.ctabs button{flex:1;border:0;border-radius:12px;background:#fff;padding:9px 4px;font-weight:700;font-size:14px;min-height:42px}
+.ctabs button.on{background:var(--acc);color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.ccell{background:#fff;border-radius:14px;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px;min-height:96px;justify-content:center}
+.ccell b{font-size:26px;line-height:1.1}
+.ccell strong{font-size:12.5px;line-height:1.2}
+.ccell.no{opacity:.45}
+.ccell.done{background:#eef8e8}
+.ccell button{border:0;border-radius:10px;background:var(--acc);color:#fff;font:700 12.5px var(--f);padding:5px 9px;margin-top:2px}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.agrid figure{margin:0;background:#fff;border-radius:12px;padding:5px;cursor:pointer}
+.agrid img{width:100%;border-radius:8px;display:block;aspect-ratio:3/4;object-fit:cover}
+.agrid figcaption{font-size:11.5px;color:#7a6f80;margin-top:3px}
+#albumBig{width:100%;border-radius:14px;margin:4px 0 8px}
+#zenX{position:fixed;right:12px;top:max(12px,env(safe-area-inset-top));z-index:9;display:none;border:0;border-radius:999px;background:rgba(255,248,236,.92);font:700 15px var(--f);padding:10px 16px;box-shadow:0 2px 10px rgba(0,0,0,.2);opacity:0;transition:opacity .4s}
+body.zen #zenX{display:block}
+body.zen #zenX.peek{opacity:1}
+body.zen .hud,body.zen .tray,body.zen .rot,body.zen .quick,body.zen .sheet,body.zen .toasts,body.zen .photobar,body.zen .menu{display:none!important}
 .goal{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 11px;text-align:left}
 .goal b{display:block;font-size:15px}
 .goal span{display:block;font-size:12.5px;color:#7a6f80;margin-top:3px}
@@ -314,6 +348,10 @@ body.photo .photobar{display:flex}
   </div>
   <div class="menu" id="menu" hidden>
     <button id="cookBtn" aria-label="Cuisine">🍳 Cuisine</button>
+    <button id="tripBtn" aria-label="Excursions">⛵ Excursions</button>
+    <button id="collBtn" aria-label="Collections">🏛️ Collections</button>
+    <button id="albumBtn" aria-label="Album photo">🖼️ Album photo</button>
+    <button id="zenBtn" aria-label="Mode zen">🧘 Mode zen</button>
     <button id="islesBtn" aria-label="Mes îles"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="9" ry="4" fill="#5fb3d9"/><ellipse cx="12" cy="14.5" rx="6" ry="3" fill="#ead49c"/><ellipse cx="12" cy="13.6" rx="4.4" ry="2.1" fill="#7cc96a"/><path d="M12 13V6" stroke="#8a5a3c" stroke-width="1.6"/><path d="M12 6c-2-1.6-4.4-1-5 .5 2-.4 3.6 0 5 1.2M12 6c2-1.6 4.4-1 5 .5-2-.4-3.6 0-5 1.2" fill="#4f9a4a"/></svg> Mes îles</button>
     <button id="photoBtn" aria-label="Mode photo"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" fill="#2d2a35"/><path d="M8 7l1.5-2.5h5L16 7z" fill="#2d2a35"/><circle cx="12" cy="13.5" r="4" fill="#fff8ec"/><circle cx="12" cy="13.5" r="2.2" fill="#5c9de8"/></svg> Mode photo</button>
     <button id="sndBtn" aria-label="Ambiance musicale"></button>
@@ -369,6 +407,47 @@ body.photo .photobar{display:flex}
     <button class="big alt" id="xfX">Fermer</button>
   </div>
 </div>
+<button id="zenX" aria-label="Quitter le mode zen">✕ Quitter le mode zen</button>
+<div class="screen" id="dive">
+  <canvas id="dcv" aria-label="Plongée"></canvas>
+  <div class="dhud"><div class="o2"><i id="o2bar"></i></div><span id="dcount">🎒 0</span></div>
+  <div class="dhint" id="dhint">Touche les trésors avant de manquer d’air ! Les perles se ramassent quand l’huître est ouverte.</div>
+  <div class="dend" id="dend" hidden><h3>🤿 Remontée !</h3><p class="sub" id="dsub"></p><div class="pchips" id="dlist" style="justify-content:center"></div><button class="big" id="dOk">Remonter sur le bateau</button></div>
+</div>
+<div class="screen" id="trips">
+  <div class="card">
+    <h2>⛵ Excursions</h2>
+    <p class="sub">Pars en barque depuis ton ponton ou ton port vers les îlots du large. Chaque îlot se visite une fois par jour.</p>
+    <div class="list" id="tripList"></div>
+    <button class="big alt" id="tripsX">Fermer</button>
+  </div>
+</div>
+<div class="screen" id="loot">
+  <div class="card">
+    <h2 id="lootT">Retour d’excursion</h2>
+    <p class="sub" id="lootSub"></p>
+    <div class="pchips" id="lootList" style="justify-content:center"></div>
+    <button class="big" id="lootOk">Super !</button>
+  </div>
+</div>
+<div class="screen" id="coll">
+  <div class="card">
+    <h2>🏛️ Collections</h2>
+    <div class="ctabs"><button data-ct="m">🏛️ Musée</button><button data-ct="g">🌺 Jardin</button><button data-ct="b">🎒 Trouvailles</button></div>
+    <p class="sub" id="collSub"></p>
+    <div id="collBody"></div>
+    <button class="big alt" id="collX" style="margin-top:12px">Fermer</button>
+  </div>
+</div>
+<div class="screen" id="album">
+  <div class="card">
+    <h2>🖼️ Album photo</h2>
+    <p class="sub" id="albumSub">Prends des photos en mode photo (☰ → Mode photo → 📸) : elles se rangent ici.</p>
+    <div id="albumView" hidden><img id="albumBig" alt="Photo de l’album"><p class="sub" id="albumCap"></p><div class="two"><button class="big alt" id="albumBack">← Retour</button><button class="big alt" id="albumDel">🗑️ Supprimer</button></div></div>
+    <div class="agrid" id="albumGrid"></div>
+    <button class="big alt" id="albumX" style="margin-top:12px">Fermer</button>
+  </div>
+</div>
 <div class="screen" id="away">
   <div class="card">
     <h2>🌙 Bon retour !</h2>
@@ -415,7 +494,7 @@ body.photo .photobar{display:flex}
   <div class="card">
     <h2>Ta photo</h2>
     <img id="shotImg" alt="Photo de ton île">
-    <p class="sub">Appuie longuement sur l’image pour l’enregistrer.</p>
+    <p class="sub">Appuie longuement sur l’image pour l’enregistrer. Elle est aussi rangée dans ton album 🖼️ (☰ → Album photo).</p>
     <button class="big alt" id="shotX">Fermer</button>
   </div>
 </div>
@@ -564,17 +643,20 @@ const TYPES = {
   tower: { name: 'Tour de l’horloge', w: 0, desc: 'Grand projet en 4 étapes : une tour avec horloge et cloche.', solid: 1, decor: 25, project: 1 },
   greenhouse: { name: 'Grande serre', w: 0, desc: 'Grand projet en 3 étapes : on y cultive même en hiver.', solid: 1, decor: 12, project: 1 },
   pier: { name: 'Ponton', w: 6, desc: 'Sur la plage : le bateau du marchand y accoste.', beach: 1, decor: 2 },
+  museum: { name: 'Musée', w: 20, s: 16, c: 10, desc: 'Expose les fossiles et trésors trouvés en excursion et en plongée. Les visiteurs rapportent des pièces.', job: 1, solid: 1, decor: 10, pop: 8 },
+  botanic: { name: 'Jardin botanique', w: 14, s: 6, desc: 'On y plante les graines exotiques rapportées des îlots.', job: 1, solid: 1, decor: 12, pop: 6 },
+  hill: { name: 'Colline', w: 2, s: 1, desc: 'Une petite colline herbue pour donner du relief au paysage.', decor: 4, solid: 1 },
   cafe: { name: 'Café', w: 10, s: 4, desc: 'On y cuisine de bons petits plats, servis en terrasse. Rapporte des pièces.', job: 1, solid: 1, decor: 6, pop: 5 },
   station: { name: 'Gare', w: 16, s: 10, desc: 'Sur la plage : un petit train fait le tour de l’île et apporte des livraisons.', beach: 1, solid: 1, decor: 6, pop: 6 },
   lighthouse: { name: 'Phare', w: 25, s: 10, desc: 'Son faisceau balaie la mer la nuit.', decor: 15, solid: 1, shop: 1 },
 };
 const CATS = [
-  ['home', 'Maisons', ['house', 'school', 'market', 'inn', 'library', 'townhall', 'observatory']],
+  ['home', 'Maisons', ['house', 'school', 'market', 'inn', 'library', 'townhall', 'observatory', 'museum', 'botanic']],
   ['work', 'Métiers', ['field', 'lumber', 'fish', 'port', 'station', 'quarry', 'bakery', 'cafe', 'mill', 'coop', 'sheep', 'barn', 'garden', 'hives', 'pottery', 'tailor']],
-  ['deco', 'Déco', ['tree', 'cherry', 'flowers', 'hedge', 'path', 'stream', 'footbridge', 'pond', 'lamp', 'bench', 'well', 'arch', 'rock', 'swing', 'tent', 'xmas', 'fountain', 'playground', 'statue', 'kiosk']],
-  ['more', 'Plus', ['fishing', 'tower', 'greenhouse', 'pier', 'lighthouse', 'erase', 'expand', 'bridge']],
+  ['deco', 'Déco', ['tree', 'cherry', 'flowers', 'hedge', 'path', 'stream', 'footbridge', 'pond', 'lamp', 'bench', 'well', 'arch', 'rock', 'hill', 'swing', 'tent', 'xmas', 'fountain', 'playground', 'statue', 'kiosk']],
+  ['more', 'Plus', ['fishing', 'terrain', 'tower', 'greenhouse', 'pier', 'lighthouse', 'erase', 'expand', 'bridge']],
 ];
-const JOBS = { cafe: ['cafetier', 'cafetière'], field: ['fermier', 'fermière'], lumber: ['bûcheron', 'bûcheronne'], fish: ['pêcheur', 'pêcheuse'], bakery: ['boulanger', 'boulangère'], mill: ['meunier', 'meunière'], quarry: ['tailleur de pierre', 'tailleuse de pierre'], coop: ['éleveur de poules', 'éleveuse de poules'], sheep: ['berger', 'bergère'], barn: ['vacher', 'vachère'], pottery: ['potier', 'potière'], tailor: ['tailleur', 'couturière'], school: ['instituteur', 'institutrice'], market: ['marchand', 'marchande'], inn: ['aubergiste', 'aubergiste'], library: ['bibliothécaire', 'bibliothécaire'], townhall: ['maire', 'maire'], port: ['marin', 'marin'], observatory: ['astronome', 'astronome'], kiosk: ['musicien', 'musicienne'] };
+const JOBS = { cafe: ['cafetier', 'cafetière'], museum: ['conservateur', 'conservatrice'], botanic: ['botaniste', 'botaniste'], field: ['fermier', 'fermière'], lumber: ['bûcheron', 'bûcheronne'], fish: ['pêcheur', 'pêcheuse'], bakery: ['boulanger', 'boulangère'], mill: ['meunier', 'meunière'], quarry: ['tailleur de pierre', 'tailleuse de pierre'], coop: ['éleveur de poules', 'éleveuse de poules'], sheep: ['berger', 'bergère'], barn: ['vacher', 'vachère'], pottery: ['potier', 'potière'], tailor: ['tailleur', 'couturière'], school: ['instituteur', 'institutrice'], market: ['marchand', 'marchande'], inn: ['aubergiste', 'aubergiste'], library: ['bibliothécaire', 'bibliothécaire'], townhall: ['maire', 'maire'], port: ['marin', 'marin'], observatory: ['astronome', 'astronome'], kiosk: ['musicien', 'musicienne'] };
 const FOODJOB = { port: 1, field: 1, fish: 1, bakery: 1, mill: 1, coop: 1, sheep: 1, barn: 1 };
 const NAMES = [['Lina', 1], ['Tom', 0], ['Rose', 1], ['Hugo', 0], ['Jade', 1], ['Léo', 0], ['Mila', 1], ['Noé', 0], ['Zoé', 1], ['Paul', 0], ['Inès', 1], ['Malo', 0], ['Lou', 1], ['Sacha', 0], ['Nina', 1], ['Gabin', 0], ['Alma', 1], ['Timéo', 0], ['Elsa', 1], ['Robin', 0], ['Iris', 1], ['Basile', 0], ['Capucine', 1], ['Jules', 0],
   ['Anna', 1], ['Victor', 0], ['Léna', 1], ['Arthur', 0], ['Margot', 1], ['Louis', 0], ['Chloé', 1], ['Gaspard', 0], ['Emma', 1], ['Lucas', 0], ['Clara', 1], ['Adam', 0], ['Louise', 1], ['Nathan', 0], ['Agathe', 1], ['Simon', 0], ['Héloïse', 1], ['Oscar', 0], ['Maëlle', 1], ['Eliott', 0], ['Suzanne', 1], ['Marius', 0], ['Apolline', 1], ['Achille', 0]];
@@ -654,7 +736,7 @@ const RECIPES = [
   ['potiron', 'Soupe de potiron', '🎃', { legumes: 3, lait: 1 }, 8, 2],
   ['chocolat', 'Chocolat chaud', '☕', { lait: 2, miel: 1 }, 8, 2],
 ];
-const ING_PROD = { field: ['farine', 0.3], mill: ['farine', 0.5], coop: ['oeufs', 0.5], barn: ['lait', 0.5], sheep: ['lait', 0.15], fish: ['poisson', 0.3], port: ['poisson', 0.5], garden: ['legumes', 0.35], hives: ['miel', 0.15], greenhouse: ['legumes', 0.5] };
+const ING_PROD = { botanic: ['fruits', 0.15], field: ['farine', 0.3], mill: ['farine', 0.5], coop: ['oeufs', 0.5], barn: ['lait', 0.5], sheep: ['lait', 0.15], fish: ['poisson', 0.3], port: ['poisson', 0.5], garden: ['legumes', 0.35], hives: ['miel', 0.15], greenhouse: ['legumes', 0.5] };
 const PERSOS = [['Joyeux', 'Joyeuse', '😄'], ['Timide', 'Timide', '🙈'], ['Gourmand', 'Gourmande', '🍰'], ['Rêveur', 'Rêveuse', '🌙'], ['Sportif', 'Sportive', '⚽'], ['Artiste', 'Artiste', '🎨'], ['Bavard', 'Bavarde', '💬'], ['Ronchon', 'Ronchonne', '😤']];
 const PLINES = [
   ['Quelle journée géniale !', 'Je suis de super bonne humeur !', 'Hihi, tout me fait rire aujourd’hui.', 'La vie est belle sur cette île !'],
@@ -684,6 +766,18 @@ const EVENTS = [
   { name: 'Fête des récoltes', k: 'harvest', need: 3, txt: 'Cuisiner 3 plats aujourd’hui (ou récolter 30 nourriture sans café).', r: 'potiron', em: '🎃' },
   { name: 'Marché d’hiver', k: 'gift', need: 3, txt: 'Offrir 3 cadeaux aujourd’hui.', r: 'chocolat', em: '🎁' },
 ];
+const FINDS = [
+  ['ammonite', 'Ammonite', '🐚', 'fossil'], ['os', 'Os de dinosaure', '🦴', 'fossil'], ['dent', 'Dent de mégalodon', '🦷', 'fossil'], ['oeufdino', 'Œuf de dinosaure', '🥚', 'fossil'], ['feuille', 'Feuille fossile', '🍂', 'fossil'], ['ambre', 'Ambre ancien', '🔶', 'fossil'],
+  ['piece', 'Pièce ancienne', '🪙', 'treasure'], ['ancre', 'Ancre rouillée', '⚓', 'treasure'], ['bouteille', 'Bouteille à la mer', '🍾', 'treasure'], ['carte', 'Carte au trésor', '🗺️', 'treasure'], ['etoile', 'Étoile de mer dorée', '⭐', 'treasure'], ['statuette', 'Statuette de jade', '🗿', 'treasure'],
+  ['orchidee', 'Orchidée', '🌸', 'seed'], ['cactus', 'Cactus fleuri', '🌵', 'seed'], ['bananier', 'Bananier', '🍌', 'seed'], ['lotus', 'Lotus', '🌼', 'seed'], ['bambou', 'Bambou', '🎋', 'seed'], ['hibiscus', 'Hibiscus', '🌺', 'seed'], ['monstera', 'Monstera', '🌿', 'seed'], ['lune', 'Fleur de lune', '🌙', 'seed'],
+  ['perle', 'Perle', '🦪', 'pearl'],
+];
+const ISLETS = [
+  { id: 'shell', name: 'Îlot aux Coquillages', em: '🐚', txt: 'Coquillages, fossiles et parfois un trésor.' },
+  { id: 'palm', name: 'Îlot des Palmiers', em: '🌴', txt: 'Graines exotiques pour le jardin botanique, et des fruits.' },
+  { id: 'reef', name: 'Récif de Corail', em: '🐠', txt: 'Plongée ! Perles, trésors et fossiles au fond de l’eau.' },
+];
+const TPAINT = ['', 'meadow', 'dirt', 'sand'], TPNAME = { '': 'herbe', meadow: 'prairie fleurie', dirt: 'terre', sand: 'sable' };
 const TROPHIES = [
   ['pop10', '10 habitants', 'Le village compte 10 habitants.', () => W.v.length >= 10],
   ['pop20', '20 habitants', 'Le village compte 20 habitants.', () => W.v.length >= 20],
@@ -710,6 +804,12 @@ const TROPHIES = [
   ['stars', 'Astronome', 'Découvrir 4 constellations.', () => W.consts.length >= 4],
   ['starsall', 'Le ciel entier', 'Découvrir toutes les constellations.', () => W.consts.length >= CONSTS.length],
   ['project', 'Grand bâtisseur', 'Terminer un grand projet.', () => W.b.some((b) => TYPES[b.t].project && (b.stage || 0) >= PROJECTS[b.t].length)],
+  ['museum6', 'Conservateur', 'Exposer 6 objets au musée.', () => W.museum.length >= 6],
+  ['museumall', 'Musée complet', 'Exposer les 12 objets du musée.', () => W.museum.length >= 12],
+  ['garden8', 'Main verte exotique', 'Planter les 8 plantes du jardin botanique.', () => W.garden.length >= 8],
+  ['diver', 'Plongeur', 'Plonger 5 fois au récif.', () => W.stats.dives >= 5],
+  ['explorer', 'Explorateur', 'Visiter les 3 îlots du large.', () => ISLETS.every((x) => (W.visited || {})[x.id])],
+  ['aurora', 'Aurore boréale', 'Voir une aurore boréale.', () => W.stats.auroras >= 1],
   ['chef', 'Petit chef', 'Cuisiner 10 plats.', () => W.stats.cooked >= 10],
   ['cafe', 'Café du coin', 'Vendre 20 plats au café.', () => W.stats.sold >= 20],
   ['goals', 'Bien organisé', 'Réussir 15 objectifs du jour.', () => W.stats.goals >= 15],
@@ -738,7 +838,7 @@ function genIsland(seed, size) {
   return L;
 }
 function prepTerrain() {
-  TRACK = null; TRAIN.sid = '';
+  TRACK = null; TRAIN.sid = ''; ISLE_POS = null;
   land = genIsland(W.seed, W.size || 0); isle = []; sand = []; tileVar = []; coast = [];
   { const R = rng(W.seed + 99), a = R() * TAU, ph = R() * 6; ISLE = { x: C + Math.cos(a) * 17, z: C + Math.sin(a) * 17 };
     for (let i = 0; i < N; i++) { isle[i] = []; for (let j = 0; j < N; j++) { const dx = i + 0.5 - ISLE.x, dz = j + 0.5 - ISLE.z, r = Math.hypot(dx, dz), an = Math.atan2(dz, dx); const on = r < 3.1 + 0.5 * Math.sin(an * 3 + ph); isle[i][j] = on ? 1 : 0; if (on) land[i][j] = 1; } } }
@@ -772,8 +872,9 @@ function prepTerrain() {
 }
 function recolor() {
   tileCol = [];
+  const TP = (W && W.tpaint) || {};
   const g = SEASONS[SEA].grass;
-  for (let i = 0; i < N; i++) { tileCol[i] = []; for (let j = 0; j < N; j++) { const v = tileVar[i][j]; tileCol[i][j] = sand[i][j] ? [236 + v * 0.8, 214 + v * 0.8, 160 + v * 0.8] : SEA === 3 ? [g[0] + v * 0.8, g[1] + v * 0.8, g[2] + v * 0.6] : [g[0] + v * 0.7, g[1] + v * 1.3, g[2] + v * 0.45]; } }
+  for (let i = 0; i < N; i++) { tileCol[i] = []; for (let j = 0; j < N; j++) { const v = tileVar[i][j]; tileCol[i][j] = sand[i][j] ? [236 + v * 0.8, 214 + v * 0.8, 160 + v * 0.8] : SEA === 3 ? [g[0] + v * 0.8, g[1] + v * 0.8, g[2] + v * 0.6] : [g[0] + v * 0.7, g[1] + v * 1.3, g[2] + v * 0.45]; const tp = TP[i * N + j]; if (tp === 'sand') tileCol[i][j] = [236 + v * 0.6, 214 + v * 0.6, 160 + v * 0.6]; else if (tp === 'dirt') tileCol[i][j] = SEA === 3 ? [214, 212, 210] : [152 + v * 0.5, 118 + v * 0.5, 84 + v * 0.4]; else if (tp === 'meadow' && SEA !== 3) tileCol[i][j] = [g[0] - 14 + v * 0.5, g[1] + 2 + v, g[2] - 12 + v * 0.4]; } }
 }
 
 /* ================= MAQUETTES 3D (low poly) ================= */
@@ -1397,6 +1498,50 @@ function buildLocal(b) {
       BALL(m, 0, 1.0, 0, 0.04, '#f0c64a', '#ffe08a', 5);
       m.kiosk = true;
       break;
+    case 'museum': {
+      BOX(m, -0.47, 0, -0.46, 0.47, 0.06, 0.36, '#d9d1c3', '#e6dfd3');
+      BOX(m, -0.32, 0, 0.36, 0.32, 0.03, 0.46, '#e6dfd3', '#efe9df');
+      BOX(m, -0.4, 0.06, -0.42, 0.4, 0.5, 0.1, '#efe8dc'); BANDS(m, -0.4, 0.4, -0.42, 0.1, [0.09], 0.02, '#d6cdbd');
+      for (const x of [-0.34, -0.12, 0.12, 0.34]) { PRISM(m, x, 0.27, 0.04, 0.06, 0.09, 8, '#e0d8ca'); PRISM(m, x, 0.27, 0.03, 0.09, 0.46, 8, '#fbf8f2'); PRISM(m, x, 0.27, 0.042, 0.46, 0.49, 8, '#e0d8ca'); }
+      BOX(m, -0.43, 0.49, -0.44, 0.43, 0.55, 0.33, '#e6dfd3', '#efe9df');
+      { const z0 = -0.45, z1 = 0.34, yb = 0.55, yt = 0.74, I = [0, 0.5, -0.05], rf = '#8fa3b0';
+        F(m, [[-0.44, yb, z1], [0.44, yb, z1], [0, yt, z1]], '#f4efe6', I); F(m, [[-0.44, yb, z0], [0.44, yb, z0], [0, yt, z0]], '#efe8dc', I);
+        F(m, [[-0.44, yb, z1], [0, yt, z1], [0, yt, z0], [-0.44, yb, z0]], rf, I); F(m, [[0.44, yb, z1], [0, yt, z1], [0, yt, z0], [0.44, yb, z0]], darker(rf, 0.9), I);
+        LAYER = 1; F(m, [[-0.2, 0.58, z1 + 0.004], [0.2, 0.58, z1 + 0.004], [0, 0.67, z1 + 0.004]], '#d8c690', [0, 0.6, 0]); LAYER = 0; }
+      DOOR(m, 0, 0.06, 0.102, 0, 1, 0.07, 0.28, '#6b4a3a');
+      for (const s2 of [1, -1]) { WINF(m, 0.402 * s2, 0.3, -0.16, s2, 0, 0.06, 0.09, true); }
+      LAYER = 1; QUADN(m, -0.23, 0.3, 0.104, 0, 1, 0.045, 0.1, '#c0453a'); QUADN(m, 0.23, 0.3, 0.104, 0, 1, 0.045, 0.1, '#2f6f8f'); LAYER = 0;
+      PRISM(m, -0.4, 0.42, 0.05, 0, 0.1, 6, '#d9d1c3', '#e6dfd3'); BALL(m, -0.4, 0.16, 0.42, 0.05, '#8fa38a', '#a8bca2', 5);
+      break;
+    }
+    case 'botanic': {
+      DECAL(m, -0.47, -0.05, 0.47, 0.05, '#e0d2b0'); DECAL(m, -0.05, -0.47, 0.05, 0.47, '#e0d2b0');
+      const hd = SEA === 3 ? '#dfe7ee' : '#4f9a50';
+      for (const [x0, z0, x1, z1] of [[-0.47, -0.47, 0.47, -0.43], [-0.47, 0.43, -0.07, 0.47], [0.07, 0.43, 0.47, 0.47], [-0.47, -0.47, -0.43, 0.47], [0.43, -0.47, 0.47, 0.47]]) BOX(m, x0, 0, z0, x1, 0.07, z1, hd, SEA === 3 ? '#eef3f7' : '#6cbf5a');
+      for (const [x, z] of [[-0.25, -0.25], [0.25, -0.25], [-0.25, 0.25], [0.25, 0.25]]) BOX(m, x - 0.15, 0, z - 0.15, x + 0.15, 0.04, z + 0.15, '#7a5a3c', SEA === 3 ? '#e8eef4' : '#6b4a30');
+      PRISM(m, 0, 0, 0.13, 0, 0.18, 8, '#cfe6ec', '#e2f2f6', Math.PI / 8); FRUST(m, 0, 0, 0.13, 0.05, 0.18, 0.3, 8, '#bfe0e8', '#d6eef3', Math.PI / 8); BALL(m, 0, 0.32, 0, 0.025, '#e8c25a', '#f2d47a', 5);
+      const SL = { orchidee: [-0.3, -0.3], cactus: [-0.2, -0.2], bananier: [0.3, -0.3], lotus: [0.2, -0.2], bambou: [-0.3, 0.3], hibiscus: [-0.2, 0.2], monstera: [0.3, 0.3], lune: [0.2, 0.2] };
+      for (const id of (W && W.garden) || []) { const q = SL[id]; if (!q) continue; const [x, z] = q;
+        if (id === 'orchidee') { PRISM(m, x, z, 0.01, 0.04, 0.18, 4, '#4f9a4a'); BALL(m, x, 0.2, z, 0.045, '#e86aa8', '#ff9fd0', 5); }
+        else if (id === 'cactus') { PRISM(m, x, z, 0.035, 0.04, 0.26, 6, '#3f8a4a', '#5aa64f'); PRISM(m, x + 0.05, z, 0.02, 0.13, 0.2, 6, '#3f8a4a', '#5aa64f'); BALL(m, x, 0.28, z, 0.025, '#ff6b8a', '#ff9fb5', 5); }
+        else if (id === 'bananier') { PRISM(m, x, z, 0.025, 0.04, 0.3, 5, '#8a7a4a'); for (let a = 0; a < 5; a++) { const an = a / 5 * TAU; TRI2(m, [[x, 0.3, z], [x + Math.cos(an) * 0.18, 0.22, z + Math.sin(an) * 0.18], [x + Math.cos(an + 0.5) * 0.12, 0.3, z + Math.sin(an + 0.5) * 0.12]], '#5fae4a'); } BALL(m, x + 0.03, 0.26, z, 0.025, '#f2d03a', '#ffe066', 5); }
+        else if (id === 'lotus') { LAYER = 1; F(m, ring(x, z, 0.1, 8).map((r2) => [r2[0], 0.045, r2[1]]), '#5fb4d8', [x, 0, z]); LAYER = 0; CONE(m, x, z, 0.05, 0.046, 0.1, 6, '#ff9fd0'); }
+        else if (id === 'bambou') { for (const [dx, h] of [[-0.04, 0.42], [0.0, 0.5], [0.04, 0.38], [0.02, 0.3]]) PRISM(m, x + dx, z + dx * 0.5, 0.012, 0.04, h, 5, '#7cb84a', '#9ccc5a'); }
+        else if (id === 'hibiscus') { BALL(m, x, 0.12, z, 0.09, '#3f8a46', '#5aa64f', 6); BALL(m, x + 0.03, 0.2, z + 0.03, 0.03, '#e8384a', '#ff6b6b', 5); BALL(m, x - 0.04, 0.17, z - 0.02, 0.028, '#e8384a', '#ff6b6b', 5); }
+        else if (id === 'monstera') { for (let a = 0; a < 4; a++) { const an = a / 4 * TAU + 0.3; TRI2(m, [[x, 0.06, z], [x + Math.cos(an) * 0.15, 0.16, z + Math.sin(an) * 0.15], [x + Math.cos(an + 0.7) * 0.13, 0.12, z + Math.sin(an + 0.7) * 0.13]], '#2f7a3a'); } }
+        else if (id === 'lune') { PRISM(m, x, z, 0.01, 0.04, 0.16, 4, '#4f9a4a'); BALL(m, x, 0.18, z, 0.045, '#bcd2ff', '#e8f0ff', 5); }
+      }
+      break;
+    }
+    case 'hill': {
+      const g1 = SEA === 3 ? '#e4ebf2' : SEA === 2 ? '#9aa85a' : '#62b052', g2 = SEA === 3 ? '#edf2f7' : SEA === 2 ? '#aab866' : '#72c05e', g3 = SEA === 3 ? '#f6f9fb' : SEA === 2 ? '#b8c472' : '#86cf6c', v = b.v || 0;
+      FRUST(m, 0, 0, 0.52, 0.4, 0, 0.14, 9, g1, null, 0.2); FRUST(m, 0.02, -0.02, 0.4, 0.25, 0.14, 0.3, 9, g2, null, 0.5); FRUST(m, 0.04, -0.03, 0.25, 0.08, 0.3, 0.42, 9, g3, g3, 0.1);
+      if (v === 1) BALL(m, -0.25, 0.12, 0.2, 0.09, '#8f969d', '#aeb5bb', 5);
+      if (v === 1 && SEA < 3) m.spr = [[0.2, 0.25, pick(FLOWER_C), 0.18], [-0.1, 0.3, pick(FLOWER_C), 0.2], [0.25, -0.1, pick(FLOWER_C), 0.2]];
+      else if (SEA < 2) { m.spr = []; for (let k = 0; k < 5; k++) { const a = R() * TAU, r = 0.2 + R() * 0.2; m.spr.push([Math.cos(a) * r, Math.sin(a) * r, pick(FLOWER_C), 0.32 - r * 0.45]); } }
+      if (b.lv >= 2 || R() < 0.3) { BOX(m, 0.02, 0.42, -0.05, 0.05, 0.6, -0.02, '#7a5232'); BALL(m, 0.035, 0.66, -0.035, 0.1, SEA === 3 ? '#cfdbe4' : '#4f9a4a', SEA === 3 ? '#eef4f9' : '#6cbf5a', 6); }
+      break;
+    }
     case 'cafe': {
       DECAL(m, -0.47, 0.04, 0.47, 0.47, SEA === 3 ? '#e6ecf2' : '#dcc9a2');
       BOX(m, -0.42, 0, -0.44, 0.24, 0.44, -0.02, '#f4e3c8'); BANDS(m, -0.42, 0.24, -0.44, -0.02, [0.03], 0.03, '#8a5a3c');
@@ -1610,6 +1755,7 @@ function drawGround(c, night) {
     else col = d[5] % 3 ? '#fff6ec' : '#f6c4bb';
     let L = groups.get(col); if (!L) groups.set(col, L = []); L.push(d);
   }
+  if (SEA < 3) { const fl2 = fl || ['#ffffff']; for (const key in W.tpaint) { if (W.tpaint[key] !== 'meadow') continue; const i = Math.floor(key / N), j = key % N; if (W.occ[i] && W.occ[i][j]) continue; for (let n = 0; n < 7; n++) { const hsh = Math.sin(key * 12.9898 + n * 78.233) * 43758.5453, fr2 = hsh - Math.floor(hsh), hsh2 = Math.sin(key * 39.346 + n * 11.135) * 24634.6345, fr3 = hsh2 - Math.floor(hsh2), col = fl2[(n + key) % fl2.length]; let L = groups.get(col); if (!L) groups.set(col, L = []); L.push([i + 0.12 + fr2 * 0.76, j + 0.12 + fr3 * 0.76, i, j, 0, n, 1]); } } }
   const S0 = CAM.s;
   for (const [col, L] of groups) {
     c.fillStyle = shade(hex(col), up); c.beginPath();
@@ -1655,7 +1801,7 @@ function drawDots(c, m) {
   if (m.dots) for (const d of m.dots) { const q = P(d[0], d[3] || 0.05, d[1], pA), r = Math.max(1.2, CAM.s * 0.045); c.fillStyle = tint('#3f8a3a'); c.fillRect(q[0] - 0.6, q[1] - r * 2, 1.2, r * 2); c.fillStyle = shade(hex(d[2]), up); c.beginPath(); c.arc(q[0], q[1] - r * 2, r, 0, TAU); c.fill(); }
   if (m.spr) for (const d of m.spr) { const q = P(d[0], d[3], d[1], pA), r = Math.max(1, CAM.s * 0.03); c.fillStyle = shade(hex(d[2]), up); c.beginPath(); c.arc(q[0], q[1], r, 0, TAU); c.fill(); }
 }
-const HATS = { cafe: 'beret', port: 'cap', observatory: 'flat', kiosk: 'beret', field: 'straw', coop: 'straw', sheep: 'straw', barn: 'straw', lumber: 'beanie', quarry: 'beanie', fish: 'cap', market: 'cap', bakery: 'toque', inn: 'toque', mill: 'flat', pottery: 'flat', school: 'flat', townhall: 'top' };
+const HATS = { cafe: 'beret', museum: 'flat', botanic: 'straw', port: 'cap', observatory: 'flat', kiosk: 'beret', field: 'straw', coop: 'straw', sheep: 'straw', barn: 'straw', lumber: 'beanie', quarry: 'beanie', fish: 'cap', market: 'cap', bakery: 'toque', inn: 'toque', mill: 'flat', pottery: 'flat', school: 'flat', townhall: 'top' };
 let QSET = new Set();
 function drawVillager(c, v, sel) {
   const p = P(v.x, 0, v.z, pA), u = CAM.s * cosE * 0.016 * (v.kid ? 0.68 : 1), sx = p[0], sy = p[1];
@@ -1812,6 +1958,7 @@ function render() {
   c.fillStyle = 'rgba(8,52,64,' + (0.17 * (1 - night * 0.5)) + ')'; c.beginPath(); for (const e of coast) { const ox = e[4] * 0.2, oz = e[5] * 0.2; mv(c, e[0], -0.25, e[1]); ln(c, e[2], -0.25, e[3]); ln(c, e[2] + ox, -0.25, e[3] + oz); ln(c, e[0] + ox, -0.25, e[1] + oz); c.closePath(); } c.fill();
   if (srocks.length) { const S0 = CAM.s; c.strokeStyle = 'rgba(255,255,255,' + (0.55 - night * 0.3) + ')'; c.lineWidth = Math.max(1, S0 * 0.025); c.beginPath(); for (const r of srocks) { const q = P(r[0], -0.3, r[1], pA), k = 1.35 + 0.2 * Math.sin(time * 1.4 + r[3]), rr = r[2] * S0 * k; c.moveTo(q[0] + rr, q[1]); c.ellipse(q[0], q[1], rr, rr * sinE, 0, 0, TAU); } c.stroke();
     for (const [col, dy, sc] of [[[120, 118, 112], 0, 1], [[164, 160, 152], -0.035, 0.62]]) { c.fillStyle = shade(col, [0, 1, 0]); c.beginPath(); for (const r of srocks) { const q = P(r[0], -0.27 + r[2] * 0.5 + dy, r[1], pA), rr = r[2] * S0 * sc; c.moveTo(q[0] + rr, q[1]); c.ellipse(q[0] - (sc < 1 ? rr * 0.2 : 0), q[1], rr, rr * 0.62, 0, 0, TAU); } c.fill(); } }
+  drawIslets(c, time, night);
   if (W.vis && W.vis.k === 'whale') drawWhale(c, W.vis);
   for (const e of coast) {
     const n = [e[4], 0, e[5]]; if (n[0] * VX + n[2] * VZ <= 0) continue;
@@ -1871,6 +2018,7 @@ function render() {
   if (W.m) objs.push({ d: P(W.m.x, 0.3, W.m.z, pB)[2], boat: 1 });
   for (const it of W.items) objs.push({ d: P(it.x, 0.1, it.z, pB)[2], it });
   if (W.me) objs.push({ d: P(W.me.x, 0.3, W.me.z, pB)[2] + 0.025, me: W.me });
+  if (W.trip && W.trip.ph !== 'stay') objs.push({ d: P(W.trip.x, 0.2, W.trip.z, pB)[2], tb: W.trip });
   for (const c2 of trainCars()) objs.push({ d: P(c2[0], 0.15, c2[1], pB)[2], tr: meshAt(trainMesh(c2[3]), c2[0], c2[1], c2[2], -0.03) });
   for (const a of wild) { const p = wildPos(a); objs.push({ d: P(p[0], 0.2 + p[1], p[2], pB)[2], wa: a }); }
   if (W.vis && W.vis.k === 'painter') objs.push({ d: P(W.vis.x, 0.3, W.vis.z, pB)[2] + 0.02, painter: W.vis });
@@ -1884,6 +2032,7 @@ function render() {
     if (o.it) { drawItem(c, o.it); continue; }
     if (o.wa) { drawWild(c, o.wa); continue; }
     if (o.tr) { drawFaces(c, o.tr); continue; }
+    if (o.tb) { drawFaces(c, meshAt(smallBoat('#2f7a9a'), o.tb.x, o.tb.z, o.tb.hd, -0.2 + Math.sin(time * 1.7) * 0.02)); continue; }
     if (o.me) { const M = o.me; drawVillager(c, M, false); if (!photo) { const q = P(M.x, 0, M.z, pA), u = CAM.s * cosE * 0.016, yy = q[1] - 30 * u - 6, lab = meName() || 'Toi'; c.font = '700 12px ' + FONT; const tw = c.measureText(lab).width + 14; c.fillStyle = tool === 'walk' ? '#ff8a5c' : 'rgba(255,138,92,0.85)'; c.beginPath(); c.roundRect ? c.roundRect(q[0] - tw / 2, yy - 18, tw, 18, 9) : c.rect(q[0] - tw / 2, yy - 18, tw, 18); c.fill(); c.beginPath(); c.moveTo(q[0] - 4, yy); c.lineTo(q[0] + 4, yy); c.lineTo(q[0], yy + 5); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lab, q[0], yy - 8.5); } continue; }
     if (o.painter) { const V = o.painter; if (V.st === 'paint') { const q = P(V.x + 0.25, 0, V.z, pA), u = CAM.s * cosE * 0.016; c.strokeStyle = tint('#8a5a32'); c.lineWidth = 1.2 * u; c.beginPath(); c.moveTo(q[0] - 3 * u, q[1]); c.lineTo(q[0], q[1] - 16 * u); c.lineTo(q[0] + 3 * u, q[1]); c.stroke(); c.fillStyle = tint('#fbf6ee'); c.fillRect(q[0] - 5 * u, q[1] - 17 * u, 10 * u, 8 * u); c.fillStyle = tint('#5c9de8'); c.fillRect(q[0] - 4 * u, q[1] - 16 * u, 8 * u, 3 * u); c.fillStyle = tint('#6cc17a'); c.fillRect(q[0] - 4 * u, q[1] - 13 * u, 8 * u, 3 * u); } drawVillager(c, V, false); continue; }
     const m = o.m, moving = tool === 'move' && m.id === moveId; CUR_SNOW = snowAt(m.cx, m.cz);
@@ -1949,8 +2098,9 @@ function render() {
   if (fw.length) { c.globalCompositeOperation = 'lighter'; for (const p of fw) { const q = P(p.x, p.y, p.z, pA), k = p.r ? 0 : p.t / p.life; c.globalAlpha = 1 - k; c.fillStyle = p.col; c.beginPath(); c.arc(q[0], q[1], Math.max(1.5, CAM.s * (p.r ? 0.05 : 0.08)), 0, TAU); c.fill(); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
   if (WX === 'rain') { c.strokeStyle = 'rgba(220,235,255,0.45)'; c.lineWidth = 1; c.beginPath(); for (const r of drops) { c.moveTo(r[0], r[1]); c.lineTo(r[0] - 3, r[1] + 12); } c.stroke(); }
   if (WX === 'snow') { c.fillStyle = 'rgba(255,255,255,0.92)'; c.beginPath(); for (const r of drops) { c.moveTo(r[0] + r[2], r[1]); c.arc(r[0], r[1], r[2], 0, TAU); } c.fill(); }
+  drawAurora(c, w, h, time);
   drawGrade(c, w, h, night);
-  if (photo) return;
+  if (photo || zen) return;
   c.textAlign = 'center'; c.textBaseline = 'middle';
   for (const f of floaters) { const q = P(f.x, f.y + f.t * 0.5, f.z, pA); c.globalAlpha = 1 - f.t / f.life; c.font = '700 ' + Math.round(clamp(CAM.s * 0.42, 12, 20)) + 'px ' + FONT; c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,0.9)'; c.strokeText(f.text, q[0], q[1]); c.fillStyle = f.col; c.fillText(f.text, q[0], q[1]); }
   c.globalAlpha = 1;
@@ -2226,7 +2376,7 @@ function choose(v) {
       if (bd && B(bd.home) && Math.random() < 0.6) { const f2 = frontOf(B(bd.home), 0.95); t = [f2[0] + rand(-0.4, 0.4), f2[1] + rand(-0.25, 0.25)]; v.tx = t[0]; v.tz = t[1]; v.arrived = false; v.wait = rand(4, 7); return; }
       if (v.perso === 4 && Math.random() < 0.4) { const s2 = beachSpot(); v.tx = s2[0]; v.tz = s2[1]; v.arrived = false; v.wait = rand(1, 2); return; }
       if (v.perso === 2 && Math.random() < 0.5 && has('cafe')) { const f2 = frontOf(pick(W.b.filter((b) => b.t === 'cafe')), 0.8); v.tx = f2[0] + rand(-0.3, 0.3); v.tz = f2[1] + rand(-0.1, 0.15); v.arrived = false; v.wait = rand(4, 7); return; }
-      const inn = W.b.filter((b) => b.t === 'inn'), f = W.b.filter((b) => ['fountain', 'kiosk', 'statue', 'bench', 'well', 'market', 'arch', 'library', 'townhall', 'pond', 'tent', 'swing', 'observatory', 'tower', 'xmas', 'greenhouse', 'cafe', 'cafe', 'station'].includes(b.t)), lamps = W.b.filter((b) => b.t === 'lamp' || b.t === 'flowers' || b.t === 'cherry');
+      const inn = W.b.filter((b) => b.t === 'inn'), f = W.b.filter((b) => ['fountain', 'kiosk', 'statue', 'bench', 'well', 'market', 'arch', 'library', 'townhall', 'pond', 'tent', 'swing', 'observatory', 'tower', 'xmas', 'greenhouse', 'cafe', 'cafe', 'station', 'museum', 'botanic', 'botanic', 'hill'].includes(b.t)), lamps = W.b.filter((b) => b.t === 'lamp' || b.t === 'flowers' || b.t === 'cherry');
       if (k === 'evening' && inn.length && Math.random() < 0.35) { const f2 = frontOf(pick(inn), 0.75); t = [f2[0] + rand(-0.3, 0.3), f2[1] + rand(-0.15, 0.2)]; }
       else if (f.length && Math.random() < 0.7) { const fb = pick(f), a = rand(0, TAU), rr = fb.t === 'bench' || fb.t === 'arch' ? 0.42 : 0.74; t = [fb.i + 0.5 + Math.cos(a) * rr, fb.j + 0.5 + Math.sin(a) * rr]; }
       else if (lamps.length && Math.random() < 0.6) { const lb = pick(lamps); t = randLand([lb.i + 0.5, lb.j + 0.5], 1.2); }
@@ -2241,6 +2391,8 @@ const LINES = {
   field: [['Les pousses sortent de terre !', 'Le printemps, c’est la vie.'], ['Les blés sont dorés !', 'Quelle chaleur aux champs.'], ['Regarde ces citrouilles !', 'C’est la saison des récoltes.'], ['Rien ne pousse en hiver…', 'Le champ se repose.']],
   lumber: ['Attention, ça tombe !', 'Du bon bois, ça.', 'Encore une bûche !'],
   fish: ['Ça mord aujourd’hui !', 'Regarde ce poisson !', 'La mer est calme.'],
+  museum: ['Venez voir notre nouvelle trouvaille !', 'Chut, on admire les fossiles.', 'Ce trésor a une longue histoire…'],
+  botanic: ['Cette fleur vient du bout du monde !', 'J’arrose les plantes exotiques.', 'Le lotus a fleuri ce matin !'],
   cafe: ['Un petit café ?', 'Aujourd’hui : plat du jour maison !', 'Installez-vous en terrasse !', 'Ça sent bon en cuisine.'],
   bakery: ['Pain tout chaud !', 'Ça sent bon le croissant.', 'Une baguette ?'],
   mill: ['Les ailes tournent bien.', 'Belle farine aujourd’hui.', 'Le vent est avec nous !'],
@@ -2439,6 +2591,8 @@ function prodOf(b, ignoreSeason) {
     case 'pottery': return { c: 0.5 * m };
     case 'tailor': return { c: (0.35 + (countNear(b, 'sheep', 4) ? 0.25 : 0)) * m };
     case 'inn': return { c: Math.min(1.2, 0.4 + 0.04 * W.v.length) * m };
+    case 'museum': return { c: (0.2 + 0.1 * W.museum.length) * m };
+    case 'botanic': return { c: (0.1 + 0.06 * W.garden.length) * m };
     case 'market': return { c: 0.5 * m };
   }
   return null;
@@ -2507,6 +2661,8 @@ function hourly(h) {
   if (h === 15 && festDay()) { const team = adults().filter((v) => !v.asleep).sort(() => Math.random() - 0.5).slice(0, 3); for (const v of team) { v.deco = W.day; v.k = ''; } if (team.length) { toast('🎈 ' + team.map((v) => v.name).join(', ') + ' installent les décorations de la fête !'); for (const v of team) setTimeout(() => say(v, pick(LINES.deco)), 400 + Math.random() * 1500); } }
   if (h === 8 && !festDay() && W.v.some((v) => v.deco === W.day - 1) && !decoDown()) toast('🧺 L’équipe de la fête range les décorations.');
   if (h === 9 || h === 16) deliverMail();
+  if (h === 20) { const ch = SEA === 3 ? 0.4 : SEA === 2 ? 0.08 : 0.03; if (!W.rain && Math.random() < ch) W.auroraDay = W.day; }
+  if (h === 21 && auroraOn()) { W.stats.auroras++; toast('✨ Une aurore boréale danse dans le ciel ! Regarde le haut de l’écran.'); logE('Une aurore boréale a illuminé la nuit.'); Snd.win(); checkTrophies(); for (const v of W.v) if (!v.asleep) { v.boost = (v.boost || 0) + 6; if (Math.random() < 0.3) setTimeout(() => say(v, pick(['Oh ! Regardez le ciel !', 'Une aurore… c’est magique.', 'Je n’en avais jamais vu !'])), rand(200, 2500)); } }
   if (h >= 9 && h <= 17 && SEA <= 1) { const nc = W.b.filter((b) => b.t === 'cherry' || (b.t === 'tree' && b.v === 2)).length; if (nc) W.pantry.fruits = (W.pantry.fruits || 0) + nc * 0.04; }
   if (h >= 10 && h <= 18) for (const b of W.b) {
     if (b.t !== 'cafe' || !b.workers.length) continue; const wv = VIL(b.workers[0]); if (!wv || wv.k !== 'work') continue;
@@ -2724,6 +2880,191 @@ $('#mailList').addEventListener('click', (e) => {
   if (b.dataset.m === 'back') { mailOpen = 0; Snd.tap(); renderMail(); }
   else if (b.dataset.m === 'take') { const m = W.mail.find((x) => x.id === mailOpen); if (m && m.gift && !m.took) { m.took = true; takeGift(m.gift); Snd.win(); if (!m.gift.r) toast('🎁 Merci ' + m.from + ' ! +' + giftTxt(m.gift)); save(); renderMail(); } }
 });
+/* ---------- trouvailles, collections ---------- */
+const findOf = (id) => FINDS.find((f) => f[0] === id);
+function addFind(id, n) { W.finds[id] = (W.finds[id] || 0) + (n || 1); }
+function rollFind(kind) {
+  const pool = FINDS.filter((f) => f[3] === kind); if (!pool.length) return null;
+  const missing = pool.filter((f) => !(W.finds[f[0]] > 0) && !W.museum.includes(f[0]) && !W.garden.includes(f[0]));
+  return (missing.length && Math.random() < 0.7 ? pick(missing) : pick(pool))[0];
+}
+let collTab = 'm';
+function openColl(t) { if (t) collTab = t; renderColl(); $('#coll').classList.add('show'); }
+function renderColl() {
+  for (const b of document.querySelectorAll('[data-ct]')) b.classList.toggle('on', b.dataset.ct === collTab);
+  const cell = (f, st, btn) => '<div class="ccell' + (st === 'done' ? ' done' : st === 'no' ? ' no' : '') + '"><b>' + (st === 'no' ? '❔' : f[2]) + '</b><strong>' + (st === 'no' ? '???' : f[1]) + '</strong>' + (btn || '') + '</div>';
+  let h = '', sub = '';
+  if (collTab === 'm') {
+    const L = FINDS.filter((f) => f[3] === 'fossil' || f[3] === 'treasure'); sub = 'Exposés : ' + W.museum.length + ' / ' + L.length + (has('museum') ? '. Chaque objet exposé attire plus de visiteurs.' : '. Construis le Musée (onglet Maisons) pour exposer tes trouvailles.');
+    h = '<div class="cgrid">' + L.map((f) => W.museum.includes(f[0]) ? cell(f, 'done', '<span>Exposé ✓</span>') : W.finds[f[0]] > 0 ? cell(f, 'own', has('museum') ? '<button data-cx="' + f[0] + '">Exposer</button>' : '<span>×' + W.finds[f[0]] + '</span>') : cell(f, 'no')).join('') + '</div>';
+  } else if (collTab === 'g') {
+    const L = FINDS.filter((f) => f[3] === 'seed'); sub = 'Plantées : ' + W.garden.length + ' / ' + L.length + (has('botanic') ? '. Les graines viennent de l’Îlot des Palmiers.' : '. Construis le Jardin botanique (onglet Maisons) pour planter tes graines.');
+    h = '<div class="cgrid">' + L.map((f) => W.garden.includes(f[0]) ? cell(f, 'done', '<span>Plantée ✓</span>') : W.finds[f[0]] > 0 ? cell(f, 'own', has('botanic') ? '<button data-cp="' + f[0] + '">Planter</button>' : '<span>graine ×' + W.finds[f[0]] + '</span>') : cell(f, 'no')).join('') + '</div>';
+  } else {
+    const L = FINDS.filter((f) => W.finds[f[0]] > 0); sub = 'Ce que tu as rapporté des îlots et de tes plongées. Les doubles et les perles se vendent.';
+    h = L.length ? '<div class="list">' + L.map((f) => { const dup = f[3] === 'pearl' || W.museum.includes(f[0]) || W.garden.includes(f[0]), pr = f[3] === 'pearl' ? 8 : 5; return '<div class="trow"><span class="em">' + f[2] + '</span><div><b>' + f[1] + ' ×' + W.finds[f[0]] + '</b><small>' + (f[3] === 'pearl' ? 'Une belle perle nacrée.' : dup ? 'Déjà ' + (f[3] === 'seed' ? 'plantée' : 'exposé') + ' : un double à vendre.' : f[3] === 'seed' ? 'À planter au jardin botanique.' : 'À exposer au musée.') + '</small></div>' + (dup ? '<button class="sbuy" data-cs="' + f[0] + '">Vendre ' + pr + ' p.</button>' : '<span></span>') + '</div>'; }).join('') + '</div>' : '<div class="jl">Rien pour l’instant. Pars en excursion (☰ → Excursions) !</div>';
+  }
+  $('#collSub').textContent = sub; $('#collBody').innerHTML = h;
+}
+$('#coll').addEventListener('click', (e) => {
+  const t = e.target.closest('[data-ct]'); if (t) { Snd.init(); Snd.tap(); collTab = t.dataset.ct; renderColl(); return; }
+  const x = e.target.closest('[data-cx]'), pl = e.target.closest('[data-cp]'), sl = e.target.closest('[data-cs]'); if (!x && !pl && !sl) return; Snd.init();
+  if (x) { const id = x.dataset.cx, f = findOf(id); if (!(W.finds[id] > 0) || W.museum.includes(id)) return; W.finds[id]--; W.museum.push(id); W.coin += 3; for (const v of W.v) v.boost = (v.boost || 0) + 2; toast('🏛️ ' + f[2] + ' ' + f[1] + ' est exposé au musée ! (+3 pièces)'); logE('Nouvel objet au musée : ' + f[1] + '.'); Snd.win(); }
+  if (pl) { const id = pl.dataset.cp, f = findOf(id); if (!(W.finds[id] > 0) || W.garden.includes(id)) return; W.finds[id]--; W.garden.push(id); for (const b of W.b) if (b.t === 'botanic') MESH.delete(b.id); for (const v of W.v) v.boost = (v.boost || 0) + 2; toast('🌱 ' + f[2] + ' ' + f[1] + ' est planté au jardin botanique !'); logE('Nouvelle plante au jardin botanique : ' + f[1] + '.'); Snd.place(); }
+  if (sl) { const id = sl.dataset.cs, f = findOf(id); if (!(W.finds[id] > 0)) return; W.finds[id]--; const pr = f[3] === 'pearl' ? 8 : 5; W.coin += pr; toast(f[2] + ' vendu : +' + pr + ' pièces'); Snd.tap(); }
+  checkTrophies(); save(); renderColl();
+});
+/* ---------- îlots et excursions ---------- */
+let ISLE_POS = null;
+function isletPos() {
+  if (ISLE_POS) return ISLE_POS;
+  const RI = rng(W.seed + 313), aI = Math.atan2(ISLE.z - C, ISLE.x - C), Rr = 13 + (W.size || 0) * 1.3;
+  ISLE_POS = ISLETS.map((it, k) => { const a = aI + (k + 1) * TAU / 4 + (RI() - 0.5) * 0.4, r = Rr + RI() * 1.5; const pts = []; for (let q = 0; q < 12; q++) { const b2 = q / 12 * TAU; pts.push([Math.cos(b2) * (1 + (RI() - 0.5) * 0.25), Math.sin(b2) * (1 + (RI() - 0.5) * 0.25)]); } return { x: C + Math.cos(a) * r, z: C + Math.sin(a) * r, r: it.id === 'reef' ? 0.55 : 1.45, pts, palms: it.id === 'palm' ? 4 : it.id === 'shell' ? 1 : 0, rocks: it.id === 'shell' ? 3 : 1, seed: RI() }; });
+  return ISLE_POS;
+}
+let PALM = null;
+function palmMesh() {
+  if (PALM) return PALM; const m = mk(), l0 = LAYER; LAYER = 0;
+  for (let k = 0; k < 5; k++) PRISM(m, k * 0.022, 0, 0.032 - k * 0.003, k * 0.12, k * 0.12 + 0.125, 5, k % 2 ? '#8a6a44' : '#7a5a38');
+  const tx = 0.11, ty = 0.6; for (let a = 0; a < 7; a++) { const an = a / 7 * TAU; TRI2(m, [[tx, ty, 0], [tx + Math.cos(an) * 0.34, ty - 0.14, Math.sin(an) * 0.34], [tx + Math.cos(an + 0.32) * 0.2, ty + 0.03, Math.sin(an + 0.32) * 0.2]], a % 2 ? '#3f9a4a' : '#5ab052'); }
+  BALL(m, tx + 0.03, ty - 0.05, 0.02, 0.03, '#6b4a2a', '#8a6a44', 5); BALL(m, tx - 0.02, ty - 0.05, -0.03, 0.03, '#6b4a2a', '#8a6a44', 5);
+  LAYER = l0; PALM = m; return m;
+}
+function drawIslets(c, time, night) {
+  const IP = isletPos(), up = [0, 1, 0];
+  IP.forEach((it, k) => {
+    const id = ISLETS[k].id, q = P(it.x, -0.3, it.z, pA).slice(), rr = it.r * CAM.s;
+    c.save(); c.translate(q[0], q[1]); c.scale(1, sinE); c.fillStyle = 'rgba(140,232,224,' + (0.35 - night * 0.18) + ')'; c.beginPath(); c.arc(0, 0, rr * (id === 'reef' ? 2.6 : 1.9), 0, TAU); c.fill(); c.restore();
+    if (id === 'reef') { const RS = rng(Math.floor(it.seed * 1e6)); for (let n = 0; n < 16; n++) { const a = RS() * TAU, d = 0.5 + RS() * 1.0, cq = P(it.x + Math.cos(a) * d, -0.28, it.z + Math.sin(a) * d, pA), r2 = Math.max(2, CAM.s * (0.06 + RS() * 0.05)); c.fillStyle = tint(['#ff8fa8', '#ffb067', '#c98bff', '#ff6b8a', '#ffd25a'][n % 5]); c.globalAlpha = 0.8; c.beginPath(); c.ellipse(cq[0], cq[1], r2, r2 * 0.6, 0, 0, TAU); c.fill(); } c.globalAlpha = 1; }
+    const pts = it.pts.map((p2) => [it.x + p2[0] * it.r, it.z + p2[1] * it.r]);
+    for (let n = 0; n < pts.length; n++) { const a = pts[n], b2 = pts[(n + 1) % pts.length], nx = b2[1] - a[1], nz = -(b2[0] - a[0]); if (nx * VX + nz * VZ <= 0) continue; poly(c, [[a[0], 0.02, a[1]], [b2[0], 0.02, b2[1]], [b2[0], -0.14, b2[1]], [a[0], -0.14, a[1]]]); c.fillStyle = shade([214, 182, 124], [nx, 0, nz]); c.fill(); }
+    poly(c, pts.map((p2) => [p2[0], 0.02, p2[1]])); c.fillStyle = shade(SEA === 3 && id === 'palm' ? [236, 240, 245] : [238, 216, 162], up); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,' + (0.6 - night * 0.3) + ')'; c.lineWidth = Math.max(1, CAM.s * 0.03); c.beginPath(); const o = 0.12 + 0.05 * Math.sin(time * 1.5 + k); pts.forEach((p2, n) => { const dx = p2[0] - it.x, dz = p2[1] - it.z, l = Math.hypot(dx, dz) || 1; (n ? ln : mv)(c, p2[0] + dx / l * o, -0.24, p2[1] + dz / l * o); }); c.closePath(); c.stroke();
+    const RS2 = rng(Math.floor(it.seed * 1e6) + 7); for (let n = 0; n < it.rocks; n++) { const a = RS2() * TAU, d = RS2() * it.r * 0.6, rq = P(it.x + Math.cos(a) * d, 0.05, it.z + Math.sin(a) * d, pA), r2 = Math.max(2, CAM.s * 0.08); c.fillStyle = shade([150, 150, 146], up); c.beginPath(); c.ellipse(rq[0], rq[1], r2, r2 * 0.7, 0, 0, TAU); c.fill(); }
+    if (id === 'shell') { for (let n = 0; n < 6; n++) { const a = RS2() * TAU, d = RS2() * it.r * 0.7, sq = P(it.x + Math.cos(a) * d, 0.03, it.z + Math.sin(a) * d, pA); c.fillStyle = tint(n % 2 ? '#fff4ea' : '#f7c9c0'); c.beginPath(); c.arc(sq[0], sq[1], Math.max(1.2, CAM.s * 0.03), 0, TAU); c.fill(); } }
+    const pm = palmMesh(); for (let n = 0; n < it.palms; n++) { const a = n / Math.max(1, it.palms) * TAU + it.seed * 6, d = it.palms > 1 ? it.r * 0.45 : 0; drawFaces(c, meshAt(pm, it.x + Math.cos(a) * d, it.z + Math.sin(a) * d, a, 0.02)); }
+    if (W.trip && W.trip.k === k && W.trip.ph === 'stay') { const fq = P(it.x, 0.9, it.z, pA); c.font = '700 ' + Math.round(clamp(CAM.s * 0.4, 13, 20)) + 'px ' + FONT; c.textAlign = 'center'; c.fillText('⛵', fq[0], fq[1]); }
+  });
+}
+function tripDock() { return W.b.find((b) => b.t === 'pier' && nearWater(b.i, b.j)) || W.b.find((b) => b.t === 'port' && nearWater(b.i, b.j)) || null; }
+function openTrips() { renderTrips(); $('#trips').classList.add('show'); }
+function renderTrips() {
+  const dock = tripDock(), done = W.tripDay === W.day ? W.tripDone || [] : [];
+  $('#tripList').innerHTML = (dock ? '' : '<div class="jl">⚓ Il te faut un ponton ou un port au bord de l’eau pour partir (onglet Plus ou Métiers).</div>') + ISLETS.map((it, k) => { const went = done.includes(it.id), busy = !!W.trip; return '<div class="trow"><span class="em">' + it.em + '</span><div><b>' + it.name + '</b><small>' + it.txt + ((W.visited || {})[it.id] ? ' · visité ' + W.visited[it.id] + ' fois' : '') + '</small></div><button class="sbuy" data-tr="' + k + '"' + (!dock || went || busy ? ' disabled' : '') + '>' + (went ? 'Demain' : busy && W.trip.k === k ? 'En route' : 'Partir') + '</button></div>'; }).join('');
+}
+$('#tripList').addEventListener('click', (e) => { const b = e.target.closest('[data-tr]'); if (!b || b.disabled) return; Snd.init(); startTrip(+b.dataset.tr); });
+function startTrip(k) {
+  const dock = tripDock(); if (!dock || W.trip) return;
+  if (W.tripDay !== W.day) { W.tripDay = W.day; W.tripDone = []; } if (W.tripDone.includes(ISLETS[k].id)) return;
+  const f = frontOf(dock, 1.3), it = isletPos()[k], dx = it.x - f[0], dz = it.z - f[1], d = Math.hypot(dx, dz);
+  W.trip = { k, ph: 'out', x: f[0], z: f[1], sx: f[0], sz: f[1], tx: it.x - dx / d * (it.r + 0.45), tz: it.z - dz / d * (it.r + 0.45), hd: Math.atan2(-dx, dz), t: 0 };
+  W.tripDone.push(ISLETS[k].id); $('#trips').classList.remove('show'); Snd.horn && Snd.horn(); toast('⛵ Cap sur ' + ISLETS[k].name + ' !'); cam.x = lerp(C, it.x, 0.5); cam.z = lerp(C, it.z, 0.5); save();
+}
+function updTrip(rdt) {
+  const T = W.trip; if (!T) return; const sp = photo ? 0 : Math.min(3, speed); if (!sp) return;
+  if (T.ph === 'stay') { T.t += rdt * sp; if (T.t > 2.5 && (ISLETS[T.k].id !== 'reef' || T.dived || T.t > 8) && !DV.on) { T.ph = 'back'; const d0 = Math.atan2(-(T.sx - T.x), T.sz - T.z); T.hd = d0; } return; }
+  const tx = T.ph === 'out' ? T.tx : T.sx, tz = T.ph === 'out' ? T.tz : T.sz, dx = tx - T.x, dz = tz - T.z, d = Math.hypot(dx, dz);
+  if (d > 0.05) { const s2 = Math.min(d, rdt * 1.7 * sp); T.x += dx / d * s2; T.z += dz / d * s2; T.hd = angLerp(T.hd, Math.atan2(-dx, dz), 1 - Math.exp(-3 * rdt)); return; }
+  if (T.ph === 'out') { T.ph = 'stay'; T.t = 0; if (ISLETS[T.k].id === 'reef') setTimeout(() => openDive(), 400); else { Snd.tap(); toast(ISLETS[T.k].em + ' Arrivé à ' + ISLETS[T.k].name + ' : on explore…'); } return; }
+  W.trip = null; tripLoot(T.k);
+}
+function tripLoot(k) {
+  const it = ISLETS[k], got = []; W.visited = W.visited || {}; W.visited[it.id] = (W.visited[it.id] || 0) + 1; W.stats.trips++;
+  if (it.id === 'shell') { const n = 2 + ((Math.random() * 3) | 0); W.coin += n * 2; got.push('🐚 ' + n + ' coquillages (+' + n * 2 + ' pièces)'); const fz = rollFind('fossil'); addFind(fz); got.push(findOf(fz)[2] + ' ' + findOf(fz)[1]); if (Math.random() < 0.45) { const tr = rollFind('treasure'); addFind(tr); got.push(findOf(tr)[2] + ' ' + findOf(tr)[1]); } }
+  else if (it.id === 'palm') { const s1 = rollFind('seed'); addFind(s1); got.push(findOf(s1)[2] + ' graine : ' + findOf(s1)[1]); if (Math.random() < 0.4) { const s2 = rollFind('seed'); addFind(s2); got.push(findOf(s2)[2] + ' graine : ' + findOf(s2)[1]); } W.pantry.fruits = (W.pantry.fruits || 0) + 4; got.push('🍒 +4 fruits (noix de coco !)'); W.wood += 3; got.push('🪵 +3 bois flotté'); }
+  else { W.coin += 2; got.push('🪙 +2 pièces'); }
+  $('#lootT').textContent = it.em + ' Retour de ' + it.name; $('#lootSub').textContent = 'La barque est rentrée au ponton avec :'; $('#lootList').innerHTML = got.map((g) => '<span>' + escH(g) + '</span>').join('');
+  if (it.id !== 'reef') $('#loot').classList.add('show'); else toast('⛵ La barque est rentrée du récif.');
+  logE('Excursion : ' + it.name + '.'); Snd.win(); checkTrophies(); save();
+}
+/* ---------- plongée ---------- */
+const DV = { on: false };
+function openDive() {
+  if (DV.on) return; const cvd = $('#dcv'); $('#dive').classList.add('show'); $('#dend').hidden = true; $('#dhint').hidden = false;
+  const w = cvd.clientWidth || window.innerWidth, h = cvd.clientHeight || window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1); cvd.width = w * dpr; cvd.height = h * dpr;
+  const items = [], used = [];
+  const spot = (yMin, yMax) => { for (let n = 0; n < 30; n++) { const x = rand(w * 0.1, w * 0.9), y = rand(h * yMin, h * yMax); if (used.every((u) => Math.hypot(u[0] - x, u[1] - y) > 70)) { used.push([x, y]); return [x, y]; } } return [rand(w * 0.1, w * 0.9), rand(h * yMin, h * yMax)]; };
+  for (let n = 0; n < 2; n++) { const [x, y] = spot(0.66, 0.9); items.push({ x, y, k: 'pearl', id: 'perle', em: '🦪', ph: rand(0, 6) }); }
+  const tr = rollFind('treasure'), fz = rollFind('fossil'); for (const id of [tr, fz, Math.random() < 0.5 ? rollFind('treasure') : rollFind('fossil')]) { const [x, y] = spot(0.58, 0.9); items.push({ x, y, k: 'find', id, em: findOf(id)[2] }); }
+  for (let n = 0; n < 4; n++) { const [x, y] = spot(0.5, 0.92); items.push({ x, y, k: 'shell', em: pick(['🐚', '🐚', '⭐']) }); }
+  const fish = []; for (let n = 0; n < 7; n++) fish.push({ x: rand(0, w), y: rand(h * 0.18, h * 0.62), v: rand(25, 60) * (Math.random() < 0.5 ? 1 : -1), em: pick(['🐠', '🐟', '🐡', '🐠', '🦀']), s: rand(22, 34) });
+  const weeds = []; for (let n = 0; n < 14; n++) weeds.push({ x: rand(0, w), h: rand(h * 0.12, h * 0.3), ph: rand(0, 6), c: pick(['#2f9a5a', '#3fb06a', '#1f7a4a']) });
+  const corals = []; for (let n = 0; n < 9; n++) corals.push({ x: rand(0, w), r: rand(14, 30), c: pick(['#ff8fa8', '#ffb067', '#c98bff', '#ff6b8a']) });
+  Object.assign(DV, { on: true, w, h, dpr, t: 0, dur: 22, items, fish, weeds, corals, got: [], bubbles: [], last: performance.now(), done: false });
+  W.stats.dives++; if (W.trip) W.trip.dived = true; Snd.splash(); requestAnimationFrame(diveFrame);
+}
+function diveFrame(now) {
+  if (!DV.on) return; const dt = Math.min(0.05, (now - DV.last) / 1000); DV.last = now; if (!DV.done) DV.t += dt;
+  const c = $('#dcv').getContext('2d'), { w, h } = DV; c.setTransform(DV.dpr, 0, 0, DV.dpr, 0, 0);
+  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#3ec3d4'); g.addColorStop(0.55, '#1a7aa0'); g.addColorStop(1, '#0d4a6e'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.save(); c.globalCompositeOperation = 'lighter'; for (let n = 0; n < 5; n++) { const x = (n / 5) * w + Math.sin(DV.t * 0.4 + n) * 30; c.fillStyle = 'rgba(255,255,255,0.05)'; c.beginPath(); c.moveTo(x - 20, 0); c.lineTo(x + 30, 0); c.lineTo(x + 120, h * 0.8); c.lineTo(x + 40, h * 0.8); c.fill(); } c.restore();
+  const sg = c.createLinearGradient(0, h * 0.82, 0, h); sg.addColorStop(0, '#d8c48c'); sg.addColorStop(1, '#b8a06a'); c.fillStyle = sg; c.beginPath(); c.moveTo(0, h * 0.86); for (let x = 0; x <= w; x += 20) c.lineTo(x, h * 0.86 + Math.sin(x * 0.02) * 8); c.lineTo(w, h); c.lineTo(0, h); c.fill();
+  for (const co of DV.corals) { c.fillStyle = co.c; c.beginPath(); c.ellipse(co.x, h * 0.88, co.r, co.r * 0.7, 0, Math.PI, 0); c.fill(); }
+  c.lineCap = 'round'; for (const wd of DV.weeds) { c.strokeStyle = wd.c; c.lineWidth = 6; c.beginPath(); c.moveTo(wd.x, h * 0.9); for (let k = 1; k <= 6; k++) c.lineTo(wd.x + Math.sin(DV.t * 1.3 + wd.ph + k * 0.6) * k * 3, h * 0.9 - wd.h * k / 6); c.stroke(); }
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  for (const f of DV.fish) { f.x += f.v * dt; if (f.x < -40) f.x = w + 40; if (f.x > w + 40) f.x = -40; c.save(); c.translate(f.x, f.y + Math.sin(DV.t * 2 + f.s) * 4); if (f.v > 0) c.scale(-1, 1); c.font = f.s + 'px sans-serif'; c.fillText(f.em, 0, 0); c.restore(); }
+  for (const it of DV.items) {
+    if (it.gone) { it.up = (it.up || 0) + dt; if (it.up < 1) { c.globalAlpha = 1 - it.up; c.font = '30px sans-serif'; c.fillText(it.em, it.x, it.y - it.up * 60); c.globalAlpha = 1; } continue; }
+    if (it.k === 'pearl') { it.open = Math.sin(DV.t * 1.6 + it.ph) > 0.1; c.font = '38px sans-serif'; c.fillText('🦪', it.x, it.y); if (it.open) { c.fillStyle = '#fffdf6'; c.beginPath(); c.arc(it.x + 2, it.y - 6, 6, 0, TAU); c.fill(); c.fillStyle = 'rgba(255,255,255,0.6)'; c.beginPath(); c.arc(it.x, it.y - 8, 2, 0, TAU); c.fill(); } }
+    else { c.font = (it.k === 'find' ? 34 : 28) + 'px sans-serif'; c.fillText(it.em, it.x, it.y + Math.sin(DV.t * 2 + it.x) * 2); if (it.k === 'find') { c.strokeStyle = 'rgba(255,240,180,' + (0.4 + 0.3 * Math.sin(DV.t * 4)) + ')'; c.lineWidth = 2; c.beginPath(); c.arc(it.x, it.y, 24, 0, TAU); c.stroke(); } }
+  }
+  if (Math.random() < dt * 6) DV.bubbles.push({ x: rand(0, w), y: h * 0.9, r: rand(2, 6), v: rand(30, 70) });
+  c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 1.5; for (let n = DV.bubbles.length - 1; n >= 0; n--) { const bb = DV.bubbles[n]; bb.y -= bb.v * dt; bb.x += Math.sin(bb.y * 0.05) * 0.4; if (bb.y < -10) { DV.bubbles.splice(n, 1); continue; } c.beginPath(); c.arc(bb.x, bb.y, bb.r, 0, TAU); c.stroke(); }
+  const left = Math.max(0, 1 - DV.t / DV.dur); $('#o2bar').style.width = (left * 100).toFixed(1) + '%'; $('#dcount').textContent = '🎒 ' + DV.got.length;
+  if (DV.t > 3) $('#dhint').hidden = true;
+  if (!DV.done && (left <= 0 || DV.items.every((it) => it.gone))) { DV.done = true; endDive(); }
+  requestAnimationFrame(diveFrame);
+}
+$('#dcv').addEventListener('pointerdown', (e) => {
+  if (!DV.on || DV.done) return; Snd.init(); const r = $('#dcv').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  for (const it of DV.items) { if (it.gone || Math.hypot(it.x - x, it.y - y) > 34) continue;
+    if (it.k === 'pearl' && !it.open) { toast('L’huître est fermée… attends qu’elle s’ouvre !'); Snd.no(); return; }
+    it.gone = true; Snd.note(880 + DV.got.length * 60, 0.1, 0.05, 'sine');
+    if (it.k === 'pearl') { addFind('perle'); DV.got.push('🦪 Perle'); } else if (it.k === 'find') { addFind(it.id); DV.got.push(findOf(it.id)[2] + ' ' + findOf(it.id)[1]); } else { W.coin += 2; DV.got.push(it.em + ' +2 pièces'); }
+    return; }
+  for (let n = 0; n < 5; n++) DV.bubbles.push({ x: x + rand(-8, 8), y, r: rand(2, 5), v: rand(40, 80) });
+});
+function endDive() { $('#dsub').textContent = DV.got.length ? 'Tu remontes avec ' + DV.got.length + ' trouvaille' + (DV.got.length > 1 ? 's' : '') + ' :' : 'Rien cette fois… les huîtres étaient timides !'; $('#dlist').innerHTML = DV.got.map((g) => '<span>' + escH(g) + '</span>').join(''); $('#dend').hidden = false; Snd.win(); }
+/* ---------- aurore boréale ---------- */
+const auroraOn = () => W && ((W.auroraDay === W.day && W.hour >= 20.5) || (W.auroraDay === W.day - 1 && W.hour < 5)) && !W.rain;
+let auroraK = 0;
+function drawAurora(c, w, h, time) {
+  auroraK = damp(auroraK, auroraOn() && ENV.night > 0.6 ? 1 : 0, 0.6, 1 / 60); if (auroraK < 0.02) return;
+  c.save(); c.globalCompositeOperation = 'lighter';
+  for (const [col, off, amp, yb, al] of [[[70, 255, 150], 0, 1, 0.1, 0.7], [[160, 90, 255], 2.1, 0.8, 0.16, 0.42], [[80, 255, 200], 4.2, 0.6, 0.06, 0.35]]) {
+    const gr = c.createLinearGradient(0, 0, 0, h * 0.42), rgb = col.join(','); gr.addColorStop(0, 'rgba(' + rgb + ',0)'); gr.addColorStop(0.3, 'rgba(' + rgb + ',' + (al * auroraK) + ')'); gr.addColorStop(1, 'rgba(' + rgb + ',0)'); c.fillStyle = gr;
+    const top = [], bot = []; for (let x = -20; x <= w + 20; x += 14) { const y0 = h * (yb + 0.05 * Math.sin(x * 0.011 + time * 0.35 + off) + 0.025 * Math.sin(x * 0.029 - time * 0.6 + off)); bot.push([x, y0 + h * 0.08]); top.push([x, y0 - h * 0.12 * amp * (0.6 + 0.4 * Math.sin(x * 0.02 + time * 0.5 + off))]); }
+    c.beginPath(); top.forEach((p2, n) => (n ? c.lineTo(p2[0], p2[1]) : c.moveTo(p2[0], p2[1]))); for (let n = bot.length - 1; n >= 0; n--) c.lineTo(bot[n][0], bot[n][1]); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(' + rgb + ',' + (0.1 * auroraK) + ')'; c.lineWidth = 2; c.beginPath(); for (let n = 0; n < top.length; n += 1) { if ((n + Math.floor(time * 2)) % 3) continue; c.moveTo(top[n][0], top[n][1]); c.lineTo(bot[n][0], bot[n][1]); } c.stroke();
+  }
+  c.restore();
+}
+/* ---------- mode zen ---------- */
+let zen = false, zenS = 30, zenPeekT = 0;
+function setZen(on) {
+  zen = on; document.body.classList.toggle('zen', on); closeSheet(); hideQuick(); $('#menu').hidden = true;
+  if (on) { setTool('look'); zenS = cam.s; peekZen(); } else { cam.s = zenS; $('#zenX').classList.remove('peek'); }
+}
+function peekZen() { $('#zenX').classList.add('peek'); zenPeekT = 3; }
+function updZen(rdt) { if (!zen) return; cam.tth += rdt * 0.05; cam.s = damp(cam.s, zenS * 0.85 * (1 + 0.1 * Math.sin(clockT * 0.08)), 0.5, rdt); cam.x = damp(cam.x, C + Math.cos(clockT * 0.03) * 1.5, 0.3, rdt); cam.z = damp(cam.z, C + Math.sin(clockT * 0.03) * 1.5, 0.3, rdt); if (zenPeekT > 0) { zenPeekT -= rdt; if (zenPeekT <= 0) $('#zenX').classList.remove('peek'); } }
+/* ---------- album ---------- */
+let albumSel = -1;
+const albumGet = () => store.get('lumen_album', []);
+function albumAdd() {
+  try { const sw = Math.min(600, cv.width), sh = Math.round(cv.height * sw / cv.width), t = document.createElement('canvas'); t.width = sw; t.height = sh; t.getContext('2d').drawImage(cv, 0, 0, sw, sh); const img = t.toDataURL('image/jpeg', 0.72);
+    let A = albumGet(); A.unshift({ img, day: W.day, sea: SEA, isle: W.name || 'Mon île', t: Date.now() }); if (A.length > 15) A.length = 15;
+    while (!store.set('lumen_album', A) && A.length > 1) A.pop();
+  } catch (err) {}
+}
+function openAlbum() { albumSel = -1; renderAlbum(); $('#album').classList.add('show'); }
+function renderAlbum() {
+  const A = albumGet(); $('#albumView').hidden = albumSel < 0; $('#albumGrid').hidden = albumSel >= 0;
+  if (albumSel >= 0 && A[albumSel]) { const a = A[albumSel]; $('#albumBig').src = a.img; $('#albumCap').textContent = a.isle + ' · Jour ' + a.day + ' · ' + SEASONS[a.sea || 0].n + ' — appuie longuement sur l’image pour l’enregistrer.'; return; }
+  albumSel = -1; $('#albumView').hidden = true; $('#albumGrid').hidden = false;
+  $('#albumSub').textContent = A.length ? A.length + ' photo' + (A.length > 1 ? 's' : '') + ' (15 au maximum). Touche une photo pour l’agrandir.' : 'Prends des photos en mode photo (☰ → Mode photo → 📸) : elles se rangent ici.';
+  $('#albumGrid').innerHTML = A.map((a, k) => '<figure data-al="' + k + '"><img alt="Photo du jour ' + a.day + '" src="' + a.img + '"><figcaption>' + escH(a.isle) + ' · J' + a.day + ' · ' + SEASONS[a.sea || 0].n + '</figcaption></figure>').join('');
+}
+$('#albumGrid').addEventListener('click', (e) => { const f = e.target.closest('[data-al]'); if (!f) return; Snd.init(); Snd.tap(); albumSel = +f.dataset.al; renderAlbum(); });
 /* ---------- récoltes pendant l'absence ---------- */
 function offlineGain(ms) {
   const mins = Math.min(ms, 8 * 3600e3) / 60000; if (mins < 1) return null;
@@ -2967,7 +3308,7 @@ function update(rdt) {
   setEnv(photo ? photoH : W.hour, W.rain ? (SEA === 3 ? 0.5 : 1) : 0);
   for (const v of W.v) updateVillager(v, dt, W.hour);
   for (const p of W.pets) updatePet(p, dt);
-  updMerchant(dt); updVisitor(dt); updDeco(dt); updMe(rdt); updWild(dt, rdt); updTrain(rdt);
+  updMerchant(dt); updVisitor(dt); updDeco(dt); updMe(rdt); updWild(dt, rdt); updTrain(rdt); updTrip(rdt); updZen(rdt);
   if (!W.dg || W.dg.day !== W.day) newGoals();
   if (festDay() && W.hour >= 6 && (!W.ev || W.ev.day !== W.day)) startEvent();
   { const wasRain = W._wr; if (wasRain && !W.rain && SEA !== 3 && W.hour > 8 && W.hour < 17.5) W.rainbow = 2; W._wr = W.rain; if (W.rainbow > 0) W.rainbow -= dt / 8; }
@@ -3007,12 +3348,13 @@ function ensureIslet() {
 /* ================= NOUVELLE ÎLE & SAUVEGARDE ================= */
 function defaults(d) {
   d.mail = d.mail || []; d.mailQ = d.mailQ || []; d.fauna = d.fauna || {};
+  d.finds = d.finds || {}; d.museum = d.museum || []; d.garden = d.garden || []; d.visited = d.visited || {}; d.tpaint = d.tpaint || {};
   d.pantry = Object.assign({ farine: 2, oeufs: 2, legumes: 3, lait: 1, fruits: 0, miel: 0, poisson: 0 }, d.pantry || {}); d.dishes = d.dishes || {}; d.recipes = d.recipes || RECIPES.filter((r) => r[5] === 0).map((r) => r[0]); d.evDone = d.evDone || [];
   d.streams = d.streams || []; d.items = d.items || []; d.consts = d.consts || [];
   for (const v of d.v || []) { if (v.bday === undefined) v.bday = 1 + ((v.id * 7) % 16); if (!v.fav) v.fav = GIFTS[(v.id * 5) % GIFTS.length][0]; if (v.hearts === undefined) v.hearts = 0; if (v.perso === undefined) v.perso = (v.id * 3) % PERSOS.length; if (!v.favDish) v.favDish = RECIPES[(v.id * 5) % RECIPES.length][0]; }
   d.paths = d.paths || [];
   d.size = d.size || 0; d.pets = d.pets || []; d.rel = d.rel || {}; d.log = d.log || []; d.unlock = d.unlock || []; if (d.m === undefined) d.m = null;
-  d.stone = d.stone === undefined ? 10 : d.stone; d.coin = d.coin === undefined ? 12 : d.coin; d.quests = d.quests || []; d.fish = d.fish || {}; d.troph = d.troph || []; d.stats = Object.assign({ births: 0, fests: 0, buys: 0, quests: 0, visits: 0, wishes: 0, bdays: 0, eggs: 0, contests: 0, letters: 0, cooked: 0, sold: 0, goals: 0, events: 0, trains: 0 }, d.stats || {}); d.islet = !!d.islet; if (d.vis === undefined) d.vis = null;
+  d.stone = d.stone === undefined ? 10 : d.stone; d.coin = d.coin === undefined ? 12 : d.coin; d.quests = d.quests || []; d.fish = d.fish || {}; d.troph = d.troph || []; d.stats = Object.assign({ births: 0, fests: 0, buys: 0, quests: 0, visits: 0, wishes: 0, bdays: 0, eggs: 0, contests: 0, letters: 0, cooked: 0, sold: 0, goals: 0, events: 0, trains: 0, dives: 0, trips: 0, auroras: 0 }, d.stats || {}); d.islet = !!d.islet; if (d.vis === undefined) d.vis = null;
 }
 function newWorld() {
   W = { ver: 3, seed: (Math.random() * 1e9) | 0, b: [], v: [], nextId: 1, wood: 24, food: 18, day: 1, hour: 7.6, rainS: -1, rainE: -1, hungry: false };
@@ -3283,6 +3625,7 @@ function load(data) {
 
 /* ================= INTERFACE ================= */
 const SVG = {
+  terrain: '<svg viewBox="0 0 24 24"><path d="M3 18l5-7 3 4 3-5 7 8z" fill="#7cc96a"/><path d="M3 18h18v2H3z" fill="#8a5a3c"/><circle cx="17" cy="6" r="2.4" fill="#ffd23f"/></svg>',
   look: '<svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21 6 6 0 0 1 6 17.5l-2-4a1.5 1.5 0 0 1 2.6-1.5L9 15" fill="#ffe2c6" stroke="#2d2a35" stroke-width="1.6" stroke-linejoin="round"/></svg>',
   erase: '<svg viewBox="0 0 24 24"><path d="M5 7h14l-1.2 13H6.2z" fill="#ff8a7a"/><rect x="4" y="5" width="16" height="2.6" rx="1.3" fill="#c0392b"/><rect x="9.5" y="3" width="5" height="2.4" rx="1" fill="#c0392b"/></svg>',
   expand: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="7" ry="4.5" fill="#7cc96a"/><ellipse cx="12" cy="13" rx="9.5" ry="6.5" fill="none" stroke="#e8c58a" stroke-width="1.8" stroke-dasharray="2.5 2"/><path d="M12 3v5M9.5 5.5h5" stroke="#ef7346" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -3295,7 +3638,7 @@ const SVG = {
   on: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2d2a35"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="#2d2a35" stroke-width="2" stroke-linecap="round"/></svg>',
   off: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2d2a35"/><path d="M16 9l6 6M22 9l-6 6" stroke="#2d2a35" stroke-width="2" stroke-linecap="round"/></svg>',
 };
-const TOOLNAME = { look: 'Regarder', erase: 'Démolir', expand: 'Agrandir', fishing: 'Pêcher', bridge: 'Pont' };
+const TOOLNAME = { terrain: 'Terrain', look: 'Regarder', erase: 'Démolir', expand: 'Agrandir', fishing: 'Pêcher', bridge: 'Pont' };
 function renderPreview(cvs, t) {
   const c = cvs.getContext('2d'), Wd = cvs.width, Hd = cvs.height, b = { id: 5 + t.length * 7, t, i: -0.5, j: -0.5, rot: 0, lv: 1, wall: '#f7e6c4', roof: '#d9604c', v: t === 'tree' ? 1 : 0 };
   const sea0 = SEA; SEA = 1; const L = buildLocal(b); SEA = sea0;
@@ -3356,6 +3699,7 @@ function setHint() {
     : TYPES[t] && TYPES[t].project ? TYPES[t].name + ' : ' + TYPES[t].desc + ' Pose le chantier, puis touche-le pour construire chaque étape.'
     : t === 'path' ? 'Chemin : touche une case ou glisse le doigt pour tracer. Les chemins se relient tout seuls et tu peux construire par-dessus.'
     : t === 'fishing' ? 'Touche l’eau près de la côte pour lancer ta ligne. Quand le bouchon plonge, touche vite !'
+    : t === 'terrain' ? 'Terrain : touche une case pour changer le sol (herbe → prairie fleurie → terre → sable). Gratuit !'
     : TYPES[t].name + ' : ' + TYPES[t].desc + ' Touche une case libre.';
 }
 function setTool(t) {
@@ -3372,7 +3716,7 @@ function refreshTools() {
   for (const b of document.querySelectorAll('.tool')) {
     const t = b.dataset.t, T = TYPES[t], sm = b.querySelector('small'), lk = T && lockReason(t);
     b.classList.toggle('lock', !!lk); b.classList.toggle('poor', !!T && !lk && !afford(costOf(T)));
-    const html = T && T.project ? (has(t) ? 'en cours' : 'projet') : t === 'look' ? 'habitants' : t === 'erase' ? 'rend tout' : t === 'fishing' ? 'à la ligne' : t === 'expand' ? (EXP[W.size || 0] ? costHTML(EXP[W.size || 0]) : 'max') : t === 'bridge' ? (W.islet ? 'construit' : costHTML(BRIDGE)) : lk ? lk : costHTML(costOf(T));
+    const html = T && T.project ? (has(t) ? 'en cours' : 'projet') : t === 'look' ? 'habitants' : t === 'erase' ? 'rend tout' : t === 'fishing' ? 'à la ligne' : t === 'terrain' ? 'gratuit' : t === 'expand' ? (EXP[W.size || 0] ? costHTML(EXP[W.size || 0]) : 'max') : t === 'bridge' ? (W.islet ? 'construit' : costHTML(BRIDGE)) : lk ? lk : costHTML(costOf(T));
     if (b.dataset.k !== html) { b.dataset.k = html; sm.innerHTML = html; }
   }
 }
@@ -3440,6 +3784,9 @@ function updateSheet(force) {
     if (u) info += '<br><b>Amélioration :</b> ' + u.name + ' (' + u.info + ') : ' + costTxt(u) + '.';
     let extra = '';
     if (b.t === 'house') extra = '<button class="act up" data-a="paint">🎨 Personnaliser</button>';
+    if (b.t === 'pier' || b.t === 'port') extra = '<button class="act up" data-a="trip">⛵ Excursion</button>';
+    if (b.t === 'museum') { extra = '<button class="act up" data-a="coll">🏛️ Collections</button>'; info += '<br>Objets exposés : ' + W.museum.length + ' / 12.'; }
+    if (b.t === 'botanic') { extra = '<button class="act up" data-a="garden">🌺 Planter</button>'; info += '<br>Plantes exotiques : ' + W.garden.length + ' / 8.'; }
     if (b.t === 'cafe') { extra = '<button class="act up" data-a="cook">🍳 Cuisiner</button>'; info += '<br>Plats prêts à servir : ' + dishCount() + '. Sans plat, le café sert juste du café (1 pièce).'; }
     if (b.t === 'station') info += '<br>Le train s’arrête ici à chaque tour et apporte une livraison (bois, pierre, nourriture, ingrédients…). ' + W.stats.trains + ' livraison' + (W.stats.trains > 1 ? 's' : '') + ' reçue' + (W.stats.trains > 1 ? 's' : '') + '.';
     if (T.project) { const stages = PROJECTS[b.t], st = b.stage || 0, done = st >= stages.length; info = done ? (b.t === 'tower' ? 'Terminée ! Sa cloche sonne les heures et rend tout le village plus heureux.' : 'Terminée ! La serre donne de la nourriture toute l’année, même en hiver.') : T.desc + '<br><b>Étape ' + (st + 1) + ' / ' + stages.length + ' :</b> ' + costTxt(stages[st]) + '.'; info += '<div class="bar"><i style="width:' + Math.round((st / stages.length) * 100) + '%"></i></div>'; if (!done) extra = '<button class="act up" data-a="stage"' + (afford(stages[st]) ? '' : ' disabled') + '>🏗 Construire l’étape ' + (st + 1) + '</button>'; }
@@ -3469,6 +3816,9 @@ $('#sheetBody').addEventListener('click', (e) => {
   const a = e.target.closest('[data-a]'); if (!a || a.disabled) return; Snd.init(); const b = B(selB); if (!b) return;
   if (a.dataset.a === 'paint') { sheetKind = 'paint'; updateSheet(true); return; }
   if (a.dataset.a === 'cook') { closeSheet(); openCook(); return; }
+  if (a.dataset.a === 'trip') { closeSheet(); openTrips(); return; }
+  if (a.dataset.a === 'coll') { closeSheet(); openColl('m'); return; }
+  if (a.dataset.a === 'garden') { closeSheet(); openColl('g'); return; }
   if (a.dataset.a === 'back') { sheetKind = 'b'; updateSheet(true); return; }
   if (a.dataset.a === 'ok') { Snd.place(); sparkle(b.i, b.j); closeSheet(); return; }
   if (a.dataset.a === 'stage') { advanceProject(b); return; } if (a.dataset.a === 'sky') { bookTab = 's'; closeSheet(); openBook(); return; }
@@ -3547,12 +3897,14 @@ function tapVisitor(x, y) {
   checkTrophies(); save(); return true;
 }
 function tap(x, y) {
+  if (zen) { peekZen(); return; }
   if (photo) return;
   setCam(cam);
   const [wx, wz] = unproject(x, y), i = Math.floor(wx), j = Math.floor(wz);
   if (tool === 'move') { const b = B(moveId); if (b && moveB(b, i, j)) { setTool('look'); toast('Déplacement réussi !'); showQuick(b); } return; }
   if (tapVisitor(x, y)) return;
   if (tapTrain(x, y)) return;
+  { const IP = isletPos(); for (let k = 0; k < IP.length; k++) { const q = P(IP[k].x, 0, IP[k].z, pA); if (Math.hypot(q[0] - x, (q[1] - y) / sinE) < IP[k].r * CAM.s * 1.2) { Snd.init(); Snd.tap(); openTrips(); return; } } }
   if (tool === 'walk') { for (let k = shoot.length - 1; k >= 0; k--) { const s = shoot[k]; if (Math.hypot(s.x - x, s.y - y) < 48) { shoot.splice(k, 1); makeWish(s); return; } } walkTap(x, y, i, j, wx, wz); return; }
   if (tool === 'look') { const wa = pickWild(x, y); if (wa) { observeWild(wa); return; } }
   for (let k = shoot.length - 1; k >= 0; k--) { const s = shoot[k]; if (Math.hypot(s.x - x, s.y - y) < 48) { shoot.splice(k, 1); makeWish(s); return; } }
@@ -3573,6 +3925,7 @@ function tap(x, y) {
     if (isLand(i, j) && isle[i][j] && !W.islet) { toast('🏝️ L’île aux Mouettes ! Construis le pont (onglet Plus) pour y accéder.'); return; }
     closeSheet(); hideQuick(); return;
   }
+  if (tool === 'terrain') { if (!usable(i, j)) { toast('Touche une case de ton île.'); return; } const key = i * N + j, cur = W.tpaint[key] || '', nx = TPAINT[(TPAINT.indexOf(cur) + 1) % TPAINT.length]; if (nx) W.tpaint[key] = nx; else delete W.tpaint[key]; recolor(); Snd.tap(); floaters.push({ x: i + 0.5, y: 0.3, z: j + 0.5, t: 0, life: 1, text: TPNAME[nx], col: '#2d2a35' }); save(); return; }
   if (tool === 'erase') { const b = usable(i, j) && B(W.occ[i][j]); if (b) erase(b); else if (removePath(i, j) || removeStream(i, j)) save(); else { toast('Rien à démolir ici.'); Snd.no(); } return; }
   if (tool === 'path' || tool === 'stream') { hover = [i, j]; if ((tool === 'path' ? addPath : addStream)(i, j)) save(); return; }
   hover = [i, j];
@@ -3692,13 +4045,25 @@ onTap('#goalBtn', openGoals);
 onTap('#awayOk', () => { $('#away').classList.remove('show'); Snd.win(); });
 onTap('#goalsX', () => $('#goals').classList.remove('show'));
 onTap('#cookBtn', () => { $('#menu').hidden = true; openCook(); });
+onTap('#tripBtn', () => { $('#menu').hidden = true; openTrips(); });
+onTap('#tripsX', () => $('#trips').classList.remove('show'));
+onTap('#lootOk', () => $('#loot').classList.remove('show'));
+onTap('#collBtn', () => { $('#menu').hidden = true; openColl(); });
+onTap('#collX', () => $('#coll').classList.remove('show'));
+onTap('#albumBtn', () => { $('#menu').hidden = true; openAlbum(); });
+onTap('#zenBtn', () => setZen(true));
+onTap('#zenX', () => setZen(false));
+onTap('#dOk', () => { DV.on = false; $('#dive').classList.remove('show'); logE('Plongée au récif : ' + DV.got.length + ' trouvaille(s).'); checkTrophies(); save(); });
+onTap('#albumBack', () => { albumSel = -1; renderAlbum(); });
+onTap('#albumDel', () => { const A = albumGet(); if (albumSel >= 0) { A.splice(albumSel, 1); store.set('lumen_album', A); toast('Photo supprimée.'); } albumSel = -1; renderAlbum(); });
+onTap('#albumX', () => $('#album').classList.remove('show'));
 onTap('#cookX', () => $('#cook').classList.remove('show'));
 onTap('#mailX', () => { $('#mail').classList.remove('show'); save(); });
 document.addEventListener('pointerdown', (e) => { const mn = $('#menu'); if (!mn.hidden && !e.target.closest('#menu') && !e.target.closest('#menuBtn')) mn.hidden = true; }, true);
 $('#photoBar').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; Snd.init(); const v = b.dataset.ph;
   if (v === 'x') { setPhoto(false); return; }
-  if (v === 'snap') { render(); try { $('#shotImg').src = cv.toDataURL('image/png'); $('#shot').classList.add('show'); Snd.note(1400, 0.08, 0.05); Snd.note(900, 0.12, 0.04, 'sine', 0.06); } catch (err) { toast('La photo n’a pas pu être créée.'); } return; }
+  if (v === 'snap') { render(); try { albumAdd(); $('#shotImg').src = cv.toDataURL('image/png'); $('#shot').classList.add('show'); Snd.note(1400, 0.08, 0.05); Snd.note(900, 0.12, 0.04, 'sine', 0.06); } catch (err) { toast('La photo n’a pas pu être créée.'); } return; }
   photoH = parseFloat(v); for (const x of $('#photoBar').children) x.classList.toggle('on', x === b); Snd.tap();
 });
 onTap('#newBtn', () => { if (!META.list.length) { createIsland(ISLE_NAMES[0]); $('#start').classList.remove('show'); toast('Bienvenue sur ton île ! Lina et Tom viennent d’arriver.'); } else { openIsles(); openIform('new'); } });
@@ -3739,7 +4104,7 @@ function start(data) {
 if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => W);
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || null);
 window.__RP = (cv, t) => renderPreview(cv, t);
-window.__IL = { applyOffline, offlineGain, cook, openCook, renderCook, giveDish, newGoals, goalHit, openGoals, startEvent, get TRAIN() { return TRAIN; }, getTrack, learnRecipe, Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE };
+window.__IL = { openDive, startTrip, openTrips, tripLoot, openColl, setZen, openAlbum, albumAdd, drawAurora, isletPos, addFind, get DV() { return DV; }, applyOffline, offlineGain, cook, openCook, renderCook, giveDish, newGoals, goalHit, openGoals, startEvent, get TRAIN() { return TRAIN; }, getTrack, learnRecipe, Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE };
 }
 </script>
 </body>
