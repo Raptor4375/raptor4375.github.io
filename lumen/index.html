@@ -72,7 +72,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261208091652';</script>
+window.LUMEN_V='20261208095417';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -952,6 +952,7 @@ const TROPHIES = [
 let W = null;
 const MESH = new Map();
 let gdet = [], gedges = [], srocks = [];
+const PORTP = new Map();
 let land = null, isle = null, sand = null, tileVar = null, tileCol = null, coast = [], sparks = [], tufts = [], ffPts = [], bridge = [], ISLE = { x: 0, z: 0 }, BDIR = [1, 0];
 const B = (id) => W.b.find((b) => b.id === id);
 const VIL = (id) => W.v.find((v) => v.id === id);
@@ -965,7 +966,7 @@ function genIsland(seed, size) {
   return L;
 }
 function prepTerrain() {
-  TRACK = null; TRAIN.sid = ''; ISLE_POS = null;
+  TRACK = null; TRAIN.sid = ''; ISLE_POS = null; PORTP.clear();
   land = genIsland(W.seed, W.size || 0); isle = []; sand = []; tileVar = []; coast = [];
   { const R = rng(W.seed + 99), a = R() * TAU, ph = R() * 6; ISLE = { x: C + Math.cos(a) * 17, z: C + Math.sin(a) * 17 };
     for (let i = 0; i < N; i++) { isle[i] = []; for (let j = 0; j < N; j++) { const dx = i + 0.5 - ISLE.x, dz = j + 0.5 - ISLE.z, r = Math.hypot(dx, dz), an = Math.atan2(dz, dx); const on = r < 3.1 + 0.5 * Math.sin(an * 3 + ph); isle[i][j] = on ? 1 : 0; if (on) land[i][j] = 1; } } }
@@ -2230,7 +2231,7 @@ function render() {
   const objs = [], at = W.hour * 8;
   for (const b of W.b) {
     const m = getMesh(b); objs.push({ d: P(m.cx, 0.3, m.cz, pB)[2], m });
-    if (m.port) { const on = b.workers.length, h = W.hour, r0 = b.rot * Math.PI / 2; for (let k = 0; k < 2; k++) { const dock = [k ? 0.58 : -0.58, 0, 0.9], sea = [k ? 2.4 : -2.0, 0, 5.2 + k * 1.3], h0 = 7 + k * 0.4; let t = 0, back = false; if (on) { if (h >= h0 && h < h0 + 1) t = h - h0; else if (h >= h0 + 1 && h < 15.5) t = 1; else if (h >= 15.5 && h < 16.5) { t = 16.5 - h; back = true; } } const e = t * t * (3 - 2 * t), lp = [lerp(dock[0], sea[0], e), 0, lerp(dock[2], sea[2], e)]; if (t === 1) { lp[0] += Math.sin(at * 0.05 + k * 2) * 0.7; lp[2] += Math.cos(at * 0.04 + k) * 0.5; } const wp = m.X.T(lp); objs.push({ d: P(wp[0], 0.2, wp[2], pB)[2], sb: { x: wp[0], z: wp[2], hd: r0 + (back ? Math.PI : 0) + (t === 1 ? Math.sin(at * 0.05 + k) * 0.6 : 0), col: k ? '#3f6f9f' : '#c9533f' } }); } }
+    if (m.port) { const on = b.workers.length, h = W.hour, r0 = b.rot * Math.PI / 2; for (let k = 0; k < 2; k++) { const dock = [k ? 0.58 : -0.58, 0, 0.9], sea = [k ? 2.4 : -2.0, 0, 5.2 + k * 1.3], h0 = 7 + k * 0.4; let t = 0, back = false; if (on) { if (h >= h0 && h < h0 + 1) t = h - h0; else if (h >= h0 + 1 && h < 15.5) t = 1; else if (h >= 15.5 && h < 16.5) { t = 16.5 - h; back = true; } } const e = t * t * (3 - 2 * t), pl = portPath(b, m, k), q = polyAt(pl, e); let wx = q[0], wz = q[1]; if (t === 1) { const ox = Math.sin(at * 0.05 + k * 2) * 0.6, oz = Math.cos(at * 0.04 + k) * 0.45; if (seaClear(wx + ox, wz + oz)) { wx += ox; wz += oz; } } void dock; void sea; void r0; objs.push({ d: P(wx, 0.2, wz, pB)[2], sb: { x: wx, z: wz, hd: q[2] + (back ? Math.PI : 0) + (t === 1 ? Math.sin(at * 0.05 + k) * 0.6 : 0), col: k ? '#3f6f9f' : '#c9533f' } }); } }
     if (m.anim) { const [kind, n, ar] = m.anim; for (let k = 0; k < n; k++) { const ph = k * 2.1 + b.id, sx = 0.13, sz = 0.1, fx = (t) => [lerp(ar[0], ar[1], 0.5 + 0.5 * Math.sin(t * sx + ph)), 0, lerp(ar[2], ar[3], 0.5 + 0.5 * Math.sin(t * sz + ph * 0.7))]; const p0 = m.X.T(fx(at)), p1 = m.X.T(fx(at + 0.3)); const d = P(p0[0], 0.1, p0[2], pB)[2]; const s0 = P(p0[0], 0, p0[2], pA)[0], s1 = P(p1[0], 0, p1[2], pA)[0]; objs.push({ d, an: { kind, x: p0[0], z: p0[2], f: s1 >= s0 ? 1 : -1, peck: kind === 'hen' && Math.sin(time * 3 + k) > 0.6, col: kind === 'hen' && k === 1 ? '#c98a4a' : kind === 'sheep' && k === 2 ? '#5a5050' : null } }); } }
   }
   for (const v of W.v) if (!v.asleep) objs.push({ d: P(v.x, 0.3, v.z, pB)[2] + 0.02, v });
@@ -2751,15 +2752,18 @@ function spawnMerchant() {
     const c = []; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (sand[i][j] && usable(i, j) && !isle[i][j] && !W.occ[i][j]) c.push([i, j]);
     if (!c.length) return; const s = pick(c), r = waterDir(s[0], s[1]); dir = [-Math.sin(r * Math.PI / 2), Math.cos(r * Math.PI / 2)]; dock = [s[0] + 0.5 + dir[0] * 1.85, s[1] + 0.5 + dir[1] * 1.85];
   }
-  const sx = dock[0] + dir[0] * 14, sz = dock[1] + dir[1] * 14;
+  let sx = dock[0] + dir[0] * 14, sz = dock[1] + dir[1] * 14;
+  for (const a of [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2.2, -2.2, 3]) { const c = Math.cos(a), sn = Math.sin(a), x = dock[0] + (dir[0] * c - dir[1] * sn) * 14, z = dock[1] + (dir[0] * sn + dir[1] * c) * 14; if (seaClear(x, z)) { sx = x; sz = z; break; } }
   W.m = { st: 'in', x: sx, z: sz, sx, sz, dx: dock[0], dz: dock[1], hd: Math.atan2(dir[0], -dir[1]) };
   toast('⛵ Un bateau marchand approche de l’île…');
 }
 function updMerchant(dt) {
   const M = W.m; if (!M) return;
-  const out = M.st === 'out', tx = out ? M.sx : M.dx, tz = out ? M.sz : M.dz, dx = tx - M.x, dz = tz - M.z, d = Math.hypot(dx, dz);
-  if (d > 0.04) { const s = Math.min(d, 1.5 * dt * (!out && d < 2.5 ? Math.max(0.25, d / 2.5) : 1)); M.x += (dx / d) * s; M.z += (dz / d) * s; M.hd = angLerp(M.hd, Math.atan2(-dx, dz), 1 - Math.exp(-2.5 * dt)); }
-  else if (M.st === 'in') { M.st = 'dock'; toast('⛵ Le marchand Bartolo a accosté ! Touche son bateau pour échanger.'); Snd.horn(); logE('Le marchand Bartolo est venu sur l’île.'); }
+  if (M.st === 'dock') return;
+  const out = M.st === 'out', tx = out ? M.sx : M.dx, tz = out ? M.sz : M.dz, dF = Math.hypot(tx - M.x, tz - M.z);
+  if (!M.path || M.pk !== M.st) { M.path = seaPath([M.x, M.z], [tx, tz]); M.pi = 0; M.pk = M.st; }
+  if (!followPath(M, 1.5 * (!out && dF < 2.5 ? Math.max(0.25, dF / 2.5) : 1), dt)) return;
+  if (M.st === 'in') { M.st = 'dock'; toast('⛵ Le marchand Bartolo a accosté ! Touche son bateau pour échanger.'); Snd.horn(); logE('Le marchand Bartolo est venu sur l’île.'); }
   else if (out) { W.m = null; }
 }
 function spawnVisitor() {
@@ -3249,6 +3253,68 @@ $('#coll').addEventListener('click', (e) => {
 });
 /* ---------- îlots et excursions ---------- */
 let ISLE_POS = null;
+function seaBlocked(x, z, ign) {
+  if (isLand(Math.floor(x), Math.floor(z))) return true;
+  for (const it of isletPos()) if (it !== ign && Math.hypot(x - it.x, z - it.z) < it.r + 0.35) return true;
+  return false;
+}
+const SEA_OFF = [[0, 0], [0.42, 0], [-0.42, 0], [0, 0.42], [0, -0.42], [0.3, 0.3], [-0.3, 0.3], [0.3, -0.3], [-0.3, -0.3]];
+function seaClear(x, z, ign) { for (const o of SEA_OFF) if (seaBlocked(x + o[0], z + o[1], ign)) return false; return true; }
+function seaLine(a, b, ign) {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(L / 0.2);
+  for (let k = 1; k < n; k++) { const t = k / n, dA = t * L, dB = L - dA; const x = lerp(a[0], b[0], t), z = lerp(a[1], b[1], t); if (dA < 0.7 || dB < 0.7 ? seaBlocked(x, z, ign) : !seaClear(x, z, ign)) return false; }
+  return true;
+}
+function seaPath(a, b, ign) {
+  if (seaLine(a, b, ign)) return [b];
+  const M = 20, lo = -M, hi = N + M, Wd = hi - lo, id = (i, j) => (i - lo) * Wd + (j - lo);
+  const cl = (v) => Math.max(lo, Math.min(hi - 1, Math.floor(v)));
+  const si = cl(a[0]), sj = cl(a[1]), ei = cl(b[0]), ej = cl(b[1]), okC = new Map();
+  const ok = (i, j) => { if ((i === ei && j === ej) || (i === si && j === sj)) return true; const k = id(i, j); let v = okC.get(k); if (v === undefined) { v = seaClear(i + 0.5, j + 0.5, ign); okC.set(k, v); } return v; };
+  const g = new Map(), from = new Map(), open = [[Math.hypot(ei - si, ej - sj), 0, si, sj]]; g.set(id(si, sj), 0);
+  const D8 = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.414], [1, -1, 1.414], [-1, 1, 1.414], [-1, -1, 1.414]];
+  let found = false, it = 0;
+  while (open.length && it++ < 20000) {
+    let bi = 0; for (let q = 1; q < open.length; q++) if (open[q][0] < open[bi][0]) bi = q;
+    const [, gc, i, j] = open[bi]; open[bi] = open[open.length - 1]; open.pop();
+    if (gc > g.get(id(i, j))) continue;
+    if (i === ei && j === ej) { found = true; break; }
+    for (const d of D8) {
+      const ni = i + d[0], nj = j + d[1]; if (ni < lo || nj < lo || ni >= hi || nj >= hi || !ok(ni, nj)) continue;
+      if (d[2] > 1 && (!ok(i + d[0], j) || !ok(i, j + d[1]))) continue;
+      const k = id(ni, nj), ng = gc + d[2]; if (g.has(k) && g.get(k) <= ng) continue;
+      g.set(k, ng); from.set(k, id(i, j)); open.push([ng + Math.hypot(ei - ni, ej - nj), ng, ni, nj]);
+    }
+  }
+  if (!found) return [b];
+  const cells = []; let k = id(ei, ej); while (k !== undefined) { cells.push([Math.floor(k / Wd) + lo + 0.5, (k % Wd) + lo + 0.5]); k = from.get(k); }
+  cells.reverse(); cells[0] = a; cells[cells.length - 1] = b;
+  const out = []; let cur = 0;
+  while (cur < cells.length - 1) { let nx = cells.length - 1; while (nx > cur + 1 && !seaLine(cells[cur], cells[nx], ign)) nx--; out.push(cells[nx]); cur = nx; }
+  return out;
+}
+function followPath(o, sp, dt) {
+  let rem = sp * dt;
+  while (rem > 1e-6 && o.pi < o.path.length) {
+    const t = o.path[o.pi], dx = t[0] - o.x, dz = t[1] - o.z, d = Math.hypot(dx, dz);
+    if (d < 1e-4) { o.pi++; continue; }
+    const s2 = Math.min(d, rem); o.x += dx / d * s2; o.z += dz / d * s2; rem -= s2; o.hd = angLerp(o.hd, Math.atan2(-dx, dz), 1 - Math.exp(-3 * dt));
+    if (s2 >= d) o.pi++;
+  }
+  return o.pi >= o.path.length;
+}
+function polyAt(pl, e) {
+  let L = 0; const seg = []; for (let k = 1; k < pl.length; k++) { const l = Math.hypot(pl[k][0] - pl[k - 1][0], pl[k][1] - pl[k - 1][1]); seg.push(l); L += l; }
+  let r = e * L; for (let k = 1; k < pl.length; k++) { const l = seg[k - 1]; if (r <= l || k === pl.length - 1) { const t = l ? Math.min(1, r / l) : 0, a = pl[k - 1], b = pl[k]; return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), Math.atan2(-(b[0] - a[0]), b[1] - a[1])]; } r -= l; }
+  return [pl[0][0], pl[0][1], 0];
+}
+function portPath(b, m, k) {
+  const key = b.id + ':' + k + ':' + b.i + ',' + b.j + ',' + b.rot; let pl = PORTP.get(key); if (pl) return pl;
+  let d0 = m.X.T([k ? 0.58 : -0.58, 0, 0.9]); for (const lx of [0.58, 0.4, 0.22, 0.05]) { const q = m.X.T([k ? lx : -lx, 0, 0.9]); if (!seaBlocked(q[0], q[2])) { d0 = q; break; } }
+  const s0 = m.X.T([k ? 2.4 : -2.0, 0, 5.2 + k * 1.3]); let sea = [s0[0], s0[2]];
+  if (!seaClear(sea[0], sea[1])) { const dk = [d0[0], d0[2]], dir = [sea[0] - dk[0], sea[1] - dk[1]], L = Math.hypot(dir[0], dir[1]); for (const a of [0.4, -0.4, 0.8, -0.8, 1.2, -1.2]) for (const f of [1, 1.4]) { const c = Math.cos(a), sn = Math.sin(a), x = dk[0] + (dir[0] * c - dir[1] * sn) * f, z = dk[1] + (dir[0] * sn + dir[1] * c) * f; if (seaClear(x, z)) { sea = [x, z]; break; } } void L; }
+  pl = [[d0[0], d0[2]], ...seaPath([d0[0], d0[2]], sea)]; PORTP.set(key, pl); return pl;
+}
 function isletPos() {
   if (ISLE_POS) return ISLE_POS;
   const RI = rng(W.seed + 313), aI = Math.atan2(ISLE.z - C, ISLE.x - C), Rr = 13 + (W.size || 0) * 1.3;
@@ -3290,14 +3356,25 @@ function startTrip(k) {
   const dock = tripDock(); if (!dock || W.trip) return;
   if (W.tripDay !== W.day) { W.tripDay = W.day; W.tripDone = []; } if (W.tripDone.includes(ISLETS[k].id)) return;
   const f = frontOf(dock, 1.3), it = isletPos()[k], dx = it.x - f[0], dz = it.z - f[1], d = Math.hypot(dx, dz);
-  W.trip = { k, ph: 'out', x: f[0], z: f[1], sx: f[0], sz: f[1], tx: it.x - dx / d * (it.r + 0.45), tz: it.z - dz / d * (it.r + 0.45), hd: Math.atan2(-dx, dz), t: 0 };
+  const TR = { k, ph: 'out', x: f[0], z: f[1], sx: f[0], sz: f[1], tx: it.x - dx / d * (it.r + 0.45), tz: it.z - dz / d * (it.r + 0.45), hd: Math.atan2(-dx, dz), t: 0 };
+  tripRoute(TR); W.trip = TR; void d;
   W.tripDone.push(ISLETS[k].id); $('#trips').classList.remove('show'); Snd.horn && Snd.horn(); toast('⛵ Cap sur ' + ISLETS[k].name + ' !'); cam.x = lerp(C, it.x, 0.5); cam.z = lerp(C, it.z, 0.5); save();
+}
+function tripRoute(T) {
+  const it = isletPos()[T.k], Rr = it.r + 0.45, raw = [[T.sx, T.sz], ...seaPath([T.sx, T.sz], [it.x, it.z], it)], pl = [raw[0]];
+  for (let q = 1; q < raw.length; q++) {
+    const a = raw[q - 1], b = raw[q];
+    if (Math.hypot(b[0] - it.x, b[1] - it.z) >= Rr) { pl.push(b); continue; }
+    const fx = b[0] - a[0], fz = b[1] - a[1], gx = a[0] - it.x, gz = a[1] - it.z, A = fx * fx + fz * fz, Bq = 2 * (fx * gx + fz * gz), Cq = gx * gx + gz * gz - Rr * Rr, disc = Math.max(0, Bq * Bq - 4 * A * Cq), t = Math.max(0, Math.min(1, (-Bq - Math.sqrt(disc)) / (2 * A || 1)));
+    pl.push([a[0] + fx * t, a[1] + fz * t]); break;
+  }
+  T.out = pl.slice(1); T.tx = pl[pl.length - 1][0]; T.tz = pl[pl.length - 1][1]; T.path = T.out; T.pi = 0; T.pk = 'out';
 }
 function updTrip(rdt) {
   const T = W.trip; if (!T) return; const sp = photo ? 0 : Math.min(3, speed); if (!sp) return;
   if (T.ph === 'stay') { T.t += rdt * sp; if (T.t > 2.5 && (ISLETS[T.k].id !== 'reef' || T.dived || T.t > 8) && !DV.on) { T.ph = 'back'; const d0 = Math.atan2(-(T.sx - T.x), T.sz - T.z); T.hd = d0; } return; }
-  const tx = T.ph === 'out' ? T.tx : T.sx, tz = T.ph === 'out' ? T.tz : T.sz, dx = tx - T.x, dz = tz - T.z, d = Math.hypot(dx, dz);
-  if (d > 0.05) { const s2 = Math.min(d, rdt * 1.7 * sp); T.x += dx / d * s2; T.z += dz / d * s2; T.hd = angLerp(T.hd, Math.atan2(-dx, dz), 1 - Math.exp(-3 * rdt)); return; }
+  if (!T.path || T.pk !== T.ph) { if (T.ph === 'out') { tripRoute(T); const best = T.path.reduce((bi, p, q) => Math.hypot(p[0] - T.x, p[1] - T.z) < Math.hypot(T.path[bi][0] - T.x, T.path[bi][1] - T.z) ? q : bi, 0); T.pi = best; } else { let back; if (T.out) { back = [...T.out.slice(0, -1)].reverse(); back.push([T.sx, T.sz]); } else back = seaPath([T.x, T.z], [T.sx, T.sz]); T.path = back; T.pi = 0; T.pk = 'back'; } }
+  if (!followPath(T, 1.7 * sp, rdt)) return;
   if (T.ph === 'out') { T.ph = 'stay'; T.t = 0; if (ISLETS[T.k].id === 'reef') setTimeout(() => openDive(), 400); else { Snd.tap(); toast(ISLETS[T.k].em + ' Arrivé à ' + ISLETS[T.k].name + ' : on explore…'); } return; }
   W.trip = null; tripLoot(T.k);
 }
@@ -4514,7 +4591,7 @@ function start(data) {
 if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => W);
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || null);
 window.__RP = (cv, t) => renderPreview(cv, t);
-window.__IL = { openAdvent, renderAdvent, advAvail, openFriends, renderFriends, visitFriend, endVisit, frAdd, frCode, pubProfile, get VISIT() { return VISIT; }, get FR() { return FR; }, openDive, startTrip, openTrips, tripLoot, openColl, setZen, openAlbum, albumAdd, drawAurora, isletPos, addFind, get DV() { return DV; }, applyOffline, offlineGain, cook, openCook, renderCook, giveDish, newGoals, goalHit, openGoals, startEvent, get TRAIN() { return TRAIN; }, getTrack, learnRecipe, Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE };
+window.__IL = { openAdvent, renderAdvent, advAvail, openFriends, renderFriends, visitFriend, endVisit, frAdd, frCode, pubProfile, get VISIT() { return VISIT; }, get FR() { return FR; }, openDive, startTrip, openTrips, tripLoot, openColl, setZen, openAlbum, albumAdd, drawAurora, isletPos, addFind, get DV() { return DV; }, applyOffline, offlineGain, cook, openCook, renderCook, giveDish, newGoals, goalHit, openGoals, startEvent, get TRAIN() { return TRAIN; }, getTrack, learnRecipe, Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE, isLand, seaPath, tripRoute, updTrip, updMerchant, portPath, getMesh };
 }
 </script>
 </body>
