@@ -72,7 +72,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261208144615';</script>
+window.LUMEN_V='20261208154228';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -2202,7 +2202,7 @@ function drawHaze(c, w, h, night) {
 }
 let bloomOp = -1, bloomF = 0;
 function drawBloom(c, night) {
-  const k = QL < 2 ? 0 : Math.round(clamp((night - 0.3) / 0.7, 0, 1) * 0.35 * 20) / 20, el = $('#bloomC');
+  const k = QL < 2 ? 0 : Math.round(clamp((night - 0.3) / 0.7, 0, 1) * 0.3 * 20) / 20, el = $('#bloomC');
   if (k !== bloomOp) { bloomOp = k; el.style.opacity = k; }
   if (k <= 0 || (bloomF++ & 1)) return;
   const bw = Math.max(16, Math.ceil(cv.width / 8)), bh = Math.max(16, Math.ceil(cv.height / 8));
@@ -2353,7 +2353,7 @@ function drawMoonGlint(c, w, h, time, night) {
 }
 function drawLightPools(c, night) {
   if (night < 0.2) return; const spr = glowSprite('#ffae55'); c.globalCompositeOperation = 'screen'; c.globalAlpha = (night - 0.2) * 0.3;
-  for (const b of W.b) { const m = getMesh(b); for (const g of m.g) { if (g.p[1] > 0.7) continue; const x = g.p[0] + g.n[0] * 0.36, z = g.p[2] + g.n[2] * 0.36, q = P(x, 0, z, pA), r = CAM.s * 0.33; c.drawImage(spr, q[0] - r, q[1] - r * sinE, r * 2, r * 2 * sinE); } if (m.lamp) { const q = P(m.lamp[0], 0, m.lamp[2], pA), r = CAM.s * 0.6 * (m.lampK || 1); c.drawImage(spr, q[0] - r, q[1] - r * sinE, r * 2, r * 2 * sinE); } }
+  const pA0 = c.globalAlpha; for (const b of W.b) { const m = getMesh(b), gk = m.g.length > 5 ? Math.sqrt(5 / m.g.length) : 1; c.globalAlpha = pA0 * gk; for (const g of m.g) { if (g.p[1] > 0.7) continue; const x = g.p[0] + g.n[0] * 0.36, z = g.p[2] + g.n[2] * 0.36, q = P(x, 0, z, pA), r = CAM.s * 0.33; c.drawImage(spr, q[0] - r, q[1] - r * sinE, r * 2, r * 2 * sinE); } c.globalAlpha = pA0; if (m.lamp) { const q = P(m.lamp[0], 0, m.lamp[2], pA), r = CAM.s * 0.55 * (m.lampK || 1); c.drawImage(spr, q[0] - r, q[1] - r * sinE, r * 2, r * 2 * sinE); } }
   c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
 }
 function getCloudSpr() {
@@ -2692,10 +2692,13 @@ function render() {
   if (night < 0.5) { c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = Math.max(1.2, CAM.s * 0.04); c.beginPath(); for (let k = 0; k < 3; k++) { const a = time * 0.18 + k * 2.1, rr = 6.5 + k * 1.5 + (W.size || 0), q = P(C + Math.cos(a) * rr, 3.2 + k * 0.4, C + Math.sin(a) * rr * 0.8, pA), wv = CAM.s * 0.22, fl = Math.sin(time * 5 + k) * wv * 0.4; c.moveTo(q[0] - wv, q[1] - fl); c.quadraticCurveTo(q[0] - wv * 0.4, q[1] - wv * 0.3, q[0], q[1]); c.quadraticCurveTo(q[0] + wv * 0.4, q[1] - wv * 0.3, q[0] + wv, q[1] - fl); } c.stroke(); }
   if (night > 0.05) {
     c.globalCompositeOperation = 'screen'; c.globalAlpha = night * 0.72;
+    const gA = night * 0.72;
     for (const b of W.b) {
-      const m = getMesh(b);
-      for (const g of m.g) { if (g.n[0] * VX + g.n[2] * VZ <= 0) continue; const q = P(g.p[0], g.p[1], g.p[2], pA), r = CAM.s * 0.25; c.drawImage(glowSprite('#ffb35c'), q[0] - r, q[1] - r, r * 2, r * 2); }
-      if (m.lamp) { const lk = m.lampK || 1, q = P(m.lamp[0], m.lamp[1], m.lamp[2], pA), r = CAM.s * 0.48 * lk; c.drawImage(glowSprite(m.lampC || '#ffc978'), q[0] - r, q[1] - r, r * 2, r * 2); const g2 = P(m.lamp[0], 0, m.lamp[2], pB), rg = CAM.s * 0.95 * lk, ga = c.globalAlpha; c.globalAlpha = ga * 0.6; c.drawImage(glowSprite(m.lampC || '#ffb866'), g2[0] - rg, g2[1] - rg * sinE, rg * 2, rg * 2 * sinE); c.globalAlpha = ga; }
+      const m = getMesh(b), gk = m.g.length > 5 ? Math.sqrt(5 / m.g.length) : 1;
+      if (gk < 1) c.globalAlpha = gA * gk;
+      for (const g of m.g) { if (g.n[0] * VX + g.n[2] * VZ <= 0) continue; const q = P(g.p[0], g.p[1], g.p[2], pA), r = CAM.s * 0.23; c.drawImage(glowSprite('#ffb35c'), q[0] - r, q[1] - r, r * 2, r * 2); }
+      if (gk < 1) c.globalAlpha = gA;
+      if (m.lamp) { const lk = m.lampK || 1, q = P(m.lamp[0], m.lamp[1], m.lamp[2], pA), r = CAM.s * 0.42 * lk; c.drawImage(glowSprite(m.lampC || '#ffc978'), q[0] - r, q[1] - r, r * 2, r * 2); const g2 = P(m.lamp[0], 0, m.lamp[2], pB), rg = CAM.s * 0.85 * lk, ga = c.globalAlpha; c.globalAlpha = ga * 0.5; c.drawImage(glowSprite(m.lampC || '#ffb866'), g2[0] - rg, g2[1] - rg * sinE, rg * 2, rg * 2 * sinE); c.globalAlpha = ga; }
       if (m.beam) { const q = P(m.beam[0], m.beam[1], m.beam[2], pA), r = CAM.s * 0.65; c.drawImage(glowSprite('#ffe6a8'), q[0] - r, q[1] - r, r * 2, r * 2); }
       if (m.fire) { const q = P(m.fire[0], m.fire[1] + 0.05, m.fire[2], pA), r = CAM.s * (0.8 + Math.sin(time * 11) * 0.06); c.drawImage(glowSprite('#ff9a4a'), q[0] - r, q[1] - r, r * 2, r * 2); }
       if (m.xmas && m.spr) m.spr.forEach((d, k) => { const tw = k === 0 ? 1 : 0.5 + 0.5 * Math.sin(time * 3 + k * 1.7); if (tw < 0.2) return; const q = P(d[0], d[3], d[1], pA), r = CAM.s * (k === 0 ? 0.45 : 0.12) * tw; c.drawImage(glowSprite(d[2] === '#ffffff' ? '#fff3c0' : d[2]), q[0] - r, q[1] - r, r * 2, r * 2); });
@@ -5174,6 +5177,10 @@ function start(data) {
 if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => W);
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || null);
 window.__RP = (cv, t) => renderPreview(cv, t);
+if (window.LUMEN_V && /^https?:/.test(location.protocol)) {
+  let updOk = 0; const updChk = () => { if (updOk || !navigator.onLine) return; fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => { if (!j || !j.v || j.v === window.LUMEN_V || updOk) return; updOk = 1; const bt = document.createElement('button'); bt.id = 'updBtn'; bt.textContent = '✨ Mise à jour dispo · touche ici'; bt.style.cssText = 'pointer-events:auto;border:0;border-radius:999px;padding:8px 16px;font:800 14px var(--f);color:#fff;background:linear-gradient(#ff9a5c,#f06e45);box-shadow:0 4px 16px rgba(0,0,0,.28);max-width:90vw;order:-1'; bt.onclick = () => { try { save(); } catch (e) { } bt.textContent = '⏳ Mise à jour…'; setTimeout(() => location.reload(), 150); }; ($('.toasts') || document.body).prepend(bt); }).catch(() => { }); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updChk(); }); setTimeout(updChk, 6000); setInterval(updChk, 15 * 60 * 1000);
+}
 window.__IL = { openAdvent, renderAdvent, advAvail, openFriends, renderFriends, visitFriend, endVisit, frAdd, frCode, pubProfile, get VISIT() { return VISIT; }, get FR() { return FR; }, openDive, startTrip, openTrips, tripLoot, openColl, setZen, openAlbum, albumAdd, drawAurora, isletPos, addFind, get DV() { return DV; }, applyOffline, offlineGain, cook, openCook, renderCook, giveDish, newGoals, goalHit, openGoals, startEvent, get TRAIN() { return TRAIN; }, getTrack, learnRecipe, Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE, spawnFlock: () => { flock = null; for (let k = 0; k < 4000 && !flock; k++) updFlock(0.5); if (flock) flock.t = flock.life * 0.45; }, addBuilding, TYPES, gainXP, rankInfo, ordInit, ordDeliver, genOrder, renderOrders, openOrders, openLegend, openRank, legDone, legHourly, legCheck, collectItem, showLoot, get LOOTQ() { return LOOTQ; }, isLand, seaPath, tripRoute, updTrip, updMerchant, portPath, getMesh };
 }
 </script>
