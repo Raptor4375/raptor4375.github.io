@@ -72,7 +72,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261208154228';</script>
+window.LUMEN_V='20261208161126';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -787,7 +787,7 @@ const TYPES = {
   inn: { name: 'Auberge', w: 16, s: 6, desc: 'On s’y retrouve le soir. Rapporte des pièces.', job: 1, solid: 1, decor: 6, pop: 7 },
   library: { name: 'Bibliothèque', w: 14, s: 12, desc: 'Rend tout le monde plus heureux.', job: 1, solid: 1, decor: 10, pop: 10 },
   townhall: { name: 'Mairie', w: 20, s: 20, c: 20, desc: 'Avec un maire, tout le village est plus heureux.', job: 1, solid: 1, decor: 14, pop: 14 },
-  field: { name: 'Champ', w: 4, desc: 'Un fermier y cultive du blé. La récolte dépend de la saison.', job: 1, grass: 1 },
+  field: { name: 'Champ', w: 4, desc: 'Un fermier y cultive du blé. Côte à côte, les champs forment un grand champ.', job: 1, grass: 1 },
   lumber: { name: 'Bûcheron', w: 5, desc: 'Produit du bois, encore plus avec des arbres autour.', job: 1, solid: 1 },
   fish: { name: 'Pêcheur', w: 5, desc: 'Sur la plage, au bord de l’eau. Pêche toute l’année.', job: 1, beach: 1, solid: 1 },
   quarry: { name: 'Carrière', w: 6, desc: 'Un tailleur de pierre y produit de la pierre.', job: 1, solid: 1 },
@@ -802,8 +802,10 @@ const TYPES = {
   tailor: { name: 'Couture', w: 10, desc: 'Rapporte des pièces, plus avec une bergerie proche.', job: 1, solid: 1, pop: 5 },
   tree: { name: 'Arbre', w: 0, desc: 'Gratuit. Embellit l’île et aide le bûcheron.', decor: 3, tree: 1 },
   cherry: { name: 'Cerisier', w: 2, desc: 'Un arbre rare tout rose.', decor: 8, tree: 1, shop: 1 },
-  flowers: { name: 'Fleurs', w: 1, desc: 'Rendent les voisins heureux.', decor: 4 },
-  hedge: { name: 'Haie', w: 1, desc: 'Une jolie haie verte.', decor: 2 },
+  flowers: { name: 'Fleurs', w: 1, desc: 'Rendent les voisins heureux. Les massifs voisins se relient.', decor: 4 },
+  hedge: { name: 'Haie', w: 1, desc: 'Une jolie haie verte. Mets-en côte à côte : elles se relient !', decor: 2 },
+  fence: { name: 'Clôture', w: 1, desc: 'Une barrière en bois. Les clôtures voisines se relient.', decor: 1 },
+  stonewall: { name: 'Muret', s: 1, desc: 'Un muret en pierres sèches. Les murets voisins se relient.', decor: 2 },
   path: { name: 'Chemin', w: 1, desc: 'Un sentier qui se relie tout seul.', decor: 1 },
   lamp: { name: 'Lampadaire', w: 2, desc: 'Éclaire les balades du soir.', decor: 3 },
   bench: { name: 'Banc', w: 3, desc: 'Pour papoter le soir.', decor: 4 },
@@ -816,7 +818,7 @@ const TYPES = {
   kiosk: { name: 'Kiosque', w: 20, desc: 'Un musicien y joue le soir, et les fêtes s’y déroulent.', job: 1, decor: 16, solid: 1, shop: 1 },
   observatory: { name: 'Observatoire', w: 16, s: 14, c: 10, desc: 'La nuit, l’astronome y découvre des constellations.', job: 1, solid: 1, decor: 6, pop: 8 },
   port: { name: 'Port', w: 14, s: 6, desc: 'Sur la plage : deux barques partent pêcher le matin et rentrent le soir.', job: 1, beach: 1, solid: 1 },
-  pond: { name: 'Mare', w: 4, desc: 'Une mare avec des canards.', decor: 7, grass: 1 },
+  pond: { name: 'Mare', w: 4, desc: 'Une mare avec des canards. Plusieurs mares côte à côte font un étang.', decor: 7, grass: 1 },
   stream: { name: 'Ruisseau', w: 1, desc: 'Un ruisseau qui se relie tout seul et coule jusqu’à la mer.', decor: 1 },
   footbridge: { name: 'Petit pont', w: 3, desc: 'À poser sur un ruisseau.', decor: 3, onStream: 1 },
   swing: { name: 'Balançoire', w: 3, desc: 'Un grand arbre avec une balançoire.', decor: 6, tree: 1 },
@@ -849,7 +851,7 @@ const TYPES = {
 const CATS = [
   ['home', 'Maisons', ['house', 'school', 'market', 'inn', 'library', 'townhall', 'observatory', 'museum', 'botanic']],
   ['work', 'Métiers', ['field', 'lumber', 'fish', 'port', 'station', 'quarry', 'bakery', 'cafe', 'mill', 'coop', 'sheep', 'barn', 'garden', 'hives', 'pottery', 'tailor']],
-  ['deco', 'Déco', ['tree', 'cherry', 'flowers', 'hedge', 'path', 'stream', 'footbridge', 'pond', 'lamp', 'bench', 'well', 'arch', 'rock', 'hill', 'snowman', 'candy', 'gifts', 'reindeer', 'xarch', 'xstar', 'chalet', 'sleigh', 'swing', 'tent', 'xmas', 'fountain', 'playground', 'statue', 'kiosk', 'goldstatue', 'starlamp', 'rainbow', 'crystal', 'goldtree']],
+  ['deco', 'Déco', ['tree', 'cherry', 'flowers', 'hedge', 'fence', 'stonewall', 'path', 'stream', 'footbridge', 'pond', 'lamp', 'bench', 'well', 'arch', 'rock', 'hill', 'snowman', 'candy', 'gifts', 'reindeer', 'xarch', 'xstar', 'chalet', 'sleigh', 'swing', 'tent', 'xmas', 'fountain', 'playground', 'statue', 'kiosk', 'goldstatue', 'starlamp', 'rainbow', 'crystal', 'goldtree']],
   ['more', 'Plus', ['fishing', 'terrain', 'tower', 'greenhouse', 'sanct', 'pier', 'lighthouse', 'erase', 'expand', 'bridge']],
 ];
 const JOBS = { cafe: ['cafetier', 'cafetière'], museum: ['conservateur', 'conservatrice'], botanic: ['botaniste', 'botaniste'], field: ['fermier', 'fermière'], lumber: ['bûcheron', 'bûcheronne'], fish: ['pêcheur', 'pêcheuse'], bakery: ['boulanger', 'boulangère'], mill: ['meunier', 'meunière'], quarry: ['tailleur de pierre', 'tailleuse de pierre'], coop: ['éleveur de poules', 'éleveuse de poules'], sheep: ['berger', 'bergère'], barn: ['vacher', 'vachère'], pottery: ['potier', 'potière'], tailor: ['tailleur', 'couturière'], school: ['instituteur', 'institutrice'], market: ['marchand', 'marchande'], inn: ['aubergiste', 'aubergiste'], library: ['bibliothécaire', 'bibliothécaire'], townhall: ['maire', 'maire'], port: ['marin', 'marin'], observatory: ['astronome', 'astronome'], kiosk: ['musicien', 'musicienne'] };
@@ -1033,6 +1035,20 @@ const TROPHIES = [
 /* ================= ÉTAT DU MONDE ================= */
 let W = null;
 const MESH = new Map();
+let OCCV = 1, BMAP = null, BMAPV = 0, CMASK = 0;
+{ const md = MESH.delete.bind(MESH), mc = MESH.clear.bind(MESH); MESH.delete = (k) => { OCCV++; return md(k); }; MESH.clear = () => { OCCV++; mc(); }; }
+const CONNG = { hedge: () => 'h', fence: () => 'f', stonewall: () => 'w', flowers: () => 'fl', pond: () => 'p', field: (b) => ((b.lv || 1) >= 2 ? 'fo' : 'fc') };
+const CDIR = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
+function bAt(i, j) {
+  if (!W || !W.occ || i < 0 || j < 0 || i >= W.occ.length || j >= W.occ.length) return null; const id = W.occ[i][j]; if (!id) return null;
+  if (!BMAP || BMAPV !== OCCV || BMAP.size !== W.b.length) { BMAP = new Map(); for (const o of W.b) BMAP.set(o.id, o); BMAPV = OCCV; }
+  return BMAP.get(id) || null;
+}
+function connMask(b) {
+  const g = CONNG[b.t]; if (!g || b.prev) return 0; const k = g(b); let m = 0;
+  for (let d = 0; d < 8; d++) { const o = bAt(b.i + CDIR[d][0], b.j + CDIR[d][1]); if (o && o.id !== b.id && !(b.id === -7 && o.id === moveId) && CONNG[o.t] && CONNG[o.t](o) === k) m |= 1 << d; }
+  return m;
+}
 let gdet = [], gedges = [], srocks = [];
 const PORTP = new Map();
 let land = null, isle = null, sand = null, tileVar = null, tileCol = null, coast = [], sparks = [], tufts = [], ffPts = [], bridge = [], ISLE = { x: 0, z: 0 }, BDIR = [1, 0];
@@ -1105,6 +1121,36 @@ function BOX(m, x0, y0, z0, x1, y1, z1, col, top, em) {
   F(m, [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], col, I, em);
   F(m, [[x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]], col, I, em);
   F(m, [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], col, I, em);
+}
+function BOXS(m, x0, y0, z0, x1, y1, z1, col, top, sk) {
+  const I = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2];
+  if (!(sk & 16)) F(m, [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], top || col, I);
+  if (!(sk & 4)) F(m, [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], col, I);
+  if (!(sk & 8)) F(m, [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], col, I);
+  if (!(sk & 1)) F(m, [[x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]], col, I);
+  if (!(sk & 2)) F(m, [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], col, I);
+  (m.shp = m.shp || []).push([x0, z0, x1, z1, y1]);
+}
+function LINK(m, cm, hw, y0, y1, col, top, skTop) {
+  let a = cm & 15; if (!a) a = 3; else if (a === 1 || a === 2) a |= 3; else if (a === 4 || a === 8) a |= 12;
+  const e = (d) => (cm & d ? 0.5 : 0.47), st = skTop ? 16 : 0;
+  BOXS(m, -hw, y0, -hw, hw, y1, hw, col, top, a | st);
+  if (a & 1) BOXS(m, hw, y0, -hw, e(1), y1, hw, col, top, 2 | (cm & 1) | st);
+  if (a & 2) BOXS(m, -e(2), y0, -hw, -hw, y1, hw, col, top, 1 | (cm & 2) | st);
+  if (a & 4) BOXS(m, -hw, y0, hw, hw, y1, e(4), col, top, 8 | (cm & 4) | st);
+  if (a & 8) BOXS(m, -hw, y0, -e(8), hw, y1, -hw, col, top, 4 | (cm & 8) | st);
+  return a;
+}
+function armPts(a, d) { const P = [[0, 0]]; for (const [bit, x, z] of [[1, 1, 0], [2, -1, 0], [4, 0, 1], [8, 0, -1]]) if (a & bit) P.push([x * d, z * d]); return P; }
+function FENCEC(m, h, cm, gate) {
+  const fc = '#c49a64', pc = '#9a7046', e = (d) => (cm & d ? 0.5 : 0.47), N = !(cm & 8), S = !(cm & 4), E = !(cm & 1), Wd = !(cm & 2);
+  if (N) BOX(m, -e(2), h - 0.03, -0.47, e(1), h, -0.445, fc);
+  if (S) { if (gate) { BOX(m, -e(2), h - 0.03, 0.445, -0.15, h, 0.47, fc); BOX(m, 0.15, h - 0.03, 0.445, e(1), h, 0.47, fc); } else BOX(m, -e(2), h - 0.03, 0.445, e(1), h, 0.47, fc); }
+  if (Wd) BOX(m, -0.47, h - 0.03, -e(8), -0.445, h, e(4), fc);
+  if (E) BOX(m, 0.445, h - 0.03, -e(8), 0.47, h, e(4), fc);
+  const P = []; if (N && Wd) P.push([-0.47, -0.47]); if (N && E) P.push([0.43, -0.47]); if (S && Wd) P.push([-0.47, 0.43]); if (S && E) P.push([0.43, 0.43]);
+  if (Wd) P.push([-0.47, -0.02]); if (E) P.push([0.43, -0.02]); if (N) P.push([-0.02, -0.47]); if (S && !gate) P.push([-0.02, 0.43]); if (S && gate) P.push([-0.19, 0.43], [0.15, 0.43]);
+  for (const p of P) BOX(m, p[0], 0, p[1], p[0] + 0.04, h + 0.04, p[1] + 0.04, pc);
 }
 function ring(px, pz, r, n, a0) { const P = []; for (let k = 0; k < n; k++) { const a = (a0 || 0) + (k / n) * TAU; P.push([px + Math.cos(a) * r, pz + Math.sin(a) * r]); } return P; }
 function FRUST(m, px, pz, r0, r1, y0, y1, n, col, top, a0, em) {
@@ -1360,6 +1406,29 @@ function buildLocal(b) {
       break;
     }
     case 'field': {
+      if (CMASK & 15) {
+        const cm = CMASK, e = (d, v) => (cm & d ? 0.5 : v), gate = !(cm & 4) && !(cm & 2);
+        if (lv >= 2) {
+          DECAL(m, -e(2, 0.47), -e(8, 0.47), e(1, 0.47), e(4, 0.47), SEA === 3 ? '#eef2f5' : '#7fbf5c'); FENCEC(m, 0.12, cm, gate);
+          for (const p of [[-0.25, -0.25], [0.25, -0.25], [-0.25, 0.23], [0.25, 0.23]]) {
+            BOX(m, p[0] - 0.03, 0, p[1] - 0.03, p[0] + 0.03, 0.2, p[1] + 0.03, '#7a5232');
+            if (SEA !== 3) { const c = SEA === 0 ? ['#f2dce6', '#fff4f8'] : SEA === 2 ? ['#9aa04a', '#c4b24e'] : ['#4f9a4a', '#6cbf5a']; BALL(m, p[0], 0.3, p[1], 0.16, c[0], c[1], 5);
+              if (SEA) { m.spr = m.spr || []; for (let k = 0; k < 5; k++) { const a = R() * TAU; m.spr.push([p[0] + Math.cos(a) * 0.13, p[1] + Math.sin(a) * 0.13, SEA === 2 ? '#f08a2a' : '#e8473a', 0.28 + R() * 0.1]); } } }
+          }
+          break;
+        }
+        DECAL(m, -e(2, 0.47), -e(8, 0.47), e(1, 0.47), e(4, 0.47), SEA === 3 ? '#e9eef2' : '#8b5e3c');
+        const x0 = -e(2, 0.42), x1 = e(1, 0.42);
+        for (const zz of [-0.375, -0.125, 0.125, 0.375]) {
+          if (SEA === 0) { DECAL(m, x0, zz - 0.055, x1, zz + 0.055, '#6e4a30'); BOX(m, x0 + 0.02, 0, zz - 0.04, x1 - 0.02, 0.07, zz + 0.04, '#5fae45', '#86cf5a'); }
+          else if (SEA === 1) { DECAL(m, x0, zz - 0.065, x1, zz + 0.065, '#7a5a3a'); for (let x = (cm & 2) ? -0.5 : -0.4; x < ((cm & 1) ? 0.49 : 0.39); x += 0.1) { const hh = 0.19 + R() * 0.06; BOX(m, x + 0.005, 0, zz - 0.05, x + 0.095, hh, zz + 0.05, '#cfa23a', R() < 0.5 ? '#efd064' : '#f6dc7a'); } }
+          else if (SEA === 2) { DECAL(m, x0, zz - 0.055, x1, zz + 0.055, '#b89a5a'); for (const x of [-0.25, 0.0, 0.25]) BOX(m, x - 0.06, 0, zz - 0.05, x + 0.06, 0.09, zz + 0.05, '#e8822e', '#f39a3c'); }
+          else DECAL(m, x0, zz - 0.035, x1, zz + 0.035, '#a08068');
+        }
+        FENCEC(m, 0.12, cm, gate);
+        if (!(cm & 8) && !(cm & 1)) { BOX(m, 0.33, 0, -0.33, 0.35, 0.24, -0.31, '#8a5a32'); BOX(m, 0.25, 0.3, -0.33, 0.43, 0.32, -0.31, '#8a5a32'); BOX(m, 0.3, 0.22, -0.345, 0.38, 0.36, -0.295, '#d9604c'); BOX(m, 0.31, 0.36, -0.34, 0.37, 0.42, -0.3, '#f2d49a'); CONE(m, 0.34, -0.32, 0.075, 0.41, 0.5, 6, '#d6b04e'); }
+        break;
+      }
       if (lv >= 2) {
         DECAL(m, -0.47, -0.47, 0.47, 0.47, SEA === 3 ? '#eef2f5' : '#7fbf5c');
         FENCE(m, 0.12, true);
@@ -1614,11 +1683,33 @@ function buildLocal(b) {
       m.spr = []; if (SEA !== 3) { for (let y = 0.08; y < 0.62; y += 0.07) for (const x of [-0.27, 0.27]) m.spr.push([x + (R() - 0.5) * 0.06, (R() - 0.5) * 0.06, R() < 0.35 ? '#5aa64f' : pick(FLOWER_C), y]); for (let x = -0.3; x <= 0.3; x += 0.06) m.spr.push([x, (R() - 0.5) * 0.06, R() < 0.3 ? '#5aa64f' : pick(FLOWER_C), 0.7]); }
       break;
     case 'hedge':
+      if (CMASK & 15) { const h1 = SEA === 2 ? '#5f8a3a' : '#3f8a46', h2 = SEA === 2 ? '#7fa848' : '#5aa64f', h3 = SEA === 2 ? '#94b858' : '#6cbf5a';
+        const a = LINK(m, CMASK, 0.12, 0, 0.2, h1, h2);
+        for (const q of armPts(a, 0.31)) BALL(m, q[0] + (R() - 0.5) * 0.04, 0.2, q[1] + (R() - 0.5) * 0.04, 0.15 + R() * 0.03, h2, h3, 6);
+        if (SEA <= 1) { m.spr = []; const ar = armPts(a, 1).slice(1); for (let k = 0; k < 7; k++) { const q = ar[(R() * ar.length) | 0], t = R() * 0.46, w = (R() - 0.5) * 0.2; m.spr.push([q[0] * t + (q[0] ? 0 : w), q[1] * t + (q[1] ? 0 : w), SEA ? '#ffffff' : '#ff9fc0', 0.24 + R() * 0.12]); } }
+        break; }
       { const h1 = SEA === 2 ? '#5f8a3a' : '#3f8a46', h2 = SEA === 2 ? '#7fa848' : '#5aa64f', h3 = SEA === 2 ? '#94b858' : '#6cbf5a';
         BOX(m, -0.47, 0, -0.12, 0.47, 0.2, 0.12, h1, h2);
         for (const x of [-0.31, 0, 0.31]) BALL(m, x + (R() - 0.5) * 0.04, 0.2, (R() - 0.5) * 0.03, 0.15 + R() * 0.03, h2, h3, 6); }
       if (SEA <= 1) { m.spr = []; for (let k = 0; k < 7; k++) m.spr.push([-0.42 + R() * 0.84, (R() - 0.5) * 0.2, SEA ? '#ffffff' : '#ff9fc0', 0.24 + R() * 0.12]); }
       break;
+    case 'fence': {
+      const cm = CMASK, wd = '#c49a64', wt = SEA === 3 ? '#f4f7fa' : '#d9b37e', pc = '#9a7046', pt = SEA === 3 ? '#ffffff' : '#b88a5a';
+      let a = cm & 15; if (!a) a = 3; else if (a === 1 || a === 2) a |= 3; else if (a === 4 || a === 8) a |= 12;
+      const e = (d) => (cm & d ? 0.5 : 0.45), posts = [[0, 0]];
+      for (const [bit, x, z] of [[1, 1, 0], [2, -1, 0], [4, 0, 1], [8, 0, -1]]) { if (!(a & bit)) continue; const L = e(bit);
+        for (const y of [0.1, 0.2]) { if (x) BOXS(m, x > 0 ? 0.026 : -L, y, -0.011, x > 0 ? L : -0.026, y + 0.035, 0.011, wd, wt, (cm & bit) ? bit : 0); else BOXS(m, -0.011, y, z > 0 ? 0.026 : -L, 0.011, y + 0.035, z > 0 ? L : -0.026, wd, wt, (cm & bit) ? bit : 0); }
+        if (!(cm & bit)) posts.push([x * 0.45, z * 0.45]); }
+      for (const q of posts) { BOXS(m, q[0] - 0.026, 0, q[1] - 0.026, q[0] + 0.026, 0.27, q[1] + 0.026, pc, pt); }
+      break;
+    }
+    case 'stonewall': {
+      const s1 = SEA === 2 ? '#a39c8e' : '#a9a49b', s2 = '#c9c4ba', cap = SEA === 3 ? '#f4f7fa' : '#bdb7ac', capT = SEA === 3 ? '#ffffff' : '#d6d1c7';
+      const a = LINK(m, CMASK, 0.1, 0, 0.19, s1, s1, true); LINK(m, CMASK, 0.125, 0.19, 0.24, cap, capT);
+      const l2 = LAYER; LAYER = 1; for (const [bit, x, z] of [[1, 1, 0], [2, -1, 0], [4, 0, 1], [8, 0, -1]]) { if (!(a & bit)) continue; for (const t of [0.24, 0.39]) { const y = 0.05 + R() * 0.08, w = 0.035 + R() * 0.025; if (x) { if (!(a & 4)) QUADN(m, x * t, y, 0.101, 0, 1, w, 0.03, s2); if (!(a & 8)) QUADN(m, x * t, y, -0.101, 0, -1, w, 0.03, s2); } else { if (!(a & 1)) QUADN(m, 0.101, y, z * t, 1, 0, w, 0.03, s2); if (!(a & 2)) QUADN(m, -0.101, y, z * t, -1, 0, w, 0.03, s2); } } } LAYER = l2;
+      if (SEA < 3 && SEA !== 2) { m.spr = []; for (let k = 0; k < 3; k++) { const ar = armPts(a, 1).slice(1), q = ar[(R() * ar.length) | 0], t = 0.22 + R() * 0.24, sd = q[0] ? (!(a & 4) ? 0.165 : !(a & 8) ? -0.165 : 0) : (!(a & 1) ? 0.165 : !(a & 2) ? -0.165 : 0); if (sd) m.spr.push([q[0] * t + (q[0] ? 0 : sd), q[1] * t + (q[1] ? 0 : sd), '#7cb85a', 0.02]); } }
+      break;
+    }
     case 'rock':
       BALL(m, -0.08, 0.08, 0.02, 0.17, '#8f969d', '#aeb5bb', 5); BALL(m, 0.17, 0.05, -0.14, 0.1, '#9aa1a7', '#b9bfc4', 5); BALL(m, 0.14, 0.04, 0.19, 0.07, '#868d94', '#a7aeb4', 5);
       if (SEA < 3) { m.spr = [[-0.12, -0.02, '#7cb85a', 0.22], [-0.02, 0.05, '#7cb85a', 0.2], [0.18, -0.12, '#7cb85a', 0.13]]; }
@@ -1654,6 +1745,22 @@ function buildLocal(b) {
       m.lamp = [0.23, 0.54, -0.11]; m.port = true;
       break;
     case 'pond': {
+      if (CMASK & 15) {
+        const cm = CMASK, sand = SEA === 3 ? '#e8eef2' : '#cdb994', wat = SEA === 3 ? '#d6ecf6' : '#5fa8cf', Q = [[1, 4, 16, 1, 1], [2, 4, 32, -1, 1], [1, 8, 64, 1, -1], [2, 8, 128, -1, -1]], qf = Q.filter((q) => (cm & q[0]) && (cm & q[1]) && (cm & q[2]));
+        for (const [col, r, w] of [[sand, 0.43, 0.43], [wat, 0.36, 0.36]]) {
+          F(m, ring(0, 0, r, 10, 0.2).map((q) => [q[0], col === sand ? 0.005 : 0.007, q[1]]), col, [0, -1, 0], false, m.d); m.d[m.d.length - 1].a = 1;
+          if (cm & 1) DECAL(m, 0, -w, 0.5, w, col); if (cm & 2) DECAL(m, -0.5, -w, 0, w, col); if (cm & 4) DECAL(m, -w, 0, w, 0.5, col); if (cm & 8) DECAL(m, -w, -0.5, w, 0, col);
+          for (const q of qf) DECAL(m, Math.min(0, q[3] * 0.5), Math.min(0, q[4] * 0.5), Math.max(0, q[3] * 0.5), Math.max(0, q[4] * 0.5), col);
+        }
+        if (SEA !== 3) {
+          const reeds = []; if (!(cm & 2) && !(cm & 8)) reeds.push([-0.3, -0.24, 0.2], [-0.35, -0.15, 0.16], [-0.24, -0.31, 0.22]); if (!(cm & 1) && !(cm & 4)) reeds.push([0.33, 0.18, 0.18], [0.27, 0.27, 0.14]);
+          if (!(cm & 1) && !(cm & 8)) reeds.push([0.32, -0.26, 0.17], [0.26, -0.33, 0.2]);
+          for (const [x, z, h] of reeds) BOX(m, x - 0.008, 0, z - 0.008, x + 0.008, h, z + 0.008, '#4f8a3a');
+          m.spr = [[0.1, 0.16, '#4f9a3a', 0.012], [-0.14, 0.1, '#4f9a3a', 0.012], [0.16, -0.1, '#ff9fc0', 0.016], [0.02, -0.2, '#4f9a3a', 0.012]]; m.anim = ['duck', 3, [-0.22, 0.22, -0.2, 0.2]];
+        }
+        if (!(cm & 1) && !(cm & 8) && SEA === 3) BALL(m, 0.36, 0.04, -0.3, 0.07, '#8f969d', '#aeb5bb', 5);
+        break;
+      }
       const pts = ring(0, 0, 0.43, 10, 0.2).map((q) => [q[0], 0.005, q[1]]), pts2 = ring(0, 0, 0.36, 10, 0.2).map((q) => [q[0], 0.007, q[1]]);
       F(m, pts, SEA === 3 ? '#e8eef2' : '#cdb994', [0, -1, 0], false, m.d); m.d[m.d.length - 1].a = 1;
       F(m, pts2, SEA === 3 ? '#d6ecf6' : '#5fa8cf', [0, -1, 0], false, m.d); m.d[m.d.length - 1].a = 1;
@@ -1759,6 +1866,17 @@ function buildLocal(b) {
       break;
     }
     case 'flowers':
+      if (CMASK & 15) {
+        const cm = CMASK, e = (d, v) => (cm & d ? 0.5 : v), bc = SEA === 3 ? '#b9b0a2' : '#c9bfae';
+        DECAL(m, -e(2, 0.42), -e(8, 0.42), e(1, 0.42), e(4, 0.42), SEA === 3 ? '#f4f7fa' : '#7a5a40');
+        if (!(cm & 8)) BOX(m, -e(2, 0.44), 0, -0.44, e(1, 0.44), 0.04, -0.4, bc);
+        if (!(cm & 4)) BOX(m, -e(2, 0.44), 0, 0.4, e(1, 0.44), 0.04, 0.44, bc);
+        if (!(cm & 2)) BOX(m, -0.44, 0, -e(8, 0.4), -0.4, 0.04, e(4, 0.4), bc);
+        if (!(cm & 1)) BOX(m, 0.4, 0, -e(8, 0.4), 0.44, 0.04, e(4, 0.4), bc);
+        if (SEA !== 3) { m.dots = []; const cols = SEA === 2 ? ['#e8822e', '#c9483a', '#f2b134', '#b4542a'] : FLOWER_C, n = SEA === 2 ? 13 : 22, ax = e(2, 0.36), bx = e(1, 0.36), az = e(8, 0.36), bz = e(4, 0.36);
+          for (let k = 0; k < n; k++) m.dots.push([-ax + R() * (ax + bx), -az + R() * (az + bz), cols[(R() * cols.length) | 0], 0.05]); }
+        break;
+      }
       if (SEA === 3) { DECAL(m, -0.4, -0.4, 0.4, 0.4, '#f4f7fa'); BOX(m, -0.42, 0, -0.42, 0.42, 0.04, -0.38, '#b9b0a2'); BOX(m, -0.42, 0, 0.38, 0.42, 0.04, 0.42, '#b9b0a2'); }
       else {
         DECAL(m, -0.42, -0.42, 0.42, 0.42, '#7a5a40');
@@ -2029,7 +2147,8 @@ function bScale(b) {
   return null;
 }
 function meshFor(b) {
-  const L = buildLocal(b), X = xform(b), sc = bScale(b), T0 = X.T, T = sc ? (p) => T0([p[0] * sc[0], p[1] * sc[1], p[2] * sc[0]]) : T0, TN = X.TN;
+  const cm = CONNG[b.t] ? connMask(b) : 0, wf = !!(cm & 15); CMASK = cm; let L; try { L = buildLocal(b); } finally { CMASK = 0; }
+  const X = xform(wf ? Object.assign({}, b, { rot: 0 }) : b), sc = bScale(b), T0 = X.T, T = sc ? (p) => T0([p[0] * sc[0], p[1] * sc[1], p[2] * sc[0]]) : T0, TN = X.TN;
   const tf = (f) => ({ p: f.p.map(T), n: TN(f.n), c: f.c, em: f.em, cen: T(f.cen), a: f.a, L: f.L, sn: f.sn });
   const m = { id: b.id, f: L.f.map(tf), d: L.d.map(tf), g: L.g.map((g) => ({ p: T(g.p), n: TN(g.n) })), smoke: L.smoke && T(L.smoke), lamp: L.lamp && T(L.lamp), beam: L.beam && T(L.beam), jets: L.jets, kiosk: L.kiosk, bees: L.bees, anim: L.anim, X: sc ? Object.assign({}, X, { T }) : X, cx: X.cx, cz: X.cz };
   if (L.mill) m.mill = L.mill;
@@ -2039,6 +2158,7 @@ function meshFor(b) {
   const tp = (d) => { const q = T([d[0], d[3] || 0, d[1]]); return [q[0], q[2], d[2], q[1]]; };
   if (L.dots) m.dots = L.dots.map(tp);
   if (L.spr) m.spr = L.spr.map(tp);
+  m.cm = cm; m.ov = OCCV; if (L.shp && (b.t === 'hedge' || b.t === 'fence' || b.t === 'stonewall')) m.svp = L.shp.map((q) => [[q[0], 0, q[1]], [q[2], 0, q[1]], [q[2], 0, q[3]], [q[0], 0, q[3]], [q[0], q[4], q[1]], [q[2], q[4], q[1]], [q[2], q[4], q[3]], [q[0], q[4], q[3]]].map(T));
   const seen = new Set(); m.sv = [];
   for (const f of m.f) for (const p of f.p) { if (p[1] < 0) continue; const k = Math.round(p[0] * 50) + ',' + Math.round(p[1] * 50) + ',' + Math.round(p[2] * 50); if (!seen.has(k)) { seen.add(k); m.sv.push(p); } }
   return m;
@@ -2053,6 +2173,7 @@ function seasonPuff(b) {
 }
 function getMesh(b) {
   const ws = wantSea(b); let m = MESH.get(b.id);
+  if (m && m.ov !== OCCV && CONNG[b.t]) { m.ov = OCCV; if (connMask(b) !== m.cm) { MESH.set(b.id, null); m = null; } }
   if (!m || m.sea !== ws) { const old = SEA, had = !!m; SEA = ws; m = meshFor(b); SEA = old; m.sea = ws; MESH.set(b.id, m); if (had && TR) seasonPuff(b); }
   return m;
 }
@@ -2136,7 +2257,8 @@ function shadowOf(m) {
   if (!m.sv.length) return null;
   const L = ENV.L, key = ((L[0] * 40) | 0) + ',' + ((L[2] * 40) | 0) + ',' + ((L[1] * 40) | 0);
   if (m.hk === key) return m.hp;
-  m.hp = hull(m.sv.map((p) => { const t = p[1] / L[1]; return [p[0] - L[0] * t, p[2] - L[2] * t]; })); m.hk = key; return m.hp;
+  const pr = (p) => { const t = p[1] / L[1]; return [p[0] - L[0] * t, p[2] - L[2] * t]; };
+  m.hp = m.svp ? m.svp.map((ps) => hull(ps.map(pr))) : hull(m.sv.map(pr)); m.hk = key; return m.hp;
 }
 
 /* ================= RENDU ================= */
@@ -2605,7 +2727,7 @@ function render() {
     if (!SHC || SHC.width !== sw || SHC.height !== shh) { SHC = document.createElement('canvas'); SHC.width = sw; SHC.height = shh; }
     const g = SHC.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, sw, shh); g.setTransform(sc, 0, 0, sc, 0, 0); if ('filter' in g && QL >= 2) g.filter = 'blur(1.2px)';
     g.beginPath(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    for (const b of W.b) { const mb = getMesh(b); if (!onScr(mb.cx, mb.cz, CAM.s * 4)) continue; const hp = shadowOf(mb); if (!hp || hp.length < 3) continue; for (let k = 0; k < hp.length; k++) { const q = P(hp[k][0], 0, hp[k][1], pA); if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; if (k) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); } g.closePath(); }
+    for (const b of W.b) { const mb = getMesh(b); if (!onScr(mb.cx, mb.cz, CAM.s * 4)) continue; const hp0 = shadowOf(mb); if (!hp0) continue; for (const hp of mb.svp ? hp0 : [hp0]) { if (!hp || hp.length < 3) continue; for (let k = 0; k < hp.length; k++) { const q = P(hp[k][0], 0, hp[k][1], pA); if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; if (k) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); } g.closePath(); } }
     g.fillStyle = '#142d28'; g.fill(); if ('filter' in g) g.filter = 'none';
     x0 = Math.max(0, Math.floor((x0 - 6) * sc) / sc); y0 = Math.max(0, Math.floor((y0 - 6) * sc) / sc); x1 = Math.min(w, Math.ceil((x1 + 6) * sc) / sc); y1 = Math.min(h, Math.ceil((y1 + 6) * sc) / sc);
     if (x1 > x0 && y1 > y0) { c.globalAlpha = 0.28 * ENV.sun; c.drawImage(SHC, x0 * sc, y0 * sc, (x1 - x0) * sc, (y1 - y0) * sc, x0, y0, x1 - x0, y1 - y0); c.globalAlpha = 1; }
@@ -2883,7 +3005,7 @@ function canMove(b, i, j) {
 function addBuilding(t, i, j, rot, free) {
   const T = TYPES[t], b = { id: W.nextId++, t, i, j, rot: rot || 0, lv: 1, wall: pick(WALLS), roof: pick(ROOFS), v: t === 'tree' ? (Math.random() < 0.4 ? 0 : Math.random() < 0.75 ? 1 : 2) : Math.random() < 0.45 ? 1 : 0, res: [], workers: [] };
   if (T.tree || t === 'flowers' || t === 'path' || t === 'rock') b.rot = (Math.random() * 4) | 0;
-  const cost = free ? { w: 0, s: 0, c: 0 } : costOf(T); b.paid = cost; W.b.push(b); W.occ[i][j] = b.id; pay(cost);
+  const cost = free ? { w: 0, s: 0, c: 0 } : costOf(T); b.paid = cost; W.b.push(b); W.occ[i][j] = b.id; OCCV++; pay(cost);
   return b;
 }
 function sparkle(i, j) { for (let k = 0; k < 6; k++) floaters.push({ x: i + 0.5 + rand(-0.3, 0.3), y: 0.4, z: j + 0.5 + rand(-0.3, 0.3), t: rand(0, 0.2), life: 0.8, text: '✦', col: '#ffd23f' }); }
