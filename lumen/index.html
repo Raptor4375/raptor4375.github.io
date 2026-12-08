@@ -72,7 +72,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261207181455';</script>
+window.LUMEN_V='20261208085559';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -919,7 +919,7 @@ function prepTerrain() {
   }
   sparks = []; for (let k = 0; k < 320; k++) { const x = rand(-10, N + 10), z = rand(-10, N + 10); if (!isLand(Math.floor(x), Math.floor(z))) sparks.push([x, z, rand(0, 6), rand(0.15, 0.35)]); }
   tufts = []; ffPts = [];
-  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (land[i][j] && !sand[i][j]) { const n = (R() * 3.2) | 0; for (let k = 0; k < n; k++) tufts.push([i + 0.15 + R() * 0.7, j + 0.15 + R() * 0.7, i, j]); if (R() < 0.08) ffPts.push([i + R(), j + R(), R() * 6]); }
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (land[i][j] && !sand[i][j]) { const n = (R() * 5.6) | 0; for (let k = 0; k < n; k++) tufts.push([i + 0.1 + R() * 0.8, j + 0.1 + R() * 0.8, i, j, 0.5 + R() * 0.65]); if (R() < 0.08) ffPts.push([i + R(), j + R(), R() * 6]); }
   bridge = []; { const dx = C - ISLE.x, dz = C - ISLE.z, L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L; BDIR = [ux, uz]; let started = false; for (let s = 0; s < L; s += 0.25) { const x = ISLE.x + ux * s, z = ISLE.z + uz * s; if (!isLand(Math.floor(x), Math.floor(z))) { started = true; bridge.push([x, z]); } else if (started) break; } }
   srocks = []; { const RS = rng(W.seed + 77); for (const e of coast) { if (RS() > 0.07) continue; const t = RS(), d = 0.25 + RS() * 0.55; srocks.push([e[0] + (e[2] - e[0]) * t + e[4] * d, e[1] + (e[3] - e[1]) * t + e[5] * d, 0.07 + RS() * 0.09, RS() * 6]); } }
   gdet = []; gedges = []; { const RD = rng(W.seed + 55);
@@ -1144,7 +1144,7 @@ function buildLocal(b) {
       DECAL(m, -0.47, -0.47, 0.47, 0.47, SEA === 3 ? '#e9eef2' : '#8b5e3c');
       for (const zz of [-0.3, -0.1, 0.1, 0.3]) {
         if (SEA === 0) { DECAL(m, -0.42, zz - 0.06, 0.42, zz + 0.06, '#6e4a30'); BOX(m, -0.4, 0, zz - 0.04, 0.4, 0.07, zz + 0.04, '#5fae45', '#86cf5a'); }
-        else if (SEA === 1) BOX(m, -0.4, 0, zz - 0.06, 0.4, 0.24, zz + 0.06, '#d4a83a', '#efd064');
+        else if (SEA === 1) { DECAL(m, -0.42, zz - 0.07, 0.42, zz + 0.07, '#7a5a3a'); for (let x = -0.4; x < 0.39; x += 0.1) { const hh = 0.19 + R() * 0.06; BOX(m, x, 0, zz - 0.055, x + 0.09, hh, zz + 0.055, '#cfa23a', R() < 0.5 ? '#efd064' : '#f6dc7a'); } }
         else if (SEA === 2) { DECAL(m, -0.42, zz - 0.06, 0.42, zz + 0.06, '#b89a5a'); for (const x of [-0.28, 0.0, 0.28]) BOX(m, x - 0.06, 0, zz - 0.055, x + 0.06, 0.09, zz + 0.055, '#e8822e', '#f39a3c'); }
         else DECAL(m, -0.42, zz - 0.035, 0.42, zz + 0.035, '#a08068');
       }
@@ -1838,7 +1838,7 @@ function drawFaces(c, faces) {
   const key = ENV.k + (CUR_SNOW > 0 ? '|' + Math.round(CUR_SNOW * 100) : '');
   for (const f of vis) { if (f._k !== key) { f._k = key; f._s = shade(f.c, f.n, f.em, f.sn); } poly(c, f.p); c.fillStyle = f._s; c.fill(); }
 }
-let waveTex = null, wavePat = null, vigC = null, vigK = '';
+let waveTex = null, wavePat = null, vigC = null, vigK = '', SHC = null, cloudSpr = null;
 function getWavePat(c) {
   if (wavePat) return wavePat;
   const S = 192, t = document.createElement('canvas'); t.width = t.height = S; const g = t.getContext('2d'), RW = rng(4242); g.lineCap = 'round';
@@ -1915,6 +1915,28 @@ function drawMotes(c, time, night) {
   c.globalAlpha = 1;
 }
 let fxW = -1, fxV = -1, fxAm = null, fxN = -1;
+function drawMoonGlint(c, w, h, time, night) {
+  if (night < 0.45 || W.rain) return; const a = (night - 0.45) / 0.55, x0 = w * 0.8;
+  c.save(); c.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 34; k++) { const t = k / 34, y = t * h, wd = (6 + 34 * Math.max(0, 1 - Math.abs(t - 0.25) * 1.6)) * (0.55 + 0.45 * Math.sin(time * 2.2 + k * 1.7)); c.fillStyle = 'rgba(210,225,255,' + (0.22 * a * (1 - t * 0.6)) + ')'; c.fillRect(x0 - wd / 2 + Math.sin(time * 0.7 + k * 0.9) * 8, y, wd, 2.2); }
+  const gr = c.createRadialGradient(x0, -h * 0.05, 0, x0, -h * 0.05, h * 0.55); gr.addColorStop(0, 'rgba(200,215,255,' + (0.16 * a) + ')'); gr.addColorStop(1, 'rgba(200,215,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h * 0.6);
+  c.restore();
+}
+function drawLightPools(c, night) {
+  if (night < 0.2) return; const spr = glowSprite('#ffb85a'); c.globalCompositeOperation = 'lighter'; c.globalAlpha = (night - 0.2) * 0.55;
+  for (const b of W.b) { const m = getMesh(b); for (const g of m.g) { if (g.p[1] > 0.7) continue; const x = g.p[0] + g.n[0] * 0.36, z = g.p[2] + g.n[2] * 0.36, q = P(x, 0, z, pA), r = CAM.s * 0.33; c.drawImage(spr, q[0] - r, q[1] - r * sinE, r * 2, r * 2 * sinE); } if (m.lamp) { const q = P(m.lamp[0], 0, m.lamp[2], pA), r = CAM.s * 0.6; c.drawImage(spr, q[0] - r, q[1] - r * sinE, r * 2, r * 2 * sinE); } }
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+}
+function getCloudSpr() {
+  if (cloudSpr) return cloudSpr; const t = document.createElement('canvas'); t.width = 256; t.height = 128; const g = t.getContext('2d');
+  for (const [x, y, r] of [[64, 80, 40], [112, 60, 50], [162, 70, 44], [202, 86, 30], [38, 92, 26], [128, 92, 42], [176, 96, 30]]) { const gr = g.createRadialGradient(x, y - r * 0.35, r * 0.15, x, y, r); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.72, 'rgba(250,252,255,0.96)'); gr.addColorStop(1, 'rgba(240,246,255,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  g.globalCompositeOperation = 'source-atop'; const sh = g.createLinearGradient(0, 40, 0, 128); sh.addColorStop(0, 'rgba(190,205,230,0)'); sh.addColorStop(1, 'rgba(160,180,215,0.55)'); g.fillStyle = sh; g.fillRect(0, 0, 256, 128);
+  cloudSpr = t; return t;
+}
+function drawCloudBodies(c, night) {
+  const k = clamp((42 - CAM.s) / 18, 0, 1) * Math.max(0, 1 - night * 1.2) * (W.rain ? 0.7 : 1); if (k < 0.03) return; const spr = getCloudSpr();
+  c.globalAlpha = 0.6 * k; for (const cl of clouds) { const q = P(cl.x, 5.5, cl.z, pA), wd = cl.r * CAM.s * 2.3, ht = wd * 0.5; c.drawImage(spr, q[0] - wd / 2, q[1] - ht / 2, wd, ht); } c.globalAlpha = 1;
+}
 function drawGrade(c, w, h, night) {
   const wv = Math.round((ENV.warm > 0.04 ? ENV.warm : 0) * 50) / 50, vv = Math.round((0.55 + night * 0.45) * 50) / 50, am = W.hour < 12;
   if (wv !== fxW) { fxW = wv; $('#fxSun').style.opacity = wv; }
@@ -2073,6 +2095,7 @@ function render() {
   QSET = new Set(W.quests.map((q) => q.vid));
   { const q = P(C, -0.3, C, pA), rr = CAM.s * (9.5 + (W.size || 0) * 1.3); c.save(); c.translate(q[0], q[1]); c.scale(1, sinE); const gr = c.createRadialGradient(0, 0, rr * 0.5, 0, 0, rr * 1.5); gr.addColorStop(0, 'rgba(110,215,212,' + (0.45 - night * 0.25) + ')'); gr.addColorStop(1, 'rgba(110,215,212,0)'); c.fillStyle = gr; c.beginPath(); c.arc(0, 0, rr * 1.5, 0, TAU); c.fill(); c.restore(); }
   drawWaves(c, time, night);
+  drawMoonGlint(c, w, h, time, night);
   c.strokeStyle = night > 0.5 ? 'rgba(200,220,255,0.5)' : 'rgba(255,255,255,0.75)'; c.lineWidth = 1.4; c.beginPath();
   for (const s of sparks) { const a = Math.sin(time * 1.3 + s[2]); if (a < 0.35) continue; const q = P(s[0] + Math.sin(time * 0.3 + s[2]) * 0.2, -0.3, s[1], pA), L = s[3] * CAM.s * (a - 0.3); c.moveTo(q[0] - L, q[1]); c.lineTo(q[0] + L, q[1]); }
   c.stroke();
@@ -2101,7 +2124,7 @@ function render() {
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (land[i][j]) { poly(c, [[i - 0.012, 0, j - 0.012], [i + 1.012, 0, j - 0.012], [i + 1.012, 0, j + 1.012], [i - 0.012, 0, j + 1.012]]); let tc = tileCol[i][j]; if (TR && tileColFrom) { const w = waveT(i + 0.5, j + 0.5); if (w < 1) { const a = tileColFrom[i][j]; tc = [lerp(a[0], tc[0], w), lerp(a[1], tc[1], w), lerp(a[2], tc[2], w)]; } } c.fillStyle = shade(tc, up); c.fill(); }
   drawGround(c, night);
   if (SEA !== 3) { const tcs = SEA === 2 ? [[118, 132, 58], [156, 158, 74]] : SEA === 1 ? [[58, 134, 52], [92, 170, 70]] : [[64, 142, 58], [104, 184, 82]]; c.lineWidth = Math.max(1, CAM.s * 0.03); c.lineCap = 'round';
-    for (let ps = 0; ps < 2; ps++) { c.strokeStyle = shade(tcs[ps], up); c.beginPath(); for (let k = ps; k < tufts.length; k += 2) { const t = tufts[k]; if (W.occ[t[2]][t[3]] || PATHS.has(pkey(t[2], t[3])) || STREAMS.has(pkey(t[2], t[3]))) continue; mv(c, t[0] - 0.055, 0.075, t[1] + 0.01); ln(c, t[0] - 0.012, 0, t[1]); mv(c, t[0] + 0.004, 0.115, t[1]); ln(c, t[0], 0, t[1]); mv(c, t[0] + 0.055, 0.085, t[1] - 0.01); ln(c, t[0] + 0.012, 0, t[1]); } c.stroke(); }
+    for (let ps = 0; ps < 2; ps++) { c.strokeStyle = shade(tcs[ps], up); c.beginPath(); for (let k = ps; k < tufts.length; k += 2) { const t = tufts[k]; if (W.occ[t[2]][t[3]] || PATHS.has(pkey(t[2], t[3])) || STREAMS.has(pkey(t[2], t[3]))) continue; const q = t[4] || 1; mv(c, t[0] - 0.055 * q, 0.075 * q, t[1] + 0.01 * q); ln(c, t[0] - 0.012 * q, 0, t[1]); mv(c, t[0] + 0.004 * q, 0.115 * q, t[1]); ln(c, t[0], 0, t[1]); mv(c, t[0] + 0.055 * q, 0.085 * q, t[1] - 0.01 * q); ln(c, t[0] + 0.012 * q, 0, t[1]); } c.stroke(); }
     c.lineCap = 'butt'; }
   else if (night < 0.6) { c.fillStyle = '#ffffff'; for (let k = 0; k < gdet.length; k += 3) { const d = gdet[k]; if (d[4] === 3 || W.occ[d[2]][d[3]]) continue; const tw = Math.sin(clockT * 2.3 + k * 1.7); if (tw < 0.55) continue; const q = P(d[0], 0.01, d[1], pA), r = Math.max(1, CAM.s * 0.028) * (tw - 0.5) * 2; c.globalAlpha = (tw - 0.5) * 2 * (1 - night); c.beginPath(); c.moveTo(q[0] - r * 2, q[1]); c.lineTo(q[0], q[1] - r * 0.5); c.lineTo(q[0] + r * 2, q[1]); c.lineTo(q[0], q[1] + r * 0.5); c.closePath(); c.moveTo(q[0], q[1] - r * 1.6); c.lineTo(q[0] + r * 0.4, q[1]); c.lineTo(q[0], q[1] + r * 1.6); c.lineTo(q[0] - r * 0.4, q[1]); c.closePath(); c.fill(); } c.globalAlpha = 1; }
   drawPaths(c);
@@ -2119,10 +2142,16 @@ function render() {
   }
   for (const b of W.b) drawDecals(c, getMesh(b).d);
   drawContactAO(c, night);
+  drawLightPools(c, night);
   if (ENV.sun > 0.02) {
-    c.beginPath();
-    for (const b of W.b) { const hp = shadowOf(getMesh(b)); if (!hp || hp.length < 3) continue; for (let k = 0; k < hp.length; k++) { const q = P(hp[k][0], 0, hp[k][1], pA); if (k) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); } c.closePath(); }
-    c.fillStyle = 'rgba(20,45,40,' + (0.26 * ENV.sun) + ')'; c.fill();
+    const sc = 0.34, sw = Math.max(2, Math.ceil(w * sc)), shh = Math.max(2, Math.ceil(h * sc));
+    if (!SHC || SHC.width !== sw || SHC.height !== shh) { SHC = document.createElement('canvas'); SHC.width = sw; SHC.height = shh; }
+    const g = SHC.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, sw, shh); g.setTransform(sc, 0, 0, sc, 0, 0); if ('filter' in g) g.filter = 'blur(1.2px)';
+    g.beginPath(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const b of W.b) { const hp = shadowOf(getMesh(b)); if (!hp || hp.length < 3) continue; for (let k = 0; k < hp.length; k++) { const q = P(hp[k][0], 0, hp[k][1], pA); if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; if (k) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); } g.closePath(); }
+    g.fillStyle = '#142d28'; g.fill(); if ('filter' in g) g.filter = 'none';
+    x0 = Math.max(0, Math.floor((x0 - 6) * sc) / sc); y0 = Math.max(0, Math.floor((y0 - 6) * sc) / sc); x1 = Math.min(w, Math.ceil((x1 + 6) * sc) / sc); y1 = Math.min(h, Math.ceil((y1 + 6) * sc) / sc);
+    if (x1 > x0 && y1 > y0) { c.globalAlpha = 0.28 * ENV.sun; c.drawImage(SHC, x0 * sc, y0 * sc, (x1 - x0) * sc, (y1 - y0) * sc, x0, y0, x1 - x0, y1 - y0); c.globalAlpha = 1; }
     c.globalAlpha = 0.16 * ENV.sun; const spr = glowSprite('#0c2030');
     for (const cl of clouds) { const q = P(cl.x, 0, cl.z, pA), r = cl.r * CAM.s; c.drawImage(spr, q[0] - r, q[1] - r * sinE, r * 2, r * 2 * sinE); }
     c.globalAlpha = 1;
@@ -2225,6 +2254,7 @@ function render() {
   if (fw.length) { c.globalCompositeOperation = 'lighter'; for (const p of fw) { const q = P(p.x, p.y, p.z, pA), k = p.r ? 0 : p.t / p.life; c.globalAlpha = 1 - k; c.fillStyle = p.col; c.beginPath(); c.arc(q[0], q[1], Math.max(1.5, CAM.s * (p.r ? 0.05 : 0.08)), 0, TAU); c.fill(); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
   if (WX === 'rain') { c.strokeStyle = 'rgba(220,235,255,0.45)'; c.lineWidth = 1; c.beginPath(); for (const r of drops) { c.moveTo(r[0], r[1]); c.lineTo(r[0] - 3, r[1] + 12); } c.stroke(); }
   if (WX === 'snow') { c.fillStyle = 'rgba(255,255,255,0.92)'; c.beginPath(); for (const r of drops) { c.moveTo(r[0] + r[2], r[1]); c.arc(r[0], r[1], r[2], 0, TAU); } c.fill(); }
+  drawCloudBodies(c, night);
   drawAurora(c, w, h, time);
   drawSanta(c, w, h, time, night);
   { const d = realNow(); if (((d.getMonth() === 11 && d.getDate() === 31) || (d.getMonth() === 0 && d.getDate() === 1)) && night > 0.6 && Math.random() < 0.04 && fw.length < 120) fw.push({ r: 1, x: C + rand(-3, 3), y: 0.6, z: C + rand(-3, 3), vx: 0, vy: rand(6, 8), vz: 0, t: 0, life: rand(1, 1.3), col: pick(['#ff5a6a', '#ffd23f', '#7ad7ff', '#b8ff7a', '#ffffff']) }); }
