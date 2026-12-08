@@ -72,7 +72,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261208095417';</script>
+window.LUMEN_V='20261208102656';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -352,6 +352,41 @@ body.visiting .hud,body.visiting .tray,body.visiting .quick,body.visiting .sheet
 body.photo .hud,body.photo .tray,body.photo .rot,body.photo .quick,body.photo .sheet,body.photo .toasts{display:none!important}
 body.photo .photobar{display:flex}
 @media (orientation:landscape){.toasts{top:70px}.sheet{left:auto;right:96px;max-width:360px}.btns{width:auto}}
+.rk{pointer-events:auto;grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:6px;border:0;background:transparent;padding:3px 0 0;font:800 12.5px var(--f);color:#b86a1c;min-height:0}
+.rk i{display:block;width:58px;height:6px;border-radius:3px;background:#eadfca;overflow:hidden}
+.rk i b{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb347,#ffd23f);border-radius:3px;transition:width .4s}
+.rk.up{animation:rkup .8s ease-out}
+@keyframes rkup{0%{transform:scale(1)}30%{transform:scale(1.18)}100%{transform:scale(1)}}
+.rkhead{background:linear-gradient(#fff6dc,#ffeec2);border-radius:18px;padding:14px;margin:0 0 6px}
+.rkhead .lv{font-size:34px;font-weight:800;color:#d9822b;line-height:1}
+.rkhead .tt{font-weight:700;color:#7a5a2c;margin:4px 0 8px}
+.xpbar{height:12px;border-radius:6px;background:#f1e3c4;overflow:hidden}
+.xpbar b{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#ffd23f)}
+.rkx{font-size:13px;color:#8a7a6a;margin-top:5px;font-weight:600}
+.rh{margin:14px 0 6px;font-size:16px;text-align:left}
+.rrow{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:9px 11px;text-align:left}
+.rrow .n{flex:none;width:40px;height:40px;border-radius:12px;background:#fff1cf;display:grid;place-items:center;font-weight:800;color:#d9822b}
+.rrow small{display:block;color:#7a6f80;font-size:13px}
+.ord{background:#fff;border-radius:16px;padding:11px 12px;text-align:left}
+.ord.cargo{background:linear-gradient(#eef7ff,#ddefff);box-shadow:inset 0 0 0 2px #9cc8ef}
+.ord .who{font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ord .who small{font-weight:600;color:#5a7a9a;font-size:12.5px}
+.ord .its{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}
+.ord .its span{border-radius:999px;padding:4px 9px;font-weight:700;font-size:13.5px}
+.ord .its .ok{background:#dff2d3;color:#2f6a2a}
+.ord .its .no{background:#fde8e1;color:#a8402c}
+.ord .rw{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:13.5px;color:#8a5a1c;flex-wrap:wrap}
+.ord .bt{display:flex;gap:6px;margin-left:auto}
+.ord .skip{border:0;border-radius:12px;padding:8px 10px;background:#efe2cc;font-weight:700;font-size:13px;min-height:42px}
+.ord.wait{color:#8a7a6a;font-weight:600;text-align:center;background:rgba(255,255,255,.55)}
+.chap{display:block;background:#fff;border-radius:14px;padding:10px 12px;text-align:left;border:0;width:100%;font-family:var(--f);font-size:15px;color:var(--ink)}
+.chap b{display:block}
+.chap small{display:block;color:#7a6f80;font-size:13px;margin-top:2px;font-weight:600}
+.chap.cur{background:linear-gradient(#fff8e6,#fff1cf);box-shadow:inset 0 0 0 2px #f2c46a}
+.chap.lock{opacity:.55}
+.chap .obj{margin-top:8px;background:#fff;border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px}
+.chap .hint{font-weight:600;color:#8a7a6a;font-size:13px;margin-top:6px}
+.chap .story{margin-top:7px;font-style:italic;color:#5a5262;line-height:1.5;font-size:14.5px}
 .klist{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;text-align:left;margin:4px 2px 6px;font-size:15px;align-items:center}
 .klist kbd{justify-self:start;background:#fff;border-radius:8px;padding:3px 9px;box-shadow:inset 0 -2px 0 #e2d4bd,0 1px 3px rgba(0,0,0,.08);font:700 14px var(--f);white-space:nowrap;color:var(--ink)}
 @media (hover:hover) and (pointer:fine){
@@ -407,7 +442,7 @@ button:focus:not(:focus-visible){outline:none}
     <span title="Pièces"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#f2b84b"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#c98a1a" stroke-width="1.7"/></svg><b id="coin">0</b></span>
     <span title="Bonheur"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#ff7a8a"/></svg><b id="mood">0</b></span>
   </div>
-  <div class="clock"><span id="clockIc"></span><span id="clock">08:00</span><small><i id="seasonDot"></i><span id="season">Jour 1 · Printemps</span></small></div></div>
+  <div class="clock"><span id="clockIc"></span><span id="clock">08:00</span><small><i id="seasonDot"></i><span id="season">Jour 1 · Printemps</span></small><button class="rk" id="rankChip" aria-label="Rang du village">⭐ <span id="rankLv">1</span><i><b id="rankBar"></b></i></button></div></div>
   <div class="btns">
     <button class="rb pulse" id="shopBtn" aria-label="Le marchand" hidden><svg viewBox="0 0 24 24"><path d="M3 15h18l-3 5H6z" fill="#8a4a32"/><path d="M12 3v12" stroke="#6b4a3a" stroke-width="1.6"/><path d="M12.8 4l6 9.5h-6z" fill="#fff8ec" stroke="#cdb894" stroke-width=".8"/><path d="M11.2 5.5l-5 8h5z" fill="#f3e6cf"/></svg></button>
     <button class="rb" id="goalBtn" aria-label="Objectifs du jour"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff8ec" stroke="#e8585a" stroke-width="2"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="#e8585a" stroke-width="2"/><circle cx="12" cy="12" r="1.8" fill="#e8585a"/></svg><span class="badge" id="goalBadge" hidden>0</span></button>
@@ -419,6 +454,9 @@ button:focus:not(:focus-visible){outline:none}
   </div>
   <div class="menu" id="menu" hidden>
     <button id="advBtn" aria-label="Calendrier de l’Avent">🎄 Calendrier de l’Avent</button>
+    <button id="ordBtn" aria-label="Commandes">📋 Commandes</button>
+    <button id="legBtn" aria-label="La légende de Lumen">📜 La légende</button>
+    <button id="rankBtn" aria-label="Rang du village">⭐ Rang du village</button>
     <button id="friendBtn" aria-label="Mes amis">👫 Mes amis</button>
     <button id="cookBtn" aria-label="Cuisine">🍳 Cuisine</button>
     <button id="tripBtn" aria-label="Excursions">⛵ Excursions</button>
@@ -565,6 +603,28 @@ button:focus:not(:focus-visible){outline:none}
     <button class="big alt" id="cookX">Fermer</button>
   </div>
 </div>
+<div class="screen" id="rank">
+  <div class="card">
+    <h2>⭐ Rang du village</h2>
+    <div id="rankBody"></div>
+    <button class="big alt" id="rankX">Fermer</button>
+  </div>
+</div>
+<div class="screen" id="orders">
+  <div class="card">
+    <h2>📋 Commandes</h2>
+    <p class="sub" id="ordSub">Livre ce qu’on te demande contre des pièces, de l’XP et parfois un objet rare.</p>
+    <div class="list" id="ordList"></div>
+    <button class="big alt" id="ordX">Fermer</button>
+  </div>
+</div>
+<div class="screen" id="legend">
+  <div class="card">
+    <h2>📜 La légende de Lumen</h2>
+    <div class="list" id="legList"></div>
+    <button class="big alt" id="legX">Fermer</button>
+  </div>
+</div>
 <div class="screen" id="keys">
   <div class="card">
     <h2>Raccourcis clavier</h2>
@@ -580,6 +640,7 @@ button:focus:not(:focus-visible){outline:none}
       <kbd>1 à 4</kbd><span>Catégories de construction</span>
       <kbd>Espace</kbd><span>Pause / reprendre</span>
       <kbd>M · B · O</kbd><span>Courrier · Carnet · Objectifs</span>
+      <kbd>C · L</kbd><span>Commandes · Légende</span>
       <kbd>Échap</kbd><span>Fermer / annuler</span>
     </div>
     <button class="big alt" id="keysX">Fermer</button>
@@ -753,6 +814,12 @@ const TYPES = {
   tower: { name: 'Tour de l’horloge', w: 0, desc: 'Grand projet en 4 étapes : une tour avec horloge et cloche.', solid: 1, decor: 25, project: 1 },
   greenhouse: { name: 'Grande serre', w: 0, desc: 'Grand projet en 3 étapes : on y cultive même en hiver.', solid: 1, decor: 12, project: 1 },
   pier: { name: 'Ponton', w: 6, desc: 'Sur la plage : le bateau du marchand y accoste.', beach: 1, decor: 2 },
+  goldstatue: { name: 'Statue dorée', w: 10, s: 10, c: 20, desc: 'Récompense du rang 5. Son étoile brille la nuit.', decor: 18, solid: 1, rank: 5 },
+  starlamp: { name: 'Lanterne étoilée', w: 4, s: 2, c: 8, desc: 'Récompense du rang 10. Une douce lumière pour les soirées.', decor: 8, rank: 10 },
+  rainbow: { name: 'Arche arc-en-ciel', w: 6, s: 4, c: 25, desc: 'Récompense du rang 15. Six couleurs de bonne humeur.', decor: 20, solid: 1, rank: 15 },
+  crystal: { name: 'Cristal de lumière', s: 15, c: 30, desc: 'Récompense du rang 20. Il scintille jour et nuit.', decor: 22, solid: 1, rank: 20 },
+  goldtree: { name: 'Arbre doré', w: 8, c: 30, desc: 'Récompense du rang 25. Ses feuilles ne tombent jamais.', decor: 25, rank: 25 },
+  sanct: { name: 'Sanctuaire de Lumen', w: 0, desc: 'Grand projet en 5 étapes : le cœur de la légende.', solid: 1, decor: 30, project: 1, legend: 1 },
   snowman: { name: 'Bonhomme de neige', w: 1, desc: 'Cadeau du calendrier de l’Avent.', decor: 5, advent: 1 },
   candy: { name: 'Sucre d’orge géant', w: 2, desc: 'Cadeau du calendrier de l’Avent.', decor: 4, advent: 1 },
   gifts: { name: 'Pile de cadeaux', w: 2, desc: 'Cadeau du calendrier de l’Avent.', decor: 5, advent: 1 },
@@ -771,8 +838,8 @@ const TYPES = {
 const CATS = [
   ['home', 'Maisons', ['house', 'school', 'market', 'inn', 'library', 'townhall', 'observatory', 'museum', 'botanic']],
   ['work', 'Métiers', ['field', 'lumber', 'fish', 'port', 'station', 'quarry', 'bakery', 'cafe', 'mill', 'coop', 'sheep', 'barn', 'garden', 'hives', 'pottery', 'tailor']],
-  ['deco', 'Déco', ['tree', 'cherry', 'flowers', 'hedge', 'path', 'stream', 'footbridge', 'pond', 'lamp', 'bench', 'well', 'arch', 'rock', 'hill', 'snowman', 'candy', 'gifts', 'reindeer', 'xarch', 'xstar', 'chalet', 'sleigh', 'swing', 'tent', 'xmas', 'fountain', 'playground', 'statue', 'kiosk']],
-  ['more', 'Plus', ['fishing', 'terrain', 'tower', 'greenhouse', 'pier', 'lighthouse', 'erase', 'expand', 'bridge']],
+  ['deco', 'Déco', ['tree', 'cherry', 'flowers', 'hedge', 'path', 'stream', 'footbridge', 'pond', 'lamp', 'bench', 'well', 'arch', 'rock', 'hill', 'snowman', 'candy', 'gifts', 'reindeer', 'xarch', 'xstar', 'chalet', 'sleigh', 'swing', 'tent', 'xmas', 'fountain', 'playground', 'statue', 'kiosk', 'goldstatue', 'starlamp', 'rainbow', 'crystal', 'goldtree']],
+  ['more', 'Plus', ['fishing', 'terrain', 'tower', 'greenhouse', 'sanct', 'pier', 'lighthouse', 'erase', 'expand', 'bridge']],
 ];
 const JOBS = { cafe: ['cafetier', 'cafetière'], museum: ['conservateur', 'conservatrice'], botanic: ['botaniste', 'botaniste'], field: ['fermier', 'fermière'], lumber: ['bûcheron', 'bûcheronne'], fish: ['pêcheur', 'pêcheuse'], bakery: ['boulanger', 'boulangère'], mill: ['meunier', 'meunière'], quarry: ['tailleur de pierre', 'tailleuse de pierre'], coop: ['éleveur de poules', 'éleveuse de poules'], sheep: ['berger', 'bergère'], barn: ['vacher', 'vachère'], pottery: ['potier', 'potière'], tailor: ['tailleur', 'couturière'], school: ['instituteur', 'institutrice'], market: ['marchand', 'marchande'], inn: ['aubergiste', 'aubergiste'], library: ['bibliothécaire', 'bibliothécaire'], townhall: ['maire', 'maire'], port: ['marin', 'marin'], observatory: ['astronome', 'astronome'], kiosk: ['musicien', 'musicienne'] };
 const FOODJOB = { port: 1, field: 1, fish: 1, bakery: 1, mill: 1, coop: 1, sheep: 1, barn: 1 };
@@ -812,7 +879,7 @@ const QUESTS = [
   { t: 'coop', near: 0, txt: 'Des poules, pour avoir des œufs frais !' }, { t: 'sheep', near: 0, txt: 'Des moutons sur l’île, ce serait mignon.' },
   { t: 'pier', near: 0, txt: 'Un ponton pour regarder la mer.' }, { t: 'barn', near: 0, txt: 'Des vaches ! Pour le lait du matin.' },
 ];
-const PROJECTS = { tower: [{ w: 30, s: 20 }, { w: 30, s: 40 }, { w: 20, s: 40, c: 20 }, { w: 20, s: 30, c: 40 }], greenhouse: [{ w: 40, s: 10 }, { w: 30, s: 20, c: 10 }, { w: 30, s: 20, c: 30 }] };
+const PROJECTS = { tower: [{ w: 30, s: 20 }, { w: 30, s: 40 }, { w: 20, s: 40, c: 20 }, { w: 20, s: 30, c: 40 }], greenhouse: [{ w: 40, s: 10 }, { w: 30, s: 20, c: 10 }, { w: 30, s: 20, c: 30 }], sanct: [{ w: 60, s: 40 }, { w: 50, s: 60, c: 40 }, { w: 40, s: 70, c: 80 }, { w: 40, s: 60, c: 120 }, { w: 30, s: 50, c: 180 }] };
 const GIFTS = [['flowers', 'Bouquet', '💐', 3], ['shell', 'Coquillage', '🐚', 2], ['honey', 'Miel', '🍯', 4], ['cake', 'Gâteau', '🍰', 5], ['book', 'Livre', '📖', 5], ['scarf', 'Écharpe', '🧣', 6]];
 const COLNAMES = { '#e86a5c': 'le rouge', '#5c9de8': 'le bleu', '#f2b84b': 'le jaune', '#6cc17a': 'le vert', '#b47fe0': 'le violet', '#ff9fb5': 'le rose', '#4bc6c6': 'le turquoise', '#f08a3c': 'l’orange' };
 const CONSTS = [
@@ -918,6 +985,10 @@ const TROPHIES = [
   ['manor', 'Châtelain', 'Améliorer une maison en manoir.', () => W.b.some((b) => b.t === 'house' && b.lv >= 3)],
   ['islet', 'Vers l’île voisine', 'Construire le pont.', () => W.islet],
   ['big', 'Grande île', 'Agrandir l’île au maximum.', () => W.size >= 3],
+  ['rank10', 'Maire du village', 'Atteindre le rang 10 du village.', () => rankLv() >= 10],
+  ['rank25', 'Légende vivante', 'Atteindre le rang 25 du village.', () => rankLv() >= 25],
+  ['orders25', 'Commerçant', 'Livrer 25 commandes.', () => !!W.ord && W.ord.done >= 25],
+  ['legend', 'Légende de Lumen', 'Rallumer le sanctuaire de Lumen.', () => !!W.leg && W.leg.ch > 6],
   ['b60', 'Bâtisseur', 'Avoir 60 constructions.', () => W.b.length >= 60],
   ['happy', 'Village heureux', 'Bonheur de 95 % avec 10 habitants.', () => W.v.length >= 10 && avgMood() >= 95],
   ['visit', 'Visite surprise', 'Rencontrer un visiteur.', () => W.stats.visits >= 1],
@@ -1662,6 +1733,74 @@ function buildLocal(b) {
       for (let k = k0; k < m.f.length; k++) m.f[k].em = 2; m.lamp = [0, 0.6, 0];
       break;
     }
+    case 'goldstatue': {
+      const g1 = '#d4a238', g2 = '#f6d675';
+      BOX(m, -0.26, 0, -0.26, 0.26, 0.1, 0.26, '#cfc6b5', '#e3dccd');
+      BOX(m, -0.16, 0.1, -0.16, 0.16, 0.42, 0.16, '#ece5d6');
+      BOX(m, -0.18, 0.42, -0.18, 0.18, 0.46, 0.18, '#d8cfbe', '#e6dfd0');
+      FRUST(m, 0, 0, 0.1, 0.06, 0.46, 0.8, 6, g1, g2);
+      BALL(m, 0, 0.88, 0, 0.07, g1, g2, 5);
+      BOX(m, 0.05, 0.66, -0.02, 0.09, 1.0, 0.02, g1, g2);
+      { const cy = 1.07, cx = 0.07, pts = []; for (let k = 0; k < 10; k++) { const a = k / 10 * TAU - Math.PI / 2, r = k % 2 ? 0.035 : 0.08; pts.push([cx + Math.cos(a) * r, cy - Math.sin(a) * r]); }
+        for (let k = 0; k < 10; k++) { const a = pts[k], b2 = pts[(k + 1) % 10]; F(m, [[cx, cy, 0.014], [a[0], a[1], 0], [b2[0], b2[1], 0]], '#ffe27a', [cx, cy, -1], 2); F(m, [[cx, cy, -0.014], [b2[0], b2[1], 0], [a[0], a[1], 0]], '#ffe27a', [cx, cy, 1], 2); }
+        m.lamp = [cx, cy, 0]; m.lampK = 0.35; }
+      break;
+    }
+    case 'starlamp': {
+      PRISM(m, 0, 0, 0.09, 0, 0.06, 6, '#5a5262', '#6e6676');
+      PRISM(m, 0, 0, 0.024, 0.06, 0.9, 6, '#3f3a4a');
+      BOX(m, -0.02, 0.86, -0.018, 0.21, 0.89, 0.018, '#3f3a4a');
+      BOX(m, 0.175, 0.76, -0.01, 0.195, 0.86, 0.01, '#3f3a4a');
+      PRISM(m, 0.185, 0, 0.07, 0.6, 0.76, 6, '#ffd98a', '#ffe9b0', 0, 2);
+      CONE(m, 0.185, 0, 0.09, 0.76, 0.84, 6, '#3f3a4a');
+      PRISM(m, 0.185, 0, 0.05, 0.57, 0.6, 6, '#3f3a4a');
+      { const cy = 0.98, pts = []; for (let k = 0; k < 10; k++) { const a = k / 10 * TAU - Math.PI / 2, r = k % 2 ? 0.03 : 0.07; pts.push([Math.cos(a) * r, cy - Math.sin(a) * r]); }
+        for (let k = 0; k < 10; k++) { const a = pts[k], b2 = pts[(k + 1) % 10]; F(m, [[0, cy, 0.012], [a[0], a[1], 0], [b2[0], b2[1], 0]], '#ffe27a', [0, cy, -1], 2); F(m, [[0, cy, -0.012], [b2[0], b2[1], 0], [a[0], a[1], 0]], '#ffe27a', [0, cy, 1], 2); } }
+      m.lamp = [0.185, 0.68, 0]; m.lampK = 0.6;
+      break;
+    }
+    case 'rainbow': {
+      const cols = ['#e8473a', '#f39a3c', '#ffd23f', '#6cc17a', '#4ba3e3', '#9b6fe0'], d = 0.045, n = 10, p = (r, c2, s2, z) => [r * c2, 0.05 + r * s2 * 1.6, z];
+      for (let q = 0; q < cols.length; q++) {
+        const r1 = 0.44 - q * 0.042, r0 = r1 - 0.042;
+        for (let k = 0; k < n; k++) {
+          const a1 = Math.PI * k / n, a2 = Math.PI * (k + 1) / n, c1 = Math.cos(a1), s1 = Math.sin(a1), c2 = Math.cos(a2), s2 = Math.sin(a2), rm = (r0 + r1) / 2, I = [rm * (c1 + c2) / 2, 0.05 + rm * (s1 + s2) / 2 * 1.6, 0];
+          F(m, [p(r0, c1, s1, d), p(r1, c1, s1, d), p(r1, c2, s2, d), p(r0, c2, s2, d)], cols[q], I);
+          F(m, [p(r0, c1, s1, -d), p(r1, c1, s1, -d), p(r1, c2, s2, -d), p(r0, c2, s2, -d)], cols[q], I);
+          if (q === 0) F(m, [p(r1, c1, s1, -d), p(r1, c2, s2, -d), p(r1, c2, s2, d), p(r1, c1, s1, d)], cols[q], I);
+          if (q === cols.length - 1) F(m, [p(r0, c1, s1, -d), p(r0, c2, s2, -d), p(r0, c2, s2, d), p(r0, c1, s1, d)], cols[q], I);
+        }
+      }
+      for (const sx of [-1, 1]) { BALL(m, sx * 0.33, 0.09, 0, 0.12, '#ffffff', '#f4f8ff', 6); BALL(m, sx * 0.43, 0.06, sx * 0.07, 0.08, '#ffffff', '#f4f8ff', 6); BALL(m, sx * 0.24, 0.05, -sx * 0.06, 0.07, '#ffffff', '#f4f8ff', 6); }
+      break;
+    }
+    case 'crystal': {
+      BALL(m, 0, 0.05, 0, 0.27, '#8a8f99', '#a4a9b2', 6);
+      for (const [x, z, r, h, a] of [[0, 0, 0.075, 0.6, 0], [0.13, 0.06, 0.05, 0.38, 0.5], [-0.12, 0.08, 0.055, 0.45, 1.1], [0.05, -0.14, 0.045, 0.32, 0.3], [-0.07, -0.09, 0.04, 0.26, 0.8]]) {
+        PRISM(m, x, z, r, 0.1, 0.1 + h, 6, '#78d0ef', '#b6ecff', a, 2); FRUST(m, x, z, r, 0.003, 0.1 + h, 0.1 + h + r * 2.2, 6, '#b6ecff', null, a, 2);
+      }
+      m.lamp = [0, 0.55, 0]; m.lampK = 0.5; m.lampC = '#9fe8ff';
+      break;
+    }
+    case 'goldtree': {
+      BOX(m, -0.05, 0, -0.05, 0.05, 0.36, 0.05, '#8a5a32');
+      BALL(m, 0, 0.52, 0, 0.3, '#dca42c', '#ffd86a', 7);
+      BALL(m, 0.12, 0.74, 0.05, 0.17, '#e8b83a', '#ffe08a', 6);
+      m.spr = []; for (let k = 0; k < 9; k++) { const a = R() * TAU; m.spr.push([Math.cos(a) * 0.26, Math.sin(a) * 0.26, '#fff6c8', 0.42 + R() * 0.35]); }
+      m.lamp = [0, 0.55, 0]; m.lampK = 0.4; m.lampC = '#ffe08a';
+      break;
+    }
+    case 'sanct': {
+      const NS = PROJECTS.sanct.length, st = Math.min(b.stage || 0, NS), stn = '#e9e2d2', stn2 = '#f6f1e6', gold = '#e2b44a';
+      DECAL(m, -0.47, -0.47, 0.47, 0.47, '#cdbf9f');
+      if (st >= 1) { PRISM(m, 0, 0, 0.47, 0, 0.08, 8, '#d6cdb9', '#e6dfcf', Math.PI / 8); PRISM(m, 0, 0, 0.4, 0.08, 0.14, 8, stn, stn2, Math.PI / 8); }
+      if (st >= 2) for (let k = 0; k < 6; k++) { const a = k / 6 * TAU + 0.26, x = Math.cos(a) * 0.32, z = Math.sin(a) * 0.32; PRISM(m, x, z, 0.05, 0.14, 0.19, 6, stn); PRISM(m, x, z, 0.034, 0.19, 0.7, 6, '#fbf8f0'); PRISM(m, x, z, 0.05, 0.7, 0.75, 6, stn); }
+      if (st >= 3) PRISM(m, 0, 0, 0.41, 0.75, 0.81, 8, stn, stn2, Math.PI / 8);
+      if (st >= 4) { FRUST(m, 0, 0, 0.37, 0.06, 0.81, 1.08, 8, '#9fd3e6', '#bfe6f2', Math.PI / 8); PRISM(m, 0, 0, 0.026, 1.08, 1.2, 6, gold); BALL(m, 0, 1.24, 0, 0.05, gold, '#ffe08a', 5); }
+      if (st >= 5) { BOX(m, -0.09, 0.14, -0.09, 0.09, 0.3, 0.09, stn, stn2); PRISM(m, 0, 0, 0.055, 0.3, 0.5, 6, '#8fe3ff', '#c9f4ff', 0, 2); FRUST(m, 0, 0, 0.055, 0.003, 0.5, 0.62, 6, '#c9f4ff', null, 0, 2); m.lamp = [0, 0.46, 0]; m.lampK = 0.6; m.lampC = '#9fe8ff'; }
+      if (st < NS) BOX(m, 0.24, 0, 0.38, 0.4, 0.1, 0.47, '#a87a4a', '#c99a68');
+      break;
+    }
     case 'xstar': {
       PRISM(m, 0, 0, 0.022, 0, 0.9, 6, '#f4efe6'); PRISM(m, 0, 0, 0.08, 0, 0.05, 6, '#c4baa9', '#d9d1c3');
       const cy = 1.02, pts = []; for (let k = 0; k < 10; k++) { const a = k / 10 * TAU - Math.PI / 2, r = k % 2 ? 0.07 : 0.17; pts.push([Math.cos(a) * r, cy - Math.sin(a) * r]); }
@@ -1789,7 +1928,7 @@ function meshFor(b) {
   const tf = (f) => ({ p: f.p.map(T), n: TN(f.n), c: f.c, em: f.em, cen: T(f.cen), a: f.a, L: f.L, sn: f.sn });
   const m = { id: b.id, f: L.f.map(tf), d: L.d.map(tf), g: L.g.map((g) => ({ p: T(g.p), n: TN(g.n) })), smoke: L.smoke && T(L.smoke), lamp: L.lamp && T(L.lamp), beam: L.beam && T(L.beam), jets: L.jets, kiosk: L.kiosk, bees: L.bees, anim: L.anim, X, cx: X.cx, cz: X.cz };
   if (L.mill) m.mill = L.mill;
-  if (L.fire) m.fire = T(L.fire); m.port = L.port; m.xmas = L.xmas;
+  if (L.fire) m.fire = T(L.fire); m.port = L.port; m.xmas = L.xmas; m.lampK = L.lampK; m.lampC = L.lampC;
   const tp = (d) => { const q = T([d[0], d[3] || 0, d[1]]); return [q[0], q[2], d[2], q[1]]; };
   if (L.dots) m.dots = L.dots.map(tp);
   if (L.spr) m.spr = L.spr.map(tp);
@@ -1988,7 +2127,7 @@ function drawMoonGlint(c, w, h, time, night) {
 }
 function drawLightPools(c, night) {
   if (night < 0.2) return; const spr = glowSprite('#ffb85a'); c.globalCompositeOperation = 'lighter'; c.globalAlpha = (night - 0.2) * 0.55;
-  for (const b of W.b) { const m = getMesh(b); for (const g of m.g) { if (g.p[1] > 0.7) continue; const x = g.p[0] + g.n[0] * 0.36, z = g.p[2] + g.n[2] * 0.36, q = P(x, 0, z, pA), r = CAM.s * 0.33; c.drawImage(spr, q[0] - r, q[1] - r * sinE, r * 2, r * 2 * sinE); } if (m.lamp) { const q = P(m.lamp[0], 0, m.lamp[2], pA), r = CAM.s * 0.6; c.drawImage(spr, q[0] - r, q[1] - r * sinE, r * 2, r * 2 * sinE); } }
+  for (const b of W.b) { const m = getMesh(b); for (const g of m.g) { if (g.p[1] > 0.7) continue; const x = g.p[0] + g.n[0] * 0.36, z = g.p[2] + g.n[2] * 0.36, q = P(x, 0, z, pA), r = CAM.s * 0.33; c.drawImage(spr, q[0] - r, q[1] - r * sinE, r * 2, r * 2 * sinE); } if (m.lamp) { const q = P(m.lamp[0], 0, m.lamp[2], pA), r = CAM.s * 0.6 * (m.lampK || 1); c.drawImage(spr, q[0] - r, q[1] - r * sinE, r * 2, r * 2 * sinE); } }
   c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
 }
 function getCloudSpr() {
@@ -2081,6 +2220,10 @@ function drawItem(c, it) {
     c.fillStyle = '#2d2a35'; c.fillRect(x - 1.4 * u, y - 16.8 * u, 0.9 * u, 0.9 * u); c.fillRect(x + 0.6 * u, y - 16.8 * u, 0.9 * u, 0.9 * u); c.fillRect(x - 2.6 * u, y - 18.6 * u, 5.2 * u, 1 * u); c.fillRect(x - 1.8 * u, y - 22 * u, 3.6 * u, 3.6 * u);
     c.fillStyle = tint('#e8473a'); c.fillRect(x - 3.2 * u, y - 13.3 * u, 6.4 * u, 1.4 * u); return;
   }
+  if (it.k === 'wisp') { const t = clockT * 2 + it.x * 3, yy = y - (14 + Math.sin(t) * 4) * u, r = (8 + Math.sin(t * 3) * 1.4) * u; c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.95; c.drawImage(glowSprite('#7fdcff'), x - r * 2.2, yy - r * 2.2, r * 4.4, r * 4.4); c.drawImage(glowSprite('#ffffff'), x - r * 0.7, yy - r * 0.7, r * 1.4, r * 1.4); c.globalAlpha = 0.35; c.drawImage(glowSprite('#7fdcff'), x - r * 1.6, y - r * 0.6, r * 3.2, r * 1.2); c.restore(); return; }
+  if (it.k === 'bottle') { c.fillStyle = 'rgba(0,0,0,0.14)'; c.beginPath(); c.ellipse(x, y, 6 * u, 1.8 * u, 0, 0, TAU); c.fill(); c.save(); c.translate(x, y - 2 * u); c.rotate(-0.3); c.fillStyle = tint('#3f9a6a'); c.beginPath(); c.ellipse(0, 0, 5 * u, 2.3 * u, 0, 0, TAU); c.fill(); c.fillRect(3.6 * u, -1.1 * u, 3.4 * u, 2.2 * u); c.fillStyle = tint('#c99a5c'); c.fillRect(6.6 * u, -1.2 * u, 1.7 * u, 2.4 * u); c.fillStyle = tint('#f6ecd2'); c.fillRect(-2.8 * u, -0.7 * u, 4.6 * u, 1.4 * u); c.fillStyle = 'rgba(255,255,255,0.6)'; c.fillRect(-3.2 * u, -1.7 * u, 4 * u, 0.7 * u); c.restore();
+    if (Math.sin(clockT * 3 + it.x * 5) > 0.6) { c.fillStyle = '#ffffff'; const s2 = 2.6 * u; c.beginPath(); c.moveTo(x + 4 * u, y - 7 * u - s2); c.lineTo(x + 4 * u + s2 * 0.3, y - 7 * u); c.lineTo(x + 4 * u, y - 7 * u + s2); c.lineTo(x + 4 * u - s2 * 0.3, y - 7 * u); c.fill(); }
+    return; }
   if (it.k === 'egg') { c.fillStyle = tint(it.c); c.beginPath(); c.ellipse(x, y - 2.6 * u, 2.1 * u, 2.8 * u, 0, 0, TAU); c.fill(); c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 0.9 * u; c.beginPath(); c.moveTo(x - 2 * u, y - 2.4 * u); c.lineTo(x + 2 * u, y - 2.8 * u); c.stroke(); }
   else if (it.k === 'shell') { c.fillStyle = tint('#f7c6b0'); c.beginPath(); c.moveTo(x, y); c.arc(x, y + 0.5 * u, 3.4 * u, Math.PI * 1.15, Math.PI * 1.85); c.closePath(); c.fill(); c.strokeStyle = tint('#e0907a'); c.lineWidth = 0.6 * u; c.beginPath(); for (const a of [1.3, 1.5, 1.7]) { c.moveTo(x, y); c.lineTo(x + Math.cos(Math.PI * a) * 3 * u, y + 0.5 * u + Math.sin(Math.PI * a) * 3 * u); } c.stroke(); }
   else { c.fillStyle = tint('#f4efe6'); c.fillRect(x - 0.9 * u, y - 3 * u, 1.8 * u, 3 * u); c.fillStyle = tint('#d9473f'); c.beginPath(); c.arc(x, y - 2.8 * u, 2.8 * u, Math.PI, 0); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x - 1.2 * u, y - 3.9 * u, 0.5 * u, 0, TAU); c.arc(x + 1 * u, y - 4.3 * u, 0.45 * u, 0, TAU); c.fill(); }
@@ -2300,7 +2443,7 @@ function render() {
     for (const b of W.b) {
       const m = getMesh(b);
       for (const g of m.g) { if (g.n[0] * VX + g.n[2] * VZ <= 0) continue; const q = P(g.p[0], g.p[1], g.p[2], pA), r = CAM.s * 0.32; c.drawImage(glowSprite('#ffc46b'), q[0] - r, q[1] - r, r * 2, r * 2); }
-      if (m.lamp) { const q = P(m.lamp[0], m.lamp[1], m.lamp[2], pA), r = CAM.s * 0.7; c.drawImage(glowSprite('#ffd98a'), q[0] - r, q[1] - r, r * 2, r * 2); const g2 = P(m.lamp[0], 0, m.lamp[2], pB), rg = CAM.s * 1.3; c.drawImage(glowSprite('#ffcf7a'), g2[0] - rg, g2[1] - rg * sinE, rg * 2, rg * 2 * sinE); }
+      if (m.lamp) { const lk = m.lampK || 1, q = P(m.lamp[0], m.lamp[1], m.lamp[2], pA), r = CAM.s * 0.7 * lk; c.drawImage(glowSprite(m.lampC || '#ffd98a'), q[0] - r, q[1] - r, r * 2, r * 2); const g2 = P(m.lamp[0], 0, m.lamp[2], pB), rg = CAM.s * 1.3 * lk; c.drawImage(glowSprite(m.lampC || '#ffcf7a'), g2[0] - rg, g2[1] - rg * sinE, rg * 2, rg * 2 * sinE); }
       if (m.beam) { const q = P(m.beam[0], m.beam[1], m.beam[2], pA), r = CAM.s * 0.9; c.drawImage(glowSprite('#fff0b0'), q[0] - r, q[1] - r, r * 2, r * 2); }
       if (m.fire) { const q = P(m.fire[0], m.fire[1] + 0.05, m.fire[2], pA), r = CAM.s * (0.8 + Math.sin(time * 11) * 0.06); c.drawImage(glowSprite('#ff9a4a'), q[0] - r, q[1] - r, r * 2, r * 2); }
       if (m.xmas && m.spr) m.spr.forEach((d, k) => { const tw = k === 0 ? 1 : 0.5 + 0.5 * Math.sin(time * 3 + k * 1.7); if (tw < 0.2) return; const q = P(d[0], d[3], d[1], pA), r = CAM.s * (k === 0 ? 0.45 : 0.12) * tw; c.drawImage(glowSprite(d[2] === '#ffffff' ? '#fff3c0' : d[2]), q[0] - r, q[1] - r, r * 2, r * 2); });
@@ -2319,6 +2462,7 @@ function render() {
   if (fw.length) { c.globalCompositeOperation = 'lighter'; for (const p of fw) { const q = P(p.x, p.y, p.z, pA), k = p.r ? 0 : p.t / p.life; c.globalAlpha = 1 - k; c.fillStyle = p.col; c.beginPath(); c.arc(q[0], q[1], Math.max(1.5, CAM.s * (p.r ? 0.05 : 0.08)), 0, TAU); c.fill(); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
   if (WX === 'rain') { c.strokeStyle = 'rgba(220,235,255,0.45)'; c.lineWidth = 1; c.beginPath(); for (const r of drops) { c.moveTo(r[0], r[1]); c.lineTo(r[0] - 3, r[1] + 12); } c.stroke(); }
   if (WX === 'snow') { c.fillStyle = 'rgba(255,255,255,0.92)'; c.beginPath(); for (const r of drops) { c.moveTo(r[0] + r[2], r[1]); c.arc(r[0], r[1], r[2], 0, TAU); } c.fill(); }
+  drawSpirits(c, night);
   drawCloudBodies(c, night);
   drawAurora(c, w, h, time);
   drawSanta(c, w, h, time, night);
@@ -2441,7 +2585,7 @@ function drawPaths(c) {
   c.fill();
 }
 function faceCenter(i, j) { const dx = C - (i + 0.5), dz = C - (j + 0.5); if (Math.abs(dx) > Math.abs(dz)) return dx > 0 ? 3 : 1; return dz > 0 ? 0 : 2; }
-function lockReason(t) { const T = TYPES[t]; if (!T) return ''; if (T.shop && !W.unlock.includes(t)) return 'marchand'; if (T.advent && !W.unlock.includes(t)) return 'calendrier'; if (T.pop && W.v.length < T.pop) return T.pop + ' hab.'; return ''; }
+function lockReason(t) { const T = TYPES[t]; if (!T) return ''; if (T.shop && !W.unlock.includes(t)) return 'marchand'; if (T.advent && !W.unlock.includes(t)) return 'calendrier'; if (T.rank && rankLv() < T.rank) return 'rang ' + T.rank; if (T.legend && (!W.leg || W.leg.ch < 6)) return 'légende'; if (T.pop && W.v.length < T.pop) return T.pop + ' hab.'; return ''; }
 const costOf = (T) => (T === TYPES.lumber && W && !W.b.some((b) => b.t === 'lumber') ? { w: 0, s: 0, c: 0 } : { w: T.w || 0, s: T.s || 0, c: T.c || 0 });
 const afford = (g) => Object.keys(g).every((k) => !RES[k] || !g[k] || W[RES[k]] >= g[k]);
 const pay = (g, sign) => { for (const k of Object.keys(g)) if (RES[k] && g[k]) W[RES[k]] -= g[k] * (sign || 1); };
@@ -2454,7 +2598,7 @@ function canPlace(t, i, j) {
   if (t === 'erase') return W.occ[i][j] ? { ok: true } : { ok: false, msg: 'Rien à démolir ici.' };
   if (W.occ[i][j]) return { ok: false, msg: 'Cette case est déjà prise.' };
   const T = TYPES[t], lr = lockReason(t);
-  if (lr) return { ok: false, msg: lr === 'marchand' ? 'Le marchand vend ce plan.' : 'Il faut ' + T.pop + ' habitants pour débloquer ce bâtiment.' };
+  if (lr) return { ok: false, msg: lr === 'marchand' ? 'Le marchand vend ce plan.' : lr === 'légende' ? 'Ce plan se débloque avec la légende de Lumen.' : lr.startsWith('rang') ? 'Se débloque au ' + lr + ' du village.' : 'Il faut ' + T.pop + ' habitants pour débloquer ce bâtiment.' };
   if (T.grass && sand[i][j]) return { ok: false, msg: T.name + ' : il faut le poser sur l’herbe.' };
   if (hasStream(i, j) && !T.onStream) return { ok: false, msg: 'Il y a un ruisseau ici : tu peux y poser un petit pont.' };
   if (T.onStream && !hasStream(i, j)) return { ok: false, msg: 'Le petit pont se pose sur un ruisseau.' };
@@ -2490,7 +2634,7 @@ function place(t, i, j) {
   if (!r.ok) { toast(r.msg); Snd.no(); return false; }
   if (t === 'erase') return erase(B(W.occ[i][j]));
   if (t === 'path') return addPath(i, j);
-  const b = addBuilding(t, i, j, r.rot);
+  const b = addBuilding(t, i, j, r.rot); if (!TYPES[t].decor || TYPES[t].project) gainXP(8);
   const T2 = TYPES[t]; if (T2.decor && !T2.job && !T2.project) goalHit('deco'); if (['flowers', 'cherry', 'hedge', 'arch'].includes(t)) goalHit('flowers');
   if (t === 'station') { toast('🚂 La gare est ouverte ! Le petit train va faire le tour de l’île.'); logE('La gare est ouverte : un petit train fait le tour de l’île.'); }
   if (t === 'cafe') setTimeout(() => toast('🍳 Touche le café pour cuisiner des plats avec les ingrédients de l’île !'), 1200);
@@ -2514,7 +2658,7 @@ function upgradeOf(b) { const lv = b.lv || 1; if (UPG[b.t]) return UPG[b.t][lv] 
 function upgradeB(b) {
   const u = upgradeOf(b); if (!u) return;
   const g = { w: u.w || 0, s: u.s || 0, c: u.c || 0 }; if (!afford(g)) { toast('Il manque des ressources : ' + costTxt(g) + '.'); Snd.no(); return; }
-  pay(g); b.lv = (b.lv || 1) + 1; MESH.delete(b.id); Snd.win(); sparkle(b.i, b.j); toast('⬆ ' + u.name + ' !'); logE(TYPES[b.t].name + ' améliorée : ' + u.name + '.'); assign(); checkTrophies(); save();
+  pay(g); b.lv = (b.lv || 1) + 1; MESH.delete(b.id); Snd.win(); gainXP(20); sparkle(b.i, b.j); toast('⬆ ' + u.name + ' !'); logE(TYPES[b.t].name + ' améliorée : ' + u.name + '.'); assign(); checkTrophies(); save();
 }
 function assign() {
   const food = W.food < W.v.length * 3;
@@ -2838,18 +2982,19 @@ function checkQuests() {
   for (let i = W.quests.length - 1; i >= 0; i--) {
     const q = W.quests[i], v = VIL(q.vid); if (!v) { W.quests.splice(i, 1); continue; }
     if (qCount(q) > q.base) {
-      queueLetter(v, 'quest'); W.quests.splice(i, 1); W.coin += q.c; W.wood += q.w; v.boost = 15; W.stats.quests++;
+      queueLetter(v, 'quest'); W.quests.splice(i, 1); W.coin += q.c; W.wood += q.w; v.boost = 15; W.stats.quests++; gainXP(15);
       toast('🎁 ' + v.name + ' te remercie : +' + q.c + ' pièces' + (q.w ? ' et +' + q.w + ' bois' : '') + ' !'); logE(v.name + ' a reçu ce qu’' + (v.g ? 'elle' : 'il') + ' demandait : ' + TYPES[q.t].name + '.'); say(v, 'Merci beaucoup !'); Snd.win();
       for (let k = 0; k < 3; k++) floaters.push({ x: v.x, y: 0.9, z: v.z, t: k * 0.25, life: 1.6, text: '♥', col: '#ff6b8a' });
     }
   }
   checkTrophies();
 }
-function checkTrophies() { if (!W) return; for (const t of TROPHIES) if (!W.troph.includes(t[0]) && t[3]()) { W.troph.push(t[0]); setTimeout(() => toast('🏆 Trophée : ' + t[1] + ' !'), 900); logE('Trophée obtenu : ' + t[1] + '.'); Snd.win(); } }
+function checkTrophies() { if (!W) return; for (const t of TROPHIES) if (!W.troph.includes(t[0]) && t[3]()) { W.troph.push(t[0]); gainXP(40); setTimeout(() => toast('🏆 Trophée : ' + t[1] + ' !'), 900); logE('Trophée obtenu : ' + t[1] + '.'); Snd.win(); } }
 function catchFish() {
   const night = W.hour < 6 || W.hour > 20, pool = FISH.filter((f) => f[2].includes(SEA) && (!f[4] || night)), tot = pool.reduce((s, f) => s + f[3], 0);
   let r = Math.random() * tot, F2 = pool[0]; for (const f of pool) { r -= f[3]; if (r <= 0) { F2 = f; break; } }
-  const first = !W.fish[F2[0]]; W.fish[F2[0]] = (W.fish[F2[0]] || 0) + 1; W.food += 2; W.pantry.poisson = (W.pantry.poisson || 0) + 1; goalHit('fish');
+  const first = !W.fish[F2[0]]; W.fish[F2[0]] = (W.fish[F2[0]] || 0) + 1; W.food += 2; W.pantry.poisson = (W.pantry.poisson || 0) + 1; goalHit('fish'); if (first) gainXP(10);
+  if (W.leg && W.leg.ch === 2 && !W.leg.f.fish && Math.random() < 0.4) { W.leg.f.fish = 1; setTimeout(() => { toast('✨ Un éclat de lumière brillait au bout de ta ligne !'); legCheck(); }, 1400); }
   toast('🎣 ' + F2[1] + ' ' + F2[0] + (first ? ' : nouvelle espèce !' : ' !') + ' (+2 nourriture)'); Snd.win();
   if (first) logE('Nouvelle prise pour la collection : ' + F2[0] + '.');
   floaters.push({ x: rod.x, y: 0.2, z: rod.z, t: 0, life: 1.6, text: F2[1], col: '#2d2a35' });
@@ -2871,11 +3016,11 @@ function hourly(h) {
       const nk = W.v.filter((k) => k.parents && k.parents.includes(a.id)).length;
       if (nk >= 2 || W.food < W.v.length * 2 || (a.mood + b.mood) / 2 < 70 || Math.random() > 0.2) continue;
       const f = frontOf(hb), k = newVillager(f[0], f[1], { kid: true, parents: [a.id, b.id], skin: pick([a.skin, b.skin]), hair: pick([a.hair, b.hair]) }); if (!k) break;
-      queueLetter(a, 'baby', k.name); k.home = hb.id; hb.res.push(k.id); W.stats.births++; toast('👶 Naissance : ' + k.name + ', enfant de ' + a.name + ' et ' + b.name + ' !'); logE('Naissance de ' + k.name + ', enfant de ' + a.name + ' et ' + b.name + '.'); Snd.arrive();
+      queueLetter(a, 'baby', k.name); k.home = hb.id; hb.res.push(k.id); W.stats.births++; gainXP(20); toast('👶 Naissance : ' + k.name + ', enfant de ' + a.name + ' et ' + b.name + ' !'); logE('Naissance de ' + k.name + ', enfant de ' + a.name + ' et ' + b.name + '.'); Snd.arrive();
     }
     const fb = freeBeds(), mood = avgMood();
     let n = fb > 0 && mood >= 45 && W.food >= W.v.length * 0.6 ? 1 : 0; if (n && fb >= 2 && mood >= 72) n = 2;
-    for (let k = 0; k < n; k++) { const s = beachSpot(), v = newVillager(s[0], s[1]); if (!v) break; queueLetter(v, 'welcome'); assign(); toast(v.name + ' arrive sur l’île et s’installe !'); logE(v.name + ' est arrivé' + (v.g ? 'e' : '') + ' sur l’île.'); Snd.arrive(); setTimeout(() => say(v, 'Bonjour ! Je m’installe ici !'), 600); }
+    for (let k = 0; k < n; k++) { const s = beachSpot(), v = newVillager(s[0], s[1]); if (!v) break; queueLetter(v, 'welcome'); assign(); gainXP(12); toast(v.name + ' arrive sur l’île et s’installe !'); logE(v.name + ' est arrivé' + (v.g ? 'e' : '') + ' sur l’île.'); Snd.arrive(); setTimeout(() => say(v, 'Bonjour ! Je m’installe ici !'), 600); }
   }
   if (h === 0) W.fog = SEA !== 1 && Math.random() < 0.22;
   if (h === 6) spawnItems();
@@ -2903,6 +3048,7 @@ function hourly(h) {
   if (h === 8 && festDay()) toast('🎉 Ce soir, c’est ' + SEASONS[SEA].fest + ' sur la place !');
   if (h === 8) for (const v of adults()) if (v.mood >= 78 && !petOf(v) && W.pets.length < Math.ceil(W.v.length / 2) && Math.random() < 0.07) adopt(v);
   if (h === 9 && W.day % 3 === 2 && !W.m) spawnMerchant();
+  ordHourly(h); legHourly(h);
   if (h === 10 || h === 15) maybeQuest();
   if (h === 11 && !W.vis && W.day > 1 && Math.random() < 0.3) spawnVisitor();
   if (h === 17 && W.m && W.m.st !== 'out') { W.m.st = 'out'; toast('⛵ Le marchand repart. Il reviendra dans quelques jours.'); $('#shop').classList.remove('show'); }
@@ -2934,7 +3080,7 @@ function hourly(h) {
 }
 function beachSpot() { const c = []; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (sand[i] && sand[i][j] && usable(i, j) && !isle[i][j] && !W.occ[i][j]) c.push([i + 0.5, j + 0.5]); return c.length ? pick(c) : [C, C]; }
 const avgMood = () => (W.v.length ? W.v.reduce((s, v) => s + v.mood, 0) / W.v.length : 0);
-function setSeason(s, anim) { if (anim && s !== SEA && tileCol) { TR = { from: SEA, to: s, t: 0 }; tileColFrom = tileCol; } else { TR = null; MESH.clear(); } SEA = s; recolor(); streamDirty = true; if (W && W.items) W.items = W.items.filter((it) => ({ egg: 0, shell: 1, mush: 2, snow: 3 })[it.k] === s); }
+function setSeason(s, anim) { if (anim && s !== SEA && tileCol) { TR = { from: SEA, to: s, t: 0 }; tileColFrom = tileCol; } else { TR = null; MESH.clear(); } SEA = s; recolor(); streamDirty = true; if (W && W.items) W.items = W.items.filter((it) => { const sm = ({ egg: 0, shell: 1, mush: 2, snow: 3 })[it.k]; return sm === undefined || sm === s; }); }
 function spawnItems() {
   const free = (sandOnly) => { for (let n = 0; n < 80; n++) { const i = (Math.random() * N) | 0, j = (Math.random() * N) | 0; if (!usable(i, j) || W.occ[i][j] || hasStream(i, j) || (sandOnly ? !sand[i][j] : sand[i][j])) continue; return [i + 0.2 + Math.random() * 0.6, j + 0.2 + Math.random() * 0.6]; } return null; };
   const add = (k, q) => { if (q) W.items.push({ k, x: q[0], z: q[1], c: pick(['#ff9fc0', '#9ad0ff', '#ffd23f', '#b8e986', '#c9a8ff']) }); };
@@ -3107,6 +3253,151 @@ $('#mailList').addEventListener('click', (e) => {
   if (b.dataset.m === 'back') { mailOpen = 0; Snd.tap(); renderMail(); }
   else if (b.dataset.m === 'take') { const m = W.mail.find((x) => x.id === mailOpen); if (m && m.gift && !m.took) { m.took = true; takeGift(m.gift); Snd.win(); if (!m.gift.r) toast('🎁 Merci ' + m.from + ' ! +' + giftTxt(m.gift)); save(); renderMail(); } }
 });
+/* ---------- rang du village ---------- */
+const XPK = { deco: 3, flowers: 1, fish: 4, sell: 1, talk: 3, wild: 6, cook: 4, gift: 5, train: 8, item: 2 };
+const TITLES = [[1, 'Naufragé·e'], [3, 'Habitant·e'], [5, 'Bâtisseur·se'], [8, 'Voisin·e adoré·e'], [10, 'Maire du village'], [13, 'Gardien·ne des saisons'], [16, 'Ami·e des étoiles'], [20, 'Gardien·ne de Lumen'], [25, 'Légende vivante'], [30, 'Esprit de l’archipel'], [40, 'Lumière éternelle']];
+const needXP = (L) => Math.round(40 + 30 * Math.pow(L, 1.3));
+function rankOfXP(xp) { let L = 1, x = Math.floor(xp || 0); while (x >= needXP(L) && L < 999) { x -= needXP(L); L++; } return { L, x, need: needXP(L) }; }
+let RKC = { xp: -1, w: null, r: null }, chipK = '', legOpen = 0;
+function rankInfo() { const xp = Math.floor((W && W.xp) || 0); if (RKC.xp !== xp || RKC.w !== W) RKC = { xp, w: W, r: rankOfXP(xp) }; return RKC.r; }
+const rankLv = () => (W ? rankInfo().L : 1);
+const titleOf = (L) => { let t = TITLES[0][1]; for (const [l, n] of TITLES) if (L >= l) t = n; return t; };
+function rankRewards(L) { return { c: 10 + 5 * L, w: L % 4 === 0 ? 20 + 2 * L : 0, s: L % 4 === 0 ? 15 + 2 * L : 0, find: L % 3 === 0, recipe: L % 7 === 0, deco: Object.keys(TYPES).filter((t) => TYPES[t].rank === L), title: (TITLES.find((t) => t[0] === L) || [])[1] }; }
+function rankRewTxt(r) { const a = ['🪙 ' + r.c + ' pièces']; if (r.w) a.push('🪵 ' + r.w + ' bois · 🪨 ' + r.s + ' pierre'); if (r.find) a.push(r.findTxt || '🎁 un objet rare'); if (r.recipe) a.push('📖 une recette'); for (const t of r.deco) a.push('✨ Déco : ' + TYPES[t].name); if (r.title) a.push('🏷️ Titre : ' + r.title); return a; }
+function gainXP(n) {
+  if (!W || VISIT || !n) return; const before = rankLv(); W.xp = (W.xp || 0) + n; const after = rankLv();
+  const chip = $('#rankChip'); if (chip) { chip.classList.remove('up'); void chip.offsetWidth; chip.classList.add('up'); }
+  if (after <= before) return;
+  W.rk = W.rk || 1; const got = []; let big = false;
+  for (let L = Math.max(W.rk + 1, before + 1); L <= after; L++) {
+    const r = rankRewards(L); W.coin += r.c; W.wood += r.w; W.stone += r.s;
+    if (r.find) { const id = rollFind(Math.random() < 0.5 ? 'treasure' : 'fossil'); W.finds[id] = (W.finds[id] || 0) + 1; r.findTxt = findOf(id)[2] + ' ' + findOf(id)[1]; }
+    if (r.recipe) { const lk = RECIPES.filter((x) => !W.recipes.includes(x[0])); if (lk.length) learnRecipe(pick(lk)[0]); }
+    if (r.deco.length || r.title) big = true; got.push(...rankRewTxt(r));
+  }
+  W.rk = Math.max(W.rk, after); Snd.win(); logE('Le village passe au rang ' + after + ' !');
+  setTimeout(() => { if (big) showLoot('⭐ Rang ' + after + ' !', 'Ton village grandit : te voilà « ' + titleOf(after) + ' ».', got); else toast('⭐ Rang ' + after + ' ! ' + got.join(' · ')); refreshTools(); checkTrophies(); }, 0);
+}
+function openRank() { $('#menu').hidden = true; renderRank(); $('#rank').classList.add('show'); }
+function renderRank() {
+  const r = rankInfo(), nx = [];
+  for (let L = r.L + 1; L <= r.L + 5; L++) { const t = (TITLES.find((x) => x[0] === L) || [])[1]; nx.push('<div class="rrow"><span class="n">' + L + '</span><div><b>' + (t ? '🏷️ ' + escH(t) : 'Rang ' + L) + '</b><small>' + escH(rankRewTxt(rankRewards(L)).join(' · ')) + '</small></div></div>'); }
+  const decos = Object.keys(TYPES).filter((t) => TYPES[t].rank).map((t) => '<span' + (r.L >= TYPES[t].rank ? ' style="background:#dff2d3"' : '') + '>' + (r.L >= TYPES[t].rank ? '✅ ' : '🔒 ') + escH(TYPES[t].name) + ' · rang ' + TYPES[t].rank + '</span>').join('');
+  $('#rankBody').innerHTML = '<div class="rkhead"><div class="lv">⭐ ' + r.L + '</div><div class="tt">' + escH(titleOf(r.L)) + '</div><div class="xpbar"><b style="width:' + Math.round(r.x / r.need * 100) + '%"></b></div><div class="rkx">' + r.x + ' / ' + r.need + ' XP · ' + Math.floor(W.xp) + ' XP au total</div></div>'
+    + '<h3 class="rh">Prochains rangs</h3><div class="list">' + nx.join('') + '</div><h3 class="rh">Décos exclusives</h3><div class="pchips">' + decos + '</div>'
+    + '<h3 class="rh">Gagner de l’XP</h3><p class="sub" style="text-align:left;margin:0">Construire et améliorer, réaliser les demandes des habitants, livrer des commandes, pêcher, cuisiner, partir en excursion, plonger, réussir tes objectifs, avancer dans la légende… tout compte !</p>';
+}
+const LOOTQ = [];
+function showLoot(t, sub, items) { if (window.__NOLOOT) return; LOOTQ.push([t, sub, items]); pumpLoot(); }
+function pumpLoot() {
+  clearTimeout(pumpLoot.t); if (!LOOTQ.length) return;
+  if ($('#loot').classList.contains('show') || $('#dive').classList.contains('show') || $('#start').classList.contains('show') || VISIT) { pumpLoot.t = setTimeout(pumpLoot, 700); return; }
+  const [t, sub, items] = LOOTQ.shift(); $('#lootT').textContent = t; $('#lootSub').textContent = sub; $('#lootList').innerHTML = items.map((g) => '<span>' + escH(g) + '</span>').join(''); $('#loot').classList.add('show');
+}
+/* ---------- commandes & cargo ---------- */
+const ORD_RES = { wood: ['🪵', 'bois', 1], stone: ['🪨', 'pierre', 1.5], food: ['🧺', 'nourriture', 1] };
+const ORD_VAL = { farine: 3, oeufs: 3, lait: 3, legumes: 2, fruits: 2, miel: 4, poisson: 3 };
+const ORD_OUT = [['Capitaine Mo', '⚓'], ['L’auberge du continent', '🏨'], ['Mamie Rose', '👵'], ['L’école de Port-Brume', '🏫'], ['Le gardien du phare Nord', '🗼'], ['La fête du village voisin', '🎪'], ['Le chef Antoine', '👨‍🍳']];
+const ordHave = (k) => Math.floor(ORD_RES[k] ? W[k] || 0 : W.pantry[k] || 0);
+const ordLabel = (k) => (ORD_RES[k] ? ORD_RES[k] : [ING[k][1], ING[k][0].toLowerCase()]);
+function ordPool() { const p = ['wood', 'stone', 'food'], prod = new Set(W.b.map((b) => ING_PROD[b.t] && ING_PROD[b.t][0]).filter(Boolean)); for (const k in ING) if (ORD_VAL[k] && (prod.has(k) || (W.pantry[k] || 0) >= 3)) p.push(k); return p; }
+function genOrder(big) {
+  const L = rankLv(), pool = ordPool(), n = Math.min(pool.length, big ? 3 + (Math.random() < 0.4 ? 1 : 0) : 1 + (Math.random() < 0.55 ? 1 : 0) + (Math.random() < 0.25 && L >= 5 ? 1 : 0)), keys = [];
+  while (keys.length < n) { const k = pick(pool); if (!keys.includes(k)) keys.push(k); }
+  let val = 0; const it = keys.map((k) => { const top = !!ORD_RES[k]; let q = top ? Math.round((7 + Math.random() * 10) * (1 + L * 0.06)) : Math.round((2 + Math.random() * 4) * (1 + L * 0.04)); if (big) q = Math.round(q * 2.6); val += q * (top ? ORD_RES[k][2] : ORD_VAL[k]); return [k, q]; });
+  const ad = adults(), v = !big && ad.length && Math.random() < 0.5 ? pick(ad) : null, o = big ? ['Le cargo Grand Albatros', '🚢'] : pick(ORD_OUT);
+  return { who: v ? v.name : o[0], em: v ? '🏡' : o[1], it, c: Math.round(val * (big ? 1.6 : 1.25) + (big ? 40 : 5)), xp: Math.round((big ? 70 : 12) + val * 0.25), rare: big || Math.random() < 0.15 };
+}
+function ordInit() { if (!W.ord) W.ord = { list: [], done: 0, cargo: null }; while (W.ord.list.length < 3) W.ord.list.push(genOrder()); }
+const ordCan = (o) => !!o && !!o.it && o.it.every(([k, q]) => ordHave(k) >= q);
+const ordReady = () => !!W && !VISIT && !!W.ord && (W.ord.list.some(ordCan) || ordCan(W.ord.cargo));
+function openOrders() { $('#menu').hidden = true; ordInit(); renderOrders(); $('#orders').classList.add('show'); }
+function renderOrders() {
+  ordInit();
+  const row = (o, idx) => {
+    if (o.wait) return '<div class="ord wait">⏳ Nouvelle commande dans ' + o.wait + ' h</div>';
+    const ok = ordCan(o), cg = idx === 'cargo';
+    return '<div class="ord' + (cg ? ' cargo' : '') + '"><div class="who"><span>' + o.em + ' ' + escH(o.who) + '</span>' + (cg ? '<small>repart le jour ' + o.until + ' à 20 h</small>' : '') + '</div><div class="its">'
+      + o.it.map(([k, q]) => { const l = ordLabel(k), hv = ordHave(k); return '<span class="' + (hv >= q ? 'ok' : 'no') + '">' + l[0] + ' ' + Math.min(hv, q) + '/' + q + ' ' + escH(l[1]) + '</span>'; }).join('')
+      + '</div><div class="rw"><span>🪙 ' + o.c + ' · ⭐ ' + o.xp + ' XP' + (o.rare ? ' · 🎁 objet rare' : '') + '</span><span class="bt">' + (cg ? '' : '<button class="skip" data-os="' + idx + '">Passer</button>') + '<button class="sbuy" data-od="' + idx + '"' + (ok ? '' : ' disabled') + '>Livrer</button></span></div></div>';
+  };
+  $('#ordList').innerHTML = (W.ord.cargo ? row(W.ord.cargo, 'cargo') : '<div class="jl">🚢 Le cargo <b>Grand Albatros</b> passe tous les 3 jours avec une grosse commande très bien payée.</div>') + W.ord.list.map(row).join('');
+  $('#ordSub').textContent = 'Livre ce qu’on te demande contre des pièces, de l’XP et parfois un objet rare. ' + W.ord.done + ' livrée' + (W.ord.done > 1 ? 's' : '') + ' jusqu’ici.';
+}
+function ordDeliver(idx) {
+  const cg = idx === 'cargo', o = cg ? W.ord.cargo : W.ord.list[idx]; if (!ordCan(o)) { toast('Il te manque encore des choses pour cette commande.'); Snd.no(); return; }
+  for (const [k, q] of o.it) { if (ORD_RES[k]) W[k] -= q; else W.pantry[k] -= q; }
+  W.coin += o.c; const got = ['🪙 +' + o.c + ' pièces', '⭐ +' + o.xp + ' XP'];
+  if (o.rare) { const id = rollFind(Math.random() < 0.5 ? 'treasure' : 'fossil'); addFind(id); got.push(findOf(id)[2] + ' ' + findOf(id)[1]); }
+  W.ord.done++;
+  if (cg) { W.ord.cargo = null; $('#orders').classList.remove('show'); showLoot('🚢 Cargo chargé !', 'Le Grand Albatros emporte ta marchandise et te paie grassement.', got); logE('Le cargo Grand Albatros a été chargé.'); }
+  else { W.ord.list[idx] = { wait: 2 }; toast('📦 Livré à ' + o.who + ' : ' + got.join(' · ')); }
+  Snd.win(); gainXP(o.xp); checkTrophies(); save(); if ($('#orders').classList.contains('show')) renderOrders();
+}
+function ordSkip(idx) { const o = W.ord.list[idx]; if (!o || o.wait) return; W.ord.list[idx] = { wait: 1 }; Snd.tap(); save(); renderOrders(); }
+function ordHourly(h) {
+  if (VISIT) return; ordInit();
+  for (let k = 0; k < W.ord.list.length; k++) { const o = W.ord.list[k]; if (o.wait && --o.wait <= 0) W.ord.list[k] = genOrder(); }
+  if (h === 8 && W.day % 3 === 0 && !W.ord.cargo) { W.ord.cargo = Object.assign(genOrder(true), { until: W.day + 1 }); toast('🚢 Un cargo attend ta marchandise ! (☰ → Commandes)'); if (Snd.horn) Snd.horn(); }
+  if (h === 20 && W.ord.cargo && W.day >= W.ord.cargo.until) { W.ord.cargo = null; toast('🚢 Le cargo a levé l’ancre… Il reviendra dans quelques jours.'); }
+  if ($('#orders').classList.contains('show')) renderOrders();
+}
+/* ---------- la légende de Lumen ---------- */
+const elderV = () => VIL(W.leg.elder) || adults()[0] || null;
+const LEGEND = [
+  { t: 'Une lueur sur la plage', intro: () => 'Dans la bouteille, un vieux parchemin : « Autrefois, une lumière veillait sur cette île. Les anciens l’appelaient Lumen. Un hiver, elle s’est éteinte et tout le monde l’a oubliée… Si tu vois une lueur danser sur le sable, suis-la. »', obj: () => 'La nuit, une lueur danse sur la plage. Va la toucher.', hint: () => 'Elle apparaît entre 21 h et 5 h, quelque part sur le sable.', out: () => 'La lueur se pose dans ta main, chaude comme un rayon de soleil… puis elle éclate en trois étincelles qui filent vers la mer. Une toute petite voix murmure : « Retrouve-moi… »' },
+  { t: 'Les éclats perdus', intro: () => 'Les trois étincelles se sont cachées : une dans l’eau près du rivage, une au fond du récif, une sur un îlot du large.', obj: () => 'Retrouve les 3 éclats de lumière.', prog: () => [['🎣 En pêchant', W.leg.f.fish], ['🤿 Au fond du récif', W.leg.f.dive], ['⛵ Sur un îlot', W.leg.f.islet]], hint: () => 'Pêche depuis la côte, plonge au Récif de Corail et pars en excursion vers un îlot (il te faut un ponton ou un port).', out: () => 'Réunis, les trois éclats se mettent à vibrer et dessinent dans l’air un petit temple entouré de colonnes. Quelqu’un au village sait peut-être ce que c’est…' },
+  { t: 'La mémoire des anciens', intro: () => 'Les plus anciens habitants connaissent toutes les histoires de l’île.', obj: () => { const v = elderV(); return 'Va parler à ' + (v ? v.name : 'un habitant') + '.'; }, hint: () => 'Touche cet habitant sur l’île pour lui parler.', out: () => { const v = elderV(), n = v ? v.name : 'La doyenne'; return '« Un temple ? » ' + n + ' sourit. « Ma grand-mère racontait qu’un sanctuaire brillait ici, et que son esprit guidait les bateaux perdus. Le chemin pour le retrouver était écrit dans les étoiles… »'; } },
+  { t: 'Le chant des étoiles', intro: () => 'Il faut lire le ciel depuis l’observatoire, par une nuit bien claire.', obj: () => 'Une nuit sans pluie, touche l’observatoire.', hint: () => (has('observatory') ? 'Entre 21 h et 5 h, quand il ne pleut pas.' : 'Construis d’abord un observatoire (onglet Maisons).'), out: () => 'Cette nuit-là, des étoiles inconnues s’allument et dessinent un phare pointé vers le récif. L’astronome n’en revient pas : quelque chose attend sous l’eau.' },
+  { t: 'Le gardien du récif', intro: () => 'Le récif garde un secret depuis des siècles.', obj: () => 'Plonge au Récif de Corail et trouve la clé de corail.', hint: () => 'Pars en excursion vers le Récif de Corail, puis plonge : elle brille au fond.', out: () => 'Entre deux coraux, une clé de nacre luit faiblement. Gravé dessus : « Pour rallumer le cœur de l’île. » Il est temps de rebâtir le sanctuaire.' },
+  { t: 'Le sanctuaire', intro: () => 'Les plans du sanctuaire sont apparus dans l’onglet Plus. C’est un très grand chantier !', obj: () => 'Construis le Sanctuaire de Lumen et termine ses 5 étapes.', prog: () => { const b = W.b.find((x) => x.t === 'sanct'); return [['🏛️ Étapes : ' + (b ? b.stage || 0 : 0) + ' / ' + PROJECTS.sanct.length, false]]; }, hint: () => 'Onglet Plus → Sanctuaire de Lumen. Touche le chantier pour construire chaque étape.', out: () => 'Quand la dernière pierre est posée, les éclats et la clé s’élèvent au-dessus de l’autel. Une lumière douce envahit l’île : Lumen est revenue ! Elle veillera sur ton village, et chaque matin, elle te laissera un petit présent.' },
+];
+function openLegend() { $('#menu').hidden = true; if (W.leg) W.leg.seen = 1; legOpen = 0; renderLegend(); $('#legend').classList.add('show'); }
+function renderLegend() {
+  const L = W.leg, out = [];
+  if (L.ch === 0) out.push('<div class="chap cur"><b>🍾 Une bouteille à la mer</b><div class="story">Une bouteille s’est échouée quelque part sur ta plage… Trouve-la et touche-la pour l’ouvrir.</div><button class="sbuy" data-lg="find" style="margin-top:8px">🔍 Où est-elle ?</button></div>');
+  for (let n = 1; n <= LEGEND.length; n++) {
+    const C2 = LEGEND[n - 1];
+    if (n < L.ch) out.push('<button class="chap" data-lg="' + n + '"><b>✔ Chapitre ' + n + ' · ' + escH(C2.t) + '</b>' + (legOpen === n ? '<div class="story">' + escH(C2.intro()) + '</div><div class="story">' + escH(C2.out()) + '</div>' : '<small>Touche pour relire</small>') + '</button>');
+    else if (n === L.ch) { const pr = C2.prog ? C2.prog() : null; out.push('<div class="chap cur"><b>📖 Chapitre ' + n + ' · ' + escH(C2.t) + '</b><div class="story">' + escH(C2.intro()) + '</div><div class="obj">🎯 ' + escH(C2.obj()) + (pr ? '<div class="pchips" style="margin:6px 0 0">' + pr.map(([t, ok]) => '<span' + (ok ? ' style="background:#dff2d3"' : '') + '>' + (ok ? '✔ ' : '') + escH(t) + '</span>').join('') + '</div>' : '') + '</div><div class="hint">💡 ' + escH(C2.hint()) + '</div></div>'); }
+    else out.push('<div class="chap lock"><b>🔒 Chapitre ' + n + ' · ???</b></div>');
+  }
+  if (L.ch > LEGEND.length) out.push('<div class="chap cur"><b>✨ La légende est accomplie</b><div class="story">Lumen veille sur ton île. Chaque matin, elle laisse un petit présent au sanctuaire.</div></div>');
+  $('#legList').innerHTML = out.join('');
+}
+function legSpawn(k) { for (let n = 0; n < 300; n++) { const i = (Math.random() * N) | 0, j = (Math.random() * N) | 0; if (!usable(i, j) || !sand[i][j] || isle[i][j] || W.occ[i][j] || hasStream(i, j)) continue; const it = { k, x: i + 0.3 + Math.random() * 0.4, z: j + 0.3 + Math.random() * 0.4, c: '#ffffff' }; W.items.push(it); return it; } return null; }
+function legFoundBottle() { if (W.leg.ch !== 0) return; W.leg.ch = 1; W.leg.f = {}; W.leg.seen = 1; gainXP(20); toast('🍾 Tu as trouvé une bouteille à la mer !'); logE('Une bouteille à la mer contenait un vieux parchemin…'); save(); legOpen = 0; renderLegend(); $('#legend').classList.add('show'); legHourly(Math.floor(W.hour)); }
+function legDone(n) {
+  const L = W.leg; if (!L || L.ch !== n || VISIT) return; const C2 = LEGEND[n - 1];
+  L.ch = n + 1; L.f = {}; if (L.ch === 3) { const ad = adults().slice().sort((a, b) => a.id - b.id); L.elder = ad.length ? ad[0].id : 0; }
+  const coins = 25 * n + 15, xp = 50 + 30 * n; W.coin += coins;
+  const got = ['🪙 +' + coins + ' pièces', '⭐ +' + xp + ' XP']; if (n === 6) got.push('✨ Chaque matin, Lumen te laisse un présent'); else got.push('📖 Chapitre ' + (n + 1) + ' : ' + LEGEND[n].t);
+  if (n === 6) { for (const v of W.v) v.boost = (v.boost || 0) + 20; }
+  showLoot('📜 Chapitre ' + n + ' terminé', C2.out(), got); Snd.win(); logE('Légende : chapitre « ' + C2.t + ' » terminé.'); gainXP(xp); checkTrophies(); refreshTools(); save();
+  if ($('#legend').classList.contains('show')) renderLegend();
+}
+function legCheck() { const L = W && W.leg; if (!L || VISIT) return; if (L.ch === 2 && L.f.fish && L.f.dive && L.f.islet) legDone(2); else if (L.ch === 5 && L.f.key) legDone(5); }
+function legTalk(v) { const L = W && W.leg; if (!L || VISIT || L.ch !== 3 || v.kid) return; const e = elderV(); if (e && e.id === v.id) setTimeout(() => legDone(3), 700); }
+function legObs(b) { const L = W && W.leg; if (!L || VISIT || L.ch !== 4 || b.t !== 'observatory') return; if ((W.hour >= 21 || W.hour < 5) && !W.rain) setTimeout(() => legDone(4), 700); else toast('🔭 Reviens une nuit sans pluie (entre 21 h et 5 h) pour lire le ciel.'); }
+function legHourly(h) {
+  const L = W && W.leg; if (!L || VISIT) return;
+  if (L.ch === 0 && !W.items.some((it) => it.k === 'bottle')) legSpawn('bottle');
+  if (L.ch === 1) { const night = h >= 21 || h < 5, w = W.items.findIndex((it) => it.k === 'wisp'); if (night && w < 0 && legSpawn('wisp')) toast('✨ Une lueur danse sur la plage…'); if (!night && w >= 0) W.items.splice(w, 1); }
+  else { const w = W.items.findIndex((it) => it.k === 'wisp'); if (w >= 0) W.items.splice(w, 1); }
+  if (L.ch > LEGEND.length && h === 7 && W.b.some((b) => b.t === 'sanct' && (b.stage || 0) >= PROJECTS.sanct.length)) {
+    const g = pick([{ c: 15 + rankLv() }, { w: 15, s: 10 }, { i: 'miel', n: 2 }, { i: 'fruits', n: 3 }, { find: 1 }]);
+    if (g.find) { const id = rollFind(pick(['treasure', 'fossil', 'seed'])); addFind(id); toast('✨ Lumen t’a laissé un présent : ' + findOf(id)[2] + ' ' + findOf(id)[1] + ' !'); } else { takeGift(g); toast('✨ Lumen t’a laissé un présent : ' + giftTxt(g) + ' !'); }
+  }
+}
+function drawSpirits(c, night) {
+  if (!W) return; let any = false;
+  for (const b of W.b) {
+    if (b.t !== 'sanct' || (b.stage || 0) < PROJECTS.sanct.length) continue; any = true; c.globalCompositeOperation = 'lighter';
+    for (let k = 5; k >= 0; k--) { const t = clockT * 0.8 + b.id - k * 0.1, x = b.i + 0.5 + Math.cos(t) * 0.62, z = b.j + 0.5 + Math.sin(t) * 0.62, y = 0.95 + Math.sin(t * 2.3) * 0.12, q = P(x, y, z, pA), r = CAM.s * (k ? 0.12 * (1 - k * 0.13) : 0.22 + 0.03 * Math.sin(clockT * 5));
+      c.globalAlpha = (k ? 0.35 - k * 0.05 : 0.6) * (0.55 + night * 0.45); c.drawImage(glowSprite('#8fe3ff'), q[0] - r, q[1] - r, r * 2, r * 2); if (!k) { c.globalAlpha = 0.9; c.drawImage(glowSprite('#ffffff'), q[0] - r * 0.35, q[1] - r * 0.35, r * 0.7, r * 0.7); } }
+  }
+  if (any) { c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; }
+}
 /* ---------- calendrier de l'Avent (vraie date) ---------- */
 const realNow = () => (window.__FAKE_DATE ? new Date(window.__FAKE_DATE) : new Date());
 function advState() { const d = realNow(), y = d.getFullYear(), dec = d.getMonth() === 11; if (!W.advent || W.advent.y !== y) W.advent = { y, open: [] }; return { dec, day: d.getDate(), y }; }
@@ -3219,7 +3510,7 @@ function endVisit() {
 }
 /* ---------- trouvailles, collections ---------- */
 const findOf = (id) => FINDS.find((f) => f[0] === id);
-function addFind(id, n) { W.finds[id] = (W.finds[id] || 0) + (n || 1); }
+function addFind(id, n) { if (!W.finds[id]) gainXP(8); W.finds[id] = (W.finds[id] || 0) + (n || 1); }
 function rollFind(kind) {
   const pool = FINDS.filter((f) => f[3] === kind); if (!pool.length) return null;
   const missing = pool.filter((f) => !(W.finds[f[0]] > 0) && !W.museum.includes(f[0]) && !W.garden.includes(f[0]));
@@ -3383,8 +3674,9 @@ function tripLoot(k) {
   if (it.id === 'shell') { const n = 2 + ((Math.random() * 3) | 0); W.coin += n * 2; got.push('🐚 ' + n + ' coquillages (+' + n * 2 + ' pièces)'); const fz = rollFind('fossil'); addFind(fz); got.push(findOf(fz)[2] + ' ' + findOf(fz)[1]); if (Math.random() < 0.45) { const tr = rollFind('treasure'); addFind(tr); got.push(findOf(tr)[2] + ' ' + findOf(tr)[1]); } }
   else if (it.id === 'palm') { const s1 = rollFind('seed'); addFind(s1); got.push(findOf(s1)[2] + ' graine : ' + findOf(s1)[1]); if (Math.random() < 0.4) { const s2 = rollFind('seed'); addFind(s2); got.push(findOf(s2)[2] + ' graine : ' + findOf(s2)[1]); } W.pantry.fruits = (W.pantry.fruits || 0) + 4; got.push('🍒 +4 fruits (noix de coco !)'); W.wood += 3; got.push('🪵 +3 bois flotté'); }
   else { W.coin += 2; got.push('🪙 +2 pièces'); }
-  $('#lootT').textContent = it.em + ' Retour de ' + it.name; $('#lootSub').textContent = 'La barque est rentrée au ponton avec :'; $('#lootList').innerHTML = got.map((g) => '<span>' + escH(g) + '</span>').join('');
-  if (it.id !== 'reef') $('#loot').classList.add('show'); else toast('⛵ La barque est rentrée du récif.');
+  if (W.leg && W.leg.ch === 2 && !W.leg.f.islet && it.id !== 'reef') { W.leg.f.islet = 1; got.push('✨ Éclat de lumière'); setTimeout(legCheck, 400); }
+  gainXP(12);
+  if (it.id !== 'reef') showLoot(it.em + ' Retour de ' + it.name, 'La barque est rentrée au ponton avec :', got); else toast('⛵ La barque est rentrée du récif.');
   logE('Excursion : ' + it.name + '.'); Snd.win(); checkTrophies(); save();
 }
 /* ---------- plongée ---------- */
@@ -3397,11 +3689,13 @@ function openDive() {
   for (let n = 0; n < 2; n++) { const [x, y] = spot(0.66, 0.9); items.push({ x, y, k: 'pearl', id: 'perle', em: '🦪', ph: rand(0, 6) }); }
   const tr = rollFind('treasure'), fz = rollFind('fossil'); for (const id of [tr, fz, Math.random() < 0.5 ? rollFind('treasure') : rollFind('fossil')]) { const [x, y] = spot(0.58, 0.9); items.push({ x, y, k: 'find', id, em: findOf(id)[2] }); }
   for (let n = 0; n < 4; n++) { const [x, y] = spot(0.5, 0.92); items.push({ x, y, k: 'shell', em: pick(['🐚', '🐚', '⭐']) }); }
+  if (W.leg && W.leg.ch === 2 && !W.leg.f.dive) { const [x, y] = spot(0.55, 0.88); items.push({ x, y, k: 'shard', em: '✨' }); }
+  if (W.leg && W.leg.ch === 5 && !W.leg.f.key) { const [x, y] = spot(0.62, 0.9); items.push({ x, y, k: 'lkey', em: '🗝️' }); }
   const fish = []; for (let n = 0; n < 7; n++) fish.push({ x: rand(0, w), y: rand(h * 0.18, h * 0.62), v: rand(25, 60) * (Math.random() < 0.5 ? 1 : -1), em: pick(['🐠', '🐟', '🐡', '🐠', '🦀']), s: rand(22, 34) });
   const weeds = []; for (let n = 0; n < 14; n++) weeds.push({ x: rand(0, w), h: rand(h * 0.12, h * 0.3), ph: rand(0, 6), c: pick(['#2f9a5a', '#3fb06a', '#1f7a4a']) });
   const corals = []; for (let n = 0; n < 9; n++) corals.push({ x: rand(0, w), r: rand(14, 30), c: pick(['#ff8fa8', '#ffb067', '#c98bff', '#ff6b8a']) });
   Object.assign(DV, { on: true, w, h, dpr, t: 0, dur: 22, items, fish, weeds, corals, got: [], bubbles: [], last: performance.now(), done: false });
-  W.stats.dives++; if (W.trip) W.trip.dived = true; Snd.splash(); requestAnimationFrame(diveFrame);
+  W.stats.dives++; gainXP(10); if (W.trip) W.trip.dived = true; Snd.splash(); requestAnimationFrame(diveFrame);
 }
 function diveFrame(now) {
   if (!DV.on) return; const dt = Math.min(0.05, (now - DV.last) / 1000); DV.last = now; if (!DV.done) DV.t += dt;
@@ -3430,7 +3724,9 @@ $('#dcv').addEventListener('pointerdown', (e) => {
   for (const it of DV.items) { if (it.gone || Math.hypot(it.x - x, it.y - y) > 34) continue;
     if (it.k === 'pearl' && !it.open) { toast('L’huître est fermée… attends qu’elle s’ouvre !'); Snd.no(); return; }
     it.gone = true; Snd.note(880 + DV.got.length * 60, 0.1, 0.05, 'sine');
-    if (it.k === 'pearl') { addFind('perle'); DV.got.push('🦪 Perle'); } else if (it.k === 'find') { addFind(it.id); DV.got.push(findOf(it.id)[2] + ' ' + findOf(it.id)[1]); } else { W.coin += 2; DV.got.push(it.em + ' +2 pièces'); }
+    if (it.k === 'shard') { W.leg.f.dive = 1; DV.got.push('✨ Éclat de lumière'); }
+    else if (it.k === 'lkey') { W.leg.f.key = 1; DV.got.push('🗝️ Clé de corail'); }
+    else if (it.k === 'pearl') { addFind('perle'); DV.got.push('🦪 Perle'); } else if (it.k === 'find') { addFind(it.id); DV.got.push(findOf(it.id)[2] + ' ' + findOf(it.id)[1]); } else { W.coin += 2; DV.got.push(it.em + ' +2 pièces'); }
     return; }
   for (let n = 0; n < 5; n++) DV.bubbles.push({ x: x + rand(-8, 8), y, r: rand(2, 5), v: rand(40, 80) });
 });
@@ -3559,6 +3855,7 @@ function newGoals() {
 }
 function startEvent() { const E = EVENTS[SEA]; W.ev = { day: W.day, sea: SEA, n: 0, need: E.k === 'harvest' && !has('cafe') ? 30 : E.need, claimed: false }; if (W.hour < 20) { toast(E.em + ' Événement du jour : ' + E.name + ' ! (touche 🎯)'); logE('Événement de saison : ' + E.name + '.'); } }
 function goalHit(k, amt) {
+  gainXP((XPK[k] || 0) * (amt || 1));
   if (!W || !W.dg) return; amt = amt || 1;
   for (const g of W.dg.list) { if (g.k !== k || g.claimed || g.n >= g.need) continue; g.n = Math.min(g.need, g.n + amt); if (g.n >= g.need) { toast('🎯 Objectif réussi : ' + goalTxt(g) + ' !'); Snd.win(); } }
   const ev = W.ev; if (ev && ev.day === W.day && !ev.claimed && ev.n < ev.need) { const E = EVENTS[ev.sea]; let hit = E.k === k; if (E.k === 'harvest') hit = has('cafe') ? k === 'cook' : k === 'food'; if (hit) { ev.n = Math.min(ev.need, ev.n + amt); if (ev.n >= ev.need) { toast(E.em + ' Événement réussi : ' + E.name + ' ! Va chercher ta récompense (🎯).'); Snd.win(); } } }
@@ -3577,9 +3874,9 @@ function renderGoals() {
 }
 $('#goalList').addEventListener('click', (e) => {
   const b = e.target.closest('[data-gk]'); if (!b || b.disabled) return; Snd.init(); const k = b.dataset.gk;
-  if (k === 'ev') { const ev = W.ev, E = EVENTS[ev.sea]; if (ev.claimed || ev.n < ev.need) return; ev.claimed = true; W.coin += 15; learnRecipe(E.r); W.stats.events++; W.evDone = W.evDone || []; if (!W.evDone.includes(ev.sea)) W.evDone.push(ev.sea); toast(E.em + ' ' + E.name + ' : +15 pièces et une nouvelle recette !'); Snd.win(); for (let q = 0; q < 6; q++) fw.push({ r: 1, x: C + rand(-2, 2), y: 0.6, z: C + rand(-2, 2), vx: 0, vy: rand(6, 7), vz: 0, t: -q * 0.3, life: rand(1, 1.2), col: pick(['#ff6b8a', '#ffd23f', '#7ad7ff', '#b8ff7a']) }); }
+  if (k === 'ev') { const ev = W.ev, E = EVENTS[ev.sea]; if (ev.claimed || ev.n < ev.need) return; ev.claimed = true; W.coin += 15; learnRecipe(E.r); W.stats.events++; gainXP(30); W.evDone = W.evDone || []; if (!W.evDone.includes(ev.sea)) W.evDone.push(ev.sea); toast(E.em + ' ' + E.name + ' : +15 pièces et une nouvelle recette !'); Snd.win(); for (let q = 0; q < 6; q++) fw.push({ r: 1, x: C + rand(-2, 2), y: 0.6, z: C + rand(-2, 2), vx: 0, vy: rand(6, 7), vz: 0, t: -q * 0.3, life: rand(1, 1.2), col: pick(['#ff6b8a', '#ffd23f', '#7ad7ff', '#b8ff7a']) }); }
   else if (k === 'bonus') { if (W.dg.bonus || !W.dg.list.every((g) => g.claimed)) return; W.dg.bonus = true; W.coin += 10; const ks = Object.keys(ING).sort(() => Math.random() - 0.5).slice(0, 3); for (const i of ks) W.pantry[i] = (W.pantry[i] || 0) + 2; let extra = ''; const lockedR = RECIPES.filter((r) => r[5] === 1 && !W.recipes.includes(r[0])); if (lockedR.length && Math.random() < 0.35) { const r = pick(lockedR); learnRecipe(r[0]); extra = ' et la recette ' + r[1]; } toast('🎁 Coffre du jour : +10 pièces, des ingrédients (' + ks.map((i) => ING[i][1]).join(' ') + ')' + extra + ' !'); Snd.win(); }
-  else { const g = W.dg.list[+k]; if (!g || g.claimed || g.n < g.need) return; g.claimed = true; pay(g.rw, -1); W.stats.goals++; toast('🎯 Récompense : ' + costTxt(g.rw) + ' !'); Snd.win(); }
+  else { const g = W.dg.list[+k]; if (!g || g.claimed || g.n < g.need) return; g.claimed = true; pay(g.rw, -1); W.stats.goals++; gainXP(15); toast('🎯 Récompense : ' + costTxt(g.rw) + ' !'); Snd.win(); }
   checkTrophies(); save(); renderGoals();
 });
 /* ---------- petit train ---------- */
@@ -3666,13 +3963,15 @@ function makeWish(s) {
 }
 function tapItem(x, y) {
   for (let k = W.items.length - 1; k >= 0; k--) {
-    const it = W.items[k], q = P(it.x, 0.1, it.z, pA); if (Math.hypot(q[0] - x, q[1] - (y + 4)) > Math.max(20, CAM.s * 0.35)) continue;
+    const it = W.items[k], q = P(it.x, 0.1, it.z, pA), lift = it.k === 'wisp' ? CAM.s * cosE * 0.016 * 14 : 0; if (Math.hypot(q[0] - x, q[1] - lift - (y + 4)) > Math.max(it.k === 'wisp' || it.k === 'bottle' ? 30 : 20, CAM.s * 0.35)) continue;
     if (it.k === 'snow') { toast('⛄ Quel joli bonhomme de neige !'); Snd.tap(); return true; }
     collectItem(k); return true;
   }
   return false;
 }
 function collectItem(k) {
+  if (!W.items[k]) return;
+  { const it0 = W.items[k]; if (it0 && (it0.k === 'bottle' || it0.k === 'wisp')) { W.items.splice(k, 1); Snd.win(); if (it0.k === 'bottle') legFoundBottle(); else legDone(1); return; } }
   { const it = W.items[k]; W.items.splice(k, 1); Snd.win();
     if (it.k === 'egg') { W.coin += 3; W.stats.eggs++; toast('🥚 Œuf trouvé ! +3 pièces (' + W.stats.eggs + ' en tout)'); }
     else if (it.k === 'shell') { W.coin += 2; toast('🐚 Joli coquillage ! +2 pièces'); }
@@ -3694,7 +3993,7 @@ function giveGift(v, gid) {
 function advanceProject(b) {
   const stages = PROJECTS[b.t], st = b.stage || 0; if (st >= stages.length) return;
   if (!afford(stages[st])) { toast('Il manque des ressources : ' + costTxt(stages[st]) + '.'); Snd.no(); return; }
-  pay(stages[st]); b.stage = st + 1; MESH.delete(b.id); sparkle(b.i, b.j); Snd.place();
+  pay(stages[st]); b.stage = st + 1; MESH.delete(b.id); sparkle(b.i, b.j); Snd.place(); gainXP(b.stage >= stages.length ? 80 : 25); if (b.t === 'sanct' && b.stage >= stages.length) setTimeout(() => legDone(6), 1200);
   if (b.stage >= stages.length) {
     toast('🎉 ' + TYPES[b.t].name + ' est terminée ! Tout le village fait la fête.'); logE('Grand projet terminé : ' + TYPES[b.t].name + ' !'); Snd.win(); if (b.t === 'tower') setTimeout(() => Snd.bell(), 600);
     for (const v of W.v) v.boost = (v.boost || 0) + 15;
@@ -3757,6 +4056,8 @@ function ensureIslet() {
 
 /* ================= NOUVELLE ÎLE & SAUVEGARDE ================= */
 function defaults(d) {
+  if (!d.leg) d.leg = { ch: 0, f: {} }; if (!d.leg.f) d.leg.f = {};
+  if (d.xp === undefined) { const st = d.stats || {}; d.xp = Math.round((d.b || []).length * 6 + (st.quests || 0) * 15 + (d.troph || []).length * 40 + Object.keys(d.fish || {}).length * 15 + (st.cooked || 0) * 4 + (st.trips || 0) * 12 + (st.dives || 0) * 12 + (st.goals || 0) * 15 + (d.v || []).length * 12 + (d.size || 0) * 80 + (d.day || 1) * 12 + (st.births || 0) * 20 + Object.keys(d.finds || {}).length * 8); d.rk = rankOfXP(d.xp).L; d.rkNew = (d.day || 1) >= 4 ? 1 : 0; }
   d.mail = d.mail || []; d.mailQ = d.mailQ || []; d.fauna = d.fauna || {};
   d.finds = d.finds || {}; d.museum = d.museum || []; d.garden = d.garden || []; d.visited = d.visited || {}; d.tpaint = d.tpaint || {};
   d.pantry = Object.assign({ farine: 2, oeufs: 2, legumes: 3, lait: 1, fruits: 0, miel: 0, poisson: 0 }, d.pantry || {}); d.dishes = d.dishes || {}; d.recipes = d.recipes || RECIPES.filter((r) => r[5] === 0).map((r) => r[0]); d.evDone = d.evDone || [];
@@ -4052,7 +4353,7 @@ const SVG = {
 };
 const TOOLNAME = { terrain: 'Terrain', look: 'Regarder', erase: 'Démolir', expand: 'Agrandir', fishing: 'Pêcher', bridge: 'Pont' };
 function renderPreview(cvs, t) {
-  const c = cvs.getContext('2d'), Wd = cvs.width, Hd = cvs.height, b = { id: 5 + t.length * 7, t, i: -0.5, j: -0.5, rot: 0, lv: 1, wall: '#f7e6c4', roof: '#d9604c', v: t === 'tree' ? 1 : 0 };
+  const c = cvs.getContext('2d'), Wd = cvs.width, Hd = cvs.height, b = { id: 5 + t.length * 7, t, i: -0.5, j: -0.5, rot: 0, lv: 1, stage: TYPES[t] && TYPES[t].project ? 99 : 0, wall: '#f7e6c4', roof: '#d9604c', v: t === 'tree' ? 1 : 0 };
   const sea0 = SEA; SEA = 1; const L = buildLocal(b); SEA = sea0;
   const pc = { x: 0, z: 0, th: 0.75, e: 0.6, s: 1, cx: 0, cy: 0 }, saveEnv = Object.assign({}, ENV); setEnv(11, 0); setCam(pc);
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const ground = t === 'fish' || t === 'pier' ? [[-0.5, 0, -0.5], [0.5, 0, -0.5], [0.5, 0, 0.1], [-0.5, 0, 0.1]] : [[-0.5, 0, -0.5], [0.5, 0, -0.5], [0.5, 0, 0.5], [-0.5, 0, 0.5]];
@@ -4099,6 +4400,8 @@ function toolClick(t) {
   const lr = lockReason(t);
   if (lr === 'calendrier') { toast('🎄 Se débloque dans le calendrier de l’Avent (☰ → Calendrier de l’Avent).'); return; }
   if (lr === 'marchand') { toast('Ce plan s’achète chez le marchand Bartolo. Son bateau passe tous les 3 jours.'); return; }
+  if (lr === 'légende') { toast('📜 Ce plan se débloque avec la légende de Lumen (☰ → La légende).'); return; }
+  if (lr.startsWith('rang')) { toast('⭐ ' + TYPES[t].name + ' se débloque au ' + lr + ' du village (☰ → Rang du village).'); return; }
   if (lr) { toast(TYPES[t].name + ' : il faut ' + TYPES[t].pop + ' habitants sur l’île.'); return; }
   setTool(t);
 }
@@ -4161,8 +4464,8 @@ function relLine(v) {
 let sheetKind = '';
 function trayH() { return $('#tray').getBoundingClientRect().height; }
 function placeSheet() { $('#sheet').style.bottom = (trayH() + 8) + 'px'; }
-function openSheetV(v) { hideQuick(); selV = v.id; selB = 0; sheetKind = 'v'; $('#sheet').classList.add('show'); placeSheet(); updateSheet(); }
-function openSheetB(b) { hideQuick(); selB = b.id; selV = 0; sheetKind = 'b'; $('#sheet').classList.add('show'); placeSheet(); updateSheet(true); }
+function openSheetV(v) { legTalk(v); hideQuick(); selV = v.id; selB = 0; sheetKind = 'v'; $('#sheet').classList.add('show'); placeSheet(); updateSheet(); }
+function openSheetB(b) { legObs(b); hideQuick(); selB = b.id; selV = 0; sheetKind = 'b'; $('#sheet').classList.add('show'); placeSheet(); updateSheet(true); }
 function prodText(b) {
   if (b.t === 'field') return (b.lv >= 2 ? 'Verger. ' : '') + 'Récolte en ce moment : ' + ['moyenne (printemps)', 'bonne (été)', 'excellente (automne)', 'presque rien (hiver)'][SEA] + '.';
   if (b.t === 'lumber') return treesNear(b.i, b.j, 3) + ' arbres autour : plus il y en a, plus il produit.';
@@ -4285,7 +4588,9 @@ function updateHUD(rdt) {
   $('#shopBtn').hidden = !(W.m && W.m.st === 'dock');
   { const n = W.mail.filter((m) => !m.read).length; $('#mailBadge').hidden = !n; $('#mailBadge').textContent = n; }
   { const n = goalsReady(); $('#goalBadge').hidden = !n; $('#goalBadge').textContent = n; }
-  { const a = advAvail() || (IS_APP && FR.inbox.length > 0); $('#menuBadge').hidden = !a; }
+  { const a = advAvail() || (IS_APP && FR.inbox.length > 0) || ordReady() || (W.leg && !W.leg.seen && !VISIT); $('#menuBadge').hidden = !a; }
+  { const r = rankInfo(), k = r.L + ':' + r.x; if (chipK !== k) { chipK = k; $('#rankLv').textContent = r.L; $('#rankBar').style.width = Math.round(r.x / r.need * 100) + '%'; } }
+  if (W.rkNew && !VISIT && !document.querySelector('.screen.show')) { W.rkNew = 0; const r = rankInfo(); legHourly(Math.floor(W.hour)); showLoot('⭐ Nouveau : le rang du village', 'Tout ce que tu fais rapporte de l’XP. Tu démarres au rang ' + r.L + ' · ' + titleOf(r.L) + '.', ['📋 Commandes : livre tes produits contre des pièces', '🚢 Un cargo passe tous les 3 jours', '📜 La légende de Lumen : une bouteille s’est échouée sur ta plage…', '✨ 5 décos exclusives à débloquer']); save(); }
   refreshTools(); if (sheetKind === 'v') updateSheet();
 }
 
@@ -4433,6 +4738,8 @@ window.addEventListener('keydown', (e) => {
   else if (c === 'KeyM') { if (ui) $('#mailBtn').click(); }
   else if (c === 'KeyB') { if (ui) $('#bookBtn').click(); }
   else if (c === 'KeyO') { if (ui) $('#goalBtn').click(); }
+  else if (c === 'KeyC') { if (ui) openOrders(); }
+  else if (c === 'KeyL') { if (ui) openLegend(); }
   else if (c === 'KeyH' || e.key === '?') { if (DESK) openKeys(); }
 });
 window.addEventListener('keyup', (e) => KEYS.delete(e.code));
@@ -4446,6 +4753,10 @@ function kbTip() { if (!DESK || store.get('lumen_kbtip', 0)) return; store.set('
 const onTap = (id, fn) => $(id).addEventListener('click', (e) => { e.preventDefault(); Snd.init(); Snd.tap(); fn(); });
 onTap('#rotL', () => { cam.tth -= Math.PI / 2; });
 onTap('#keysBtn', openKeys);
+onTap('#ordBtn', openOrders); onTap('#legBtn', openLegend); onTap('#rankBtn', openRank); onTap('#rankChip', openRank);
+onTap('#ordX', () => $('#orders').classList.remove('show')); onTap('#legX', () => $('#legend').classList.remove('show')); onTap('#rankX', () => $('#rank').classList.remove('show'));
+$('#ordList').addEventListener('click', (e) => { const d = e.target.closest('[data-od]'), sk = e.target.closest('[data-os]'); Snd.init(); if (d && !d.disabled) ordDeliver(d.dataset.od === 'cargo' ? 'cargo' : +d.dataset.od); else if (sk) ordSkip(+sk.dataset.os); });
+$('#legList').addEventListener('click', (e) => { const b = e.target.closest('[data-lg]'); if (!b) return; Snd.init(); Snd.tap(); if (b.dataset.lg === 'find') { const it = W.items.find((x) => x.k === 'bottle'); if (it) { $('#legend').classList.remove('show'); meFollow = false; cam.x = it.x; cam.z = it.z; cam.s = Math.max(cam.s, 64); toast('🍾 La voilà, sur la plage !'); } return; } legOpen = legOpen === +b.dataset.lg ? 0 : +b.dataset.lg; renderLegend(); });
 onTap('#keysX', () => $('#keys').classList.remove('show'));
 onTap('#rotR', () => { cam.tth += Math.PI / 2; });
 onTap('#speedBtn', () => { speed = speed === 1 ? 3 : speed === 3 ? 0 : 1; $('#speedBtn').textContent = speed ? '×' + speed : '❚❚'; });
@@ -4525,7 +4836,7 @@ onTap('#goalsX', () => $('#goals').classList.remove('show'));
 onTap('#cookBtn', () => { $('#menu').hidden = true; openCook(); });
 onTap('#tripBtn', () => { $('#menu').hidden = true; openTrips(); });
 onTap('#tripsX', () => $('#trips').classList.remove('show'));
-onTap('#lootOk', () => $('#loot').classList.remove('show'));
+onTap('#lootOk', () => { $('#loot').classList.remove('show'); setTimeout(pumpLoot, 260); });
 onTap('#collBtn', () => { $('#menu').hidden = true; openColl(); });
 onTap('#collX', () => $('#coll').classList.remove('show'));
 onTap('#albumBtn', () => { $('#menu').hidden = true; openAlbum(); });
@@ -4537,7 +4848,7 @@ onTap('#friendBtn', () => { $('#menu').hidden = true; openFriends(); });
 onTap('#frX', () => $('#friends').classList.remove('show'));
 onTap('#visitHome', endVisit);
 onTap('#visitLike', async () => { if (!VISIT) return; $('#visitLike').disabled = true; if (await frSend(VISIT.code, 'like')) { toast('❤️ Tu as aimé l’île de ' + VISIT.pseudo + ' !'); Snd.win(); } });
-onTap('#dOk', () => { DV.on = false; $('#dive').classList.remove('show'); logE('Plongée au récif : ' + DV.got.length + ' trouvaille(s).'); checkTrophies(); save(); });
+onTap('#dOk', () => { DV.on = false; $('#dive').classList.remove('show'); setTimeout(legCheck, 300); logE('Plongée au récif : ' + DV.got.length + ' trouvaille(s).'); checkTrophies(); save(); });
 onTap('#albumBack', () => { albumSel = -1; renderAlbum(); });
 onTap('#albumDel', () => { const A = albumGet(); if (albumSel >= 0) { A.splice(albumSel, 1); store.set('lumen_album', A); toast('Photo supprimée.'); } albumSel = -1; renderAlbum(); });
 onTap('#albumX', () => $('#album').classList.remove('show'));
@@ -4591,7 +4902,7 @@ function start(data) {
 if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => W);
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || null);
 window.__RP = (cv, t) => renderPreview(cv, t);
-window.__IL = { openAdvent, renderAdvent, advAvail, openFriends, renderFriends, visitFriend, endVisit, frAdd, frCode, pubProfile, get VISIT() { return VISIT; }, get FR() { return FR; }, openDive, startTrip, openTrips, tripLoot, openColl, setZen, openAlbum, albumAdd, drawAurora, isletPos, addFind, get DV() { return DV; }, applyOffline, offlineGain, cook, openCook, renderCook, giveDish, newGoals, goalHit, openGoals, startEvent, get TRAIN() { return TRAIN; }, getTrack, learnRecipe, Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE, isLand, seaPath, tripRoute, updTrip, updMerchant, portPath, getMesh };
+window.__IL = { openAdvent, renderAdvent, advAvail, openFriends, renderFriends, visitFriend, endVisit, frAdd, frCode, pubProfile, get VISIT() { return VISIT; }, get FR() { return FR; }, openDive, startTrip, openTrips, tripLoot, openColl, setZen, openAlbum, albumAdd, drawAurora, isletPos, addFind, get DV() { return DV; }, applyOffline, offlineGain, cook, openCook, renderCook, giveDish, newGoals, goalHit, openGoals, startEvent, get TRAIN() { return TRAIN; }, getTrack, learnRecipe, Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE, addBuilding, TYPES, gainXP, rankInfo, ordInit, ordDeliver, genOrder, renderOrders, openOrders, openLegend, openRank, legDone, legHourly, legCheck, collectItem, showLoot, get LOOTQ() { return LOOTQ; }, isLand, seaPath, tripRoute, updTrip, updMerchant, portPath, getMesh };
 }
 </script>
 </body>
