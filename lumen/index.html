@@ -72,7 +72,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261208111412';</script>
+window.LUMEN_V='20261208115112';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -326,6 +326,8 @@ body.visiting .hud,body.visiting .tray,body.visiting .quick,body.visiting .sheet
 .cloud.off{background:#f4efe6;color:#8a7a6a}
 .menu{pointer-events:auto;position:fixed;right:8px;top:112px;z-index:40;background:var(--cream);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:6px;display:flex;flex-direction:column;gap:5px;min-width:220px;max-height:calc(100vh - 124px);overflow-y:auto;overscroll-behavior:contain}
 .menu[hidden]{display:none}
+.menu button{position:relative}
+.mdot{position:absolute;top:50%;right:9px;transform:translateY(-50%);min-width:20px;height:20px;border-radius:10px;background:#e8473a;color:#fff;font:800 12px/20px var(--f);text-align:center;padding:0 5px;font-style:normal;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .menu button svg{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
 .menu button{border:0;background:#fff;border-radius:12px;padding:11px 13px;text-align:left;font-weight:700;font-size:15px;min-height:44px}
 .rb{position:relative}
@@ -3445,7 +3447,10 @@ function genOrder(big) {
 function ordInit() { if (!W.ord) W.ord = { list: [], done: 0, cargo: null }; while (W.ord.list.length < 3) W.ord.list.push(genOrder()); }
 const ordCan = (o) => !!o && !!o.it && o.it.every(([k, q]) => ordHave(k) >= q);
 const ordReady = () => !!W && !VISIT && !!W.ord && (W.ord.list.some(ordCan) || ordCan(W.ord.cargo));
-function openOrders() { $('#menu').hidden = true; ordInit(); renderOrders(); $('#orders').classList.add('show'); }
+function ordReadyKey() { if (!W || !W.ord) return ''; const a = W.ord.list.map((o, k) => (!o.wait && ordCan(o) ? k + ':' + o.who + ':' + o.c : '')).filter(Boolean); if (W.ord.cargo && ordCan(W.ord.cargo)) a.push('C:' + W.ord.cargo.c); return a.join('|'); }
+function ordNew() { if (!W || VISIT || !W.ord) return 0; const k = ordReadyKey(); return k && k !== W.ord.seenK ? k.split('|').length : 0; }
+const legNew = () => !!W && !VISIT && !!W.leg && W.leg.seenCh !== W.leg.ch;
+function openOrders() { $('#menu').hidden = true; ordInit(); renderOrders(); W.ord.seenK = ordReadyKey(); $('#orders').classList.add('show'); }
 function renderOrders() {
   ordInit();
   const row = (o, idx) => {
@@ -3486,7 +3491,7 @@ const LEGEND = [
   { t: 'Le gardien du récif', intro: () => 'Le récif garde un secret depuis des siècles.', obj: () => 'Plonge au Récif de Corail et trouve la clé de corail.', hint: () => 'Pars en excursion vers le Récif de Corail, puis plonge : elle brille au fond.', out: () => 'Entre deux coraux, une clé de nacre luit faiblement. Gravé dessus : « Pour rallumer le cœur de l’île. » Il est temps de rebâtir le sanctuaire.' },
   { t: 'Le sanctuaire', intro: () => 'Les plans du sanctuaire sont apparus dans l’onglet Plus. C’est un très grand chantier !', obj: () => 'Construis le Sanctuaire de Lumen et termine ses 5 étapes.', prog: () => { const b = W.b.find((x) => x.t === 'sanct'); return [['🏛️ Étapes : ' + (b ? b.stage || 0 : 0) + ' / ' + PROJECTS.sanct.length, false]]; }, hint: () => 'Onglet Plus → Sanctuaire de Lumen. Touche le chantier pour construire chaque étape.', out: () => 'Quand la dernière pierre est posée, les éclats et la clé s’élèvent au-dessus de l’autel. Une lumière douce envahit l’île : Lumen est revenue ! Elle veillera sur ton village, et chaque matin, elle te laissera un petit présent.' },
 ];
-function openLegend() { $('#menu').hidden = true; if (W.leg) W.leg.seen = 1; legOpen = 0; renderLegend(); $('#legend').classList.add('show'); }
+function openLegend() { $('#menu').hidden = true; if (W.leg) { W.leg.seen = 1; W.leg.seenCh = W.leg.ch; } legOpen = 0; renderLegend(); $('#legend').classList.add('show'); }
 function renderLegend() {
   const L = W.leg, out = [];
   if (L.ch === 0) out.push('<div class="chap cur"><b>🍾 Une bouteille à la mer</b><div class="story">Une bouteille s’est échouée quelque part sur ta plage… Trouve-la et touche-la pour l’ouvrir.</div><button class="sbuy" data-lg="find" style="margin-top:8px">🔍 Où est-elle ?</button></div>');
@@ -4722,7 +4727,8 @@ function updateHUD(rdt) {
   $('#shopBtn').hidden = !(W.m && W.m.st === 'dock');
   { const n = W.mail.filter((m) => !m.read).length; $('#mailBadge').hidden = !n; $('#mailBadge').textContent = n; }
   { const n = goalsReady(); $('#goalBadge').hidden = !n; $('#goalBadge').textContent = n; }
-  { const a = advAvail() || (IS_APP && FR.inbox.length > 0) || ordReady() || (W.leg && !W.leg.seen && !VISIT); $('#menuBadge').hidden = !a; }
+  { const ad = advAvail(), fr = IS_APP && !VISIT ? FR.inbox.length : 0, on = ordNew(), lg = legNew(), dot = (id, v) => { const b = $(id); if (!b) return; let d = b.querySelector('.mdot'); if (!d) { d = document.createElement('i'); d.className = 'mdot'; b.appendChild(d); } const t = v === true ? '!' : v ? String(v) : ''; if (d.textContent !== t) d.textContent = t; d.hidden = !v; };
+    dot('#advBtn', ad); dot('#friendBtn', fr); dot('#ordBtn', on); dot('#legBtn', lg); $('#menuBadge').hidden = !(ad || fr || on || lg); }
   { const r = rankInfo(), k = r.L + ':' + r.x; if (chipK !== k) { chipK = k; $('#rankLv').textContent = r.L; $('#rankBar').style.width = Math.round(r.x / r.need * 100) + '%'; } }
   if (W.rkNew && !VISIT && !document.querySelector('.screen.show')) { W.rkNew = 0; const r = rankInfo(); legHourly(Math.floor(W.hour)); showLoot('⭐ Nouveau : le rang du village', 'Tout ce que tu fais rapporte de l’XP. Tu démarres au rang ' + r.L + ' · ' + titleOf(r.L) + '.', ['📋 Commandes : livre tes produits contre des pièces', '🚢 Un cargo passe tous les 3 jours', '📜 La légende de Lumen : une bouteille s’est échouée sur ta plage…', '✨ 5 décos exclusives à débloquer']); save(); }
   refreshTools(); if (sheetKind === 'v') updateSheet();
