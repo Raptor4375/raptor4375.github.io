@@ -72,7 +72,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261210004015';</script>
+window.LUMEN_V='20261210200621';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -4728,8 +4728,8 @@ function save() {
   if (VISIT) return true;
   W.seen = Date.now(); W.paths = Array.from(PATHS); W.streams = Array.from(STREAMS);
   const ok = store.set(slotKey(curId), W), e = metaOf(curId);
-  if (e) { e.day = W.day; e.pop = W.v.length; e.name = W.name || e.name; e.saved = Date.now(); }
-  META.cur = curId; saveMeta(); if (ok) Cloud.dirty(curId);
+  if (e) { e.day = W.day; e.pop = W.v.length; e.name = W.name || e.name; e.saved = Date.now(); if (actT > (e.act || 0)) e.act = actT; }
+  META.cur = curId; saveMeta(); if (ok && (!e || e.base == null || (e.act || 0) > (e.pAct || 0))) Cloud.dirty(curId);
   if (!ok && !warnedFull) { warnedFull = true; toast('⚠️ Mémoire pleine : supprime une île ou exporte-la pour libérer de la place.'); }
   return ok;
 }
@@ -4755,7 +4755,7 @@ async function applyXfer(code) {
     if (!data || typeof data.seed !== 'number' || !Array.isArray(data.b) || !it.id) continue;
     const le = metaOf(it.id); if (le && (le.saved || 0) > (it.saved || 0)) continue;
     if (!store.set(slotKey(it.id), data)) continue;
-    const ent = { id: it.id, name: it.name || data.name || 'Mon île', day: it.day || data.day || 1, pop: it.pop || 0, saved: it.saved || Date.now() };
+    const ent = { id: it.id, name: it.name || data.name || 'Mon île', day: it.day || data.day || 1, pop: it.pop || 0, saved: it.saved || Date.now(), base: null };
     if (le) Object.assign(le, ent); else META.list.push(ent);
     META.del = (META.del || []).filter((x) => x !== it.id); if (it.id === curId) touchedCur = true; Cloud.dirty(it.id); n++;
   }
@@ -4805,8 +4805,10 @@ $('#acct').addEventListener('click', async (e) => {
   renderAcct(); renderIsles(); Cloud.status();
 });
 /* ---------- sauvegarde en ligne (liée au compte Claude, pour jouer sur plusieurs appareils) ---------- */
+let actT = 0; // dernier geste du joueur (toucher, clic, clavier) : seule une vraie partie compte pour la synchro
+for (const ev of ['pointerdown', 'keydown', 'wheel']) addEventListener(ev, () => { actT = Date.now(); }, { capture: true, passive: true });
 const Cloud = (() => {
-  let db = null, uid = null, ready = false, busy = false, again = false, lastPush = 0, lastOk = 0, state = 'wait', timer = 0;
+  let db = null, uid = null, ready = false, busy = false, again = false, lastPush = 0, lastOk = 0, state = 'wait', timer = 0, pulling = false, lastMetaT = 0, actSnap = {};
   const dirtySet = new Set(), gone = new Set(), boot = {}; let bootMax = 0;
   const base = () => 'data/users/' + uid;
   const metaRef = () => db.doc(base() + '/meta');
@@ -4825,7 +4827,7 @@ const Cloud = (() => {
       : state === 'err' ? '☁️ Sauvegarde en ligne momentanément indisponible. Tes îles restent sauvegardées sur cet appareil.'
       : IS_APP ? '☁️ Sauvegarde en ligne indisponible (pas de connexion ?). Tes îles restent sauvegardées sur cet appareil.' : '☁️ Sauvegarde en ligne indisponible ici : tes îles sont sauvegardées seulement sur cet appareil.';
   }
-  function snapshotBoot() { for (const e of META.list) { boot[e.id] = e.saved || 0; bootMax = Math.max(bootMax, e.saved || 0); } }
+  function snapshotBoot() { for (const e of META.list) { boot[e.id] = e.saved || 0; bootMax = Math.max(bootMax, e.saved || 0); actSnap[e.id] = e.act || 0; } }
   async function init() {
     snapshotBoot();
     try {
@@ -4836,18 +4838,26 @@ const Cloud = (() => {
       db = d; uid = id; db.doc(base() + '/meta');
     } catch (e) { state = 'off'; status(); return; }
     try { await pull(true); state = 'on'; } catch (e) { console.warn('cloud pull', e); state = e && (e.code === 'not_granted' || e.code === 'capability_disabled' || e.code === 'invalid_argument') ? 'off' : 'err'; }
-    ready = true; status(); flush();
+    actSnap = {}; ready = true; status(); flush();
   }
-  async function pull(atBoot) {
-    const ms = await retry(() => metaRef().get()), cm = ms.exists ? ms.data() : null;
+  async function pull(atBoot, cmIn) {
+    const cm = cmIn || await retry(() => metaRef().get()).then((ms) => (ms.exists ? ms.data() : null));
     if (!cm || !Array.isArray(cm.list)) { for (const e of META.list) dirtySet.add(e.id); return; }
     const del = new Set([...(cm.del || []), ...(META.del || [])]); META.del = [...del].slice(-200);
     { const dF = new Set([...(cm.delF || []), ...(META.delF || [])]); const fm = new Map(); for (const f of [...(cm.friends || []), ...(META.friends || [])]) if (f && f.code && !dF.has(f.code)) fm.set(f.code, Object.assign(fm.get(f.code) || {}, f)); META.friends = [...fm.values()]; META.delF = [...dF].slice(-100); if (cm.code && !META.code) META.code = cm.code; if (cm.pseudo && !META.pseudo) META.pseudo = cm.pseudo; }
     const inCloud = new Map(cm.list.map((e) => [e.id, e])), got = [];
     for (const ce of cm.list) {
       if (del.has(ce.id) || !ce.id) continue;
-      const le = metaOf(ce.id), lt = le ? (atBoot ? (boot[ce.id] || 0) : (le.saved || 0)) : -1;
-      if (le && !(ce.saved > lt + 1500)) continue;
+      const le = metaOf(ce.id);
+      if (le) {
+        if (le.base != null) {
+          // en ligne = ce qu'on a déjà ? rien à faire. Sinon un autre appareil a joué :
+          // on prend sa version, sauf si on a joué ici depuis la dernière synchro ET plus récemment que lui.
+          if (Math.abs((ce.saved || 0) - le.base) < 1) continue;
+          const lAct = actSnap[ce.id] !== undefined ? actSnap[ce.id] : (le.act || 0), lCh = lAct > (le.pAct || 0), cAct = ce.act || ce.saved || 0;
+          if (lCh && lAct > cAct) continue;
+        } else { const lt = atBoot ? (boot[ce.id] || 0) : (le.saved || 0); if (!(ce.saved > lt + 1500)) continue; }
+      }
       const snap = await retry(() => isleRef(ce.id).get()); if (!snap.exists) continue;
       const body = snap.data(); let data = null; try { data = await unpack(body); } catch (e) { data = null; }
       if (data && typeof data.seed === 'number' && Array.isArray(data.b)) got.push([ce, data, body.thumb || '']);
@@ -4857,11 +4867,16 @@ const Cloud = (() => {
     for (const id of del) if (metaOf(id)) { store.del(slotKey(id)); META.list = META.list.filter((e) => e.id !== id); if (id === curId) reloadCur = true; }
     for (const [ce, data, thumb] of got) {
       if (!store.set(slotKey(ce.id), data)) continue;
-      const le = metaOf(ce.id), ent = { id: ce.id, name: ce.name || data.name || 'Mon île', day: ce.day || data.day, pop: ce.pop || 0, saved: ce.saved || Date.now(), thumb: thumb || (le && le.thumb) || '' };
+      const le = metaOf(ce.id), sv = ce.saved || Date.now(), ca = ce.act || sv, ent = { id: ce.id, name: ce.name || data.name || 'Mon île', day: ce.day || data.day, pop: ce.pop || 0, saved: sv, base: sv, act: ca, pAct: ca, thumb: thumb || (le && le.thumb) || '' };
       if (le) Object.assign(le, ent); else META.list.push(ent);
       boot[ce.id] = ent.saved; gotNames.push(ent.name); if (ce.id === curId) reloadCur = true;
     }
-    for (const e of META.list) { const ce = inCloud.get(e.id); if (!ce || (e.saved || 0) > (ce.saved || 0) + 1500) dirtySet.add(e.id); }
+    for (const e of META.list) {
+      const ce = inCloud.get(e.id);
+      if (!ce) { e.base = null; dirtySet.add(e.id); continue; }
+      if ((e.act || 0) > (e.pAct || 0)) { dirtySet.add(e.id); continue; }
+      if (e.base == null) { if ((e.saved || 0) > (ce.saved || 0) + 1500) dirtySet.add(e.id); else { e.base = ce.saved || 0; e.pAct = e.act || 0; } }
+    }
     let target = curId;
     if (atBoot && cm.cur && cm.t > bootMax && metaOf(cm.cur)) target = cm.cur;
     if (!metaOf(target)) target = META.list.length ? META.list[0].id : null;
@@ -4875,24 +4890,40 @@ const Cloud = (() => {
     const sb = document.getElementById('startIsles'); if (sb) sb.hidden = !META.list.length;
     if ($('#start').classList.contains('show') && curId && W) { const cb = $('#contBtn'); cb.hidden = false; cb.textContent = 'Continuer : ' + (W.name || 'mon île'); $('#newBtn').classList.add('alt'); }
     if ($('#isles').classList.contains('show')) renderIsles();
-    lastOk = Date.now();
+    lastOk = Date.now(); lastMetaT = cm.t || lastMetaT;
+  }
+  // regarde si un autre appareil a joué entre-temps (au retour dans l'appli et régulièrement)
+  async function check(force) {
+    if (!ready || !db || state === 'off' || pulling || busy) return;
+    if (!force && document.hidden) return;
+    pulling = true; actSnap = {}; for (const e of META.list) actSnap[e.id] = e.act || 0;
+    try {
+      const ms = await retry(() => metaRef().get()), cm = ms.exists ? ms.data() : null;
+      if (cm && cm.t && cm.t !== lastMetaT) await pull(false, cm); else lastOk = Date.now();
+      state = 'on';
+    } catch (e) { console.warn('cloud check', e); }
+    pulling = false; actSnap = {}; status(); if (dirtySet.size) flush();
   }
   async function flush(force) {
     if (!ready || state === 'off' || !db) return;
     if (busy) { again = true; return; }
+    if (pulling) { clearTimeout(timer); timer = setTimeout(() => flush(force), 1500); return; }
     if (!force && Date.now() - lastPush < 40000) { clearTimeout(timer); timer = setTimeout(() => flush(), 40000 - (Date.now() - lastPush) + 50); return; }
     if (!dirtySet.size && !gone.size && !force) return;
     busy = true; lastPush = Date.now();
     try {
       for (const id of [...dirtySet]) {
         const e = metaOf(id); dirtySet.delete(id); if (!e) continue;
+        if (e.base != null && !((e.act || 0) > (e.pAct || 0))) continue; // rien de neuf joué ici : on n'écrase pas la version en ligne
         let raw = null; try { raw = localStorage.getItem(slotKey(id)); } catch (er) {} if (!raw) continue;
-        const body = Object.assign({ name: e.name || '', day: e.day || 1, pop: e.pop || 0, saved: e.saved || Date.now(), thumb: (e.thumb && e.thumb.length < 60000) ? e.thumb : '' }, await pack(raw));
+        const sv = e.saved || Date.now(), a = e.act || 0;
+        const body = Object.assign({ name: e.name || '', day: e.day || 1, pop: e.pop || 0, saved: sv, act: a, thumb: (e.thumb && e.thumb.length < 60000) ? e.thumb : '' }, await pack(raw));
         await retry(() => isleRef(id).set(body));
+        e.base = sv; e.pAct = a;
       }
       for (const id of [...gone]) { gone.delete(id); try { await retry(() => isleRef(id).delete()); } catch (er) {} }
-      const cmeta = { friends: (META.friends || []).map((f) => ({ code: f.code, pseudo: f.pseudo || '' })), delF: (META.delF || []).slice(-100), code: META.code || '', pseudo: META.pseudo || '', cur: META.cur || curId || '', list: META.list.map((e) => ({ id: e.id, name: e.name || '', day: e.day || 1, pop: e.pop || 0, saved: e.saved || 0 })), del: (META.del || []).slice(-200), t: Date.now() };
-      await retry(() => metaRef().set(cmeta));
+      const cmeta = { friends: (META.friends || []).map((f) => ({ code: f.code, pseudo: f.pseudo || '' })), delF: (META.delF || []).slice(-100), code: META.code || '', pseudo: META.pseudo || '', cur: META.cur || curId || '', list: META.list.map((e) => ({ id: e.id, name: e.name || '', day: e.day || 1, pop: e.pop || 0, saved: e.base != null ? e.base : (e.saved || 0), act: e.base != null ? (e.pAct || 0) : (e.act || 0) })), del: (META.del || []).slice(-200), t: Date.now() };
+      await retry(() => metaRef().set(cmeta)); lastMetaT = cmeta.t; saveMeta();
       lastOk = Date.now(); if (state !== 'on') { state = 'on'; } status();
     } catch (e) {
       console.warn('cloud push', e); if (e && e.code === 'quota_exceeded') toast('☁️ Sauvegarde en ligne pleine : supprime une vieille île.');
@@ -4902,7 +4933,7 @@ const Cloud = (() => {
     if (again) { again = false; setTimeout(() => flush(), 1000); }
   }
   return {
-    init, status, flush,
+    init, status, flush, check,
     async restart() { ready = false; db = null; uid = null; state = 'wait'; status(); await init(); renderAcct(); pubProfile(true); },
     dirty(id) { if (!id) return; dirtySet.add(id); if (ready) flush(); },
     removed(id) { dirtySet.delete(id); gone.add(id); if (ready) flush(true); },
@@ -5487,7 +5518,8 @@ $('#photoBar').addEventListener('click', (e) => {
 });
 onTap('#newBtn', () => { if (!META.list.length) { createIsland(ISLE_NAMES[0]); $('#start').classList.remove('show'); toast('Bienvenue sur ton île ! Lina et Tom viennent d’arriver.'); kbTip(); } else { openIsles(); openIform('new'); } });
 onTap('#contBtn', () => { setTool('look'); $('#start').classList.remove('show'); kbTip(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { saveThumb(); save(); Cloud.flush(true); pubProfile(true); } else if (W && curId) { applyOffline(); if ($('#away').classList.contains('show')) save(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { saveThumb(); save(); Cloud.flush(true); pubProfile(true); } else { if (W && curId) { applyOffline(); if ($('#away').classList.contains('show')) save(); } Cloud.check(true); } });
+addEventListener('online', () => Cloud.check(true)); addEventListener('focus', () => Cloud.check(false)); setInterval(() => Cloud.check(false), 30000);
 window.addEventListener('pagehide', () => { if (W && curId) { save(); Cloud.flush(true); } });
 
 /* ================= BOUCLE ================= */
@@ -5531,7 +5563,7 @@ if (window.LUMEN_V && /^https?:/.test(location.protocol)) {
   let updOk = 0; const updChk = () => { if (updOk || !navigator.onLine) return; fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => { if (!j || !j.v || j.v === window.LUMEN_V || updOk) return; updOk = 1; const bt = document.createElement('button'); bt.id = 'updBtn'; bt.textContent = '✨ Mise à jour dispo · touche ici'; bt.style.cssText = 'pointer-events:auto;border:0;border-radius:999px;padding:8px 16px;font:800 14px var(--f);color:#fff;background:linear-gradient(#ff9a5c,#f06e45);box-shadow:0 4px 16px rgba(0,0,0,.28);max-width:90vw;order:-1'; bt.onclick = () => { try { save(); } catch (e) { } bt.textContent = '⏳ Mise à jour…'; setTimeout(() => location.reload(), 150); }; ($('.toasts') || document.body).prepend(bt); }).catch(() => { }); };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) updChk(); }); setTimeout(updChk, 6000); setInterval(updChk, 15 * 60 * 1000);
 }
-window.__IL = { terrain: () => ({ land, tileCol, coast, paths: PATHS.size ? pathGeom() : null, streams: STREAMS.size ? streamGeom() : null }), openAdvent, renderAdvent, advAvail, openFriends, renderFriends, visitFriend, endVisit, frAdd, frCode, pubProfile, get VISIT() { return VISIT; }, get FR() { return FR; }, openDive, startTrip, openTrips, tripLoot, openColl, setZen, openAlbum, albumAdd, drawAurora, isletPos, addFind, get DV() { return DV; }, applyOffline, offlineGain, cook, openCook, renderCook, giveDish, newGoals, goalHit, openGoals, startEvent, get TRAIN() { return TRAIN; }, getTrack, learnRecipe, Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE, spawnFlock: () => { flock = null; for (let k = 0; k < 4000 && !flock; k++) updFlock(0.5); if (flock) flock.t = flock.life * 0.45; }, addBuilding, TYPES, gainXP, rankInfo, ordInit, ordDeliver, genOrder, renderOrders, openOrders, openLegend, openRank, legDone, legHourly, legCheck, collectItem, showLoot, get LOOTQ() { return LOOTQ; }, isLand, seaPath, tripRoute, updTrip, updMerchant, portPath, getMesh };
+window.__IL = { cloud: () => Cloud, meta: () => META, terrain: () => ({ land, tileCol, coast, paths: PATHS.size ? pathGeom() : null, streams: STREAMS.size ? streamGeom() : null }), openAdvent, renderAdvent, advAvail, openFriends, renderFriends, visitFriend, endVisit, frAdd, frCode, pubProfile, get VISIT() { return VISIT; }, get FR() { return FR; }, openDive, startTrip, openTrips, tripLoot, openColl, setZen, openAlbum, albumAdd, drawAurora, isletPos, addFind, get DV() { return DV; }, applyOffline, offlineGain, cook, openCook, renderCook, giveDish, newGoals, goalHit, openGoals, startEvent, get TRAIN() { return TRAIN; }, getTrack, learnRecipe, Cloud, makeXfer, applyXfer, openXfer, get wild() { return wild; }, spawnWild, observeWild, deliverMail, queueLetter, writeLetter, openMail, walkTap: (x, y) => { setCam(cam); const [wx, wz] = unproject(x, y); walkTap(x, y, Math.floor(wx), Math.floor(wz), wx, wz); }, get META() { return META; }, get curId() { return curId; }, playIsland, createIsland, deleteIsland, openIsles, openSheetV: (v) => openSheetV(v), addStream, giveGift, advanceProject, spawnItems, gardenContest, makeWish, get shoot() { return shoot; }, addPath, removePath, hasPath, get PATHS() { return PATHS; }, get W() { return W; }, cam, tap, setTool, setCat, place, hourly, update, render, newWorld, unproject, setCam, VIL, B, spawnMerchant, spawnVisitor, expand, buildBridge, adopt, moveB, rotateB, upgradeB, openShop, openBook, openSheetB, setSeason, catchFish, checkQuests, maybeQuest, setPhoto, get SEA() { return SEA; }, get rod() { return rod; }, set rod(r) { rod = r; }, ISLE: () => ISLE, spawnFlock: () => { flock = null; for (let k = 0; k < 4000 && !flock; k++) updFlock(0.5); if (flock) flock.t = flock.life * 0.45; }, addBuilding, TYPES, gainXP, rankInfo, ordInit, ordDeliver, genOrder, renderOrders, openOrders, openLegend, openRank, legDone, legHourly, legCheck, collectItem, showLoot, get LOOTQ() { return LOOTQ; }, isLand, seaPath, tripRoute, updTrip, updMerchant, portPath, getMesh };
 }
 </script>
 </body>
