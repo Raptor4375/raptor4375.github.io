@@ -72,7 +72,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261210200621';</script>
+window.LUMEN_V='20261210211023';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -4797,8 +4797,8 @@ const AUTH_ERR = { 'auth/popup-closed-by-user': 'Connexion annulée.', 'auth/can
 $('#acct').addEventListener('click', async (e) => {
   const b = e.target.closest('[data-ac]'); if (!b || !window.LUMENF) return; Snd.init(); const F = window.LUMENF;
   try {
-    if (b.dataset.ac === 'google') { b.disabled = true; const r = await F.google(); toast(r.created ? '🎉 Compte Google relié ! Tes îles te suivront partout.' : '👋 Connecté avec Google ! Je récupère tes îles…'); await Cloud.restart(); }
-    else if (b.dataset.ac === 'in') { const mail = $('#acMail').value.trim(), pw = $('#acPw').value; if (!mail || !pw) { toast('Écris ton e-mail et un mot de passe.'); return; } b.disabled = true; b.textContent = 'Connexion…'; const r = await F.login(mail, pw); toast(r.created ? '🎉 Compte créé ! Tes îles sont maintenant liées à ' + mail : '👋 Connecté ! Je récupère tes îles…'); await Cloud.restart(); }
+    if (b.dataset.ac === 'google') { b.disabled = true; const r = await F.google(); toast(r.created ? '🎉 Compte Google relié ! Tes îles te suivront partout.' : '👋 Connecté avec Google ! Je récupère tes îles…'); await Cloud.restart(true); }
+    else if (b.dataset.ac === 'in') { const mail = $('#acMail').value.trim(), pw = $('#acPw').value; if (!mail || !pw) { toast('Écris ton e-mail et un mot de passe.'); return; } b.disabled = true; b.textContent = 'Connexion…'; const r = await F.login(mail, pw); toast(r.created ? '🎉 Compte créé ! Tes îles sont maintenant liées à ' + mail : '👋 Connecté ! Je récupère tes îles…'); await Cloud.restart(true); }
     else if (b.dataset.ac === 'out') { await F.logout(); toast('Déconnecté. Tes îles restent sur cet appareil.'); await Cloud.restart(); }
     else if (b.dataset.ac === 'reset') { const mail = ($('#acMail') && $('#acMail').value.trim()) || ''; if (!mail) { toast('Écris d’abord ton e-mail au-dessus.'); return; } await F.reset(mail); toast('📧 E-mail envoyé à ' + mail + ' pour changer ton mot de passe.'); }
   } catch (er) { Snd.no(); toast(AUTH_ERR[er && er.code] || (er && er.code ? 'Oups : ' + er.code + '. Réessaie.' : 'Connexion impossible : vérifie ton internet et réessaie.')); }
@@ -4828,7 +4828,7 @@ const Cloud = (() => {
       : IS_APP ? '☁️ Sauvegarde en ligne indisponible (pas de connexion ?). Tes îles restent sauvegardées sur cet appareil.' : '☁️ Sauvegarde en ligne indisponible ici : tes îles sont sauvegardées seulement sur cet appareil.';
   }
   function snapshotBoot() { for (const e of META.list) { boot[e.id] = e.saved || 0; bootMax = Math.max(bootMax, e.saved || 0); actSnap[e.id] = e.act || 0; } }
-  async function init() {
+  async function init(login) {
     snapshotBoot();
     try {
       if (!(window.claude && window.claude.use)) { state = 'off'; status(); return; }
@@ -4837,19 +4837,21 @@ const Cloud = (() => {
       const id = await u.id(); if (!id) { state = 'off'; status(); return; }
       db = d; uid = id; db.doc(base() + '/meta');
     } catch (e) { state = 'off'; status(); return; }
-    try { await pull(true); state = 'on'; } catch (e) { console.warn('cloud pull', e); state = e && (e.code === 'not_granted' || e.code === 'capability_disabled' || e.code === 'invalid_argument') ? 'off' : 'err'; }
+    try { await pull(true, null, login); state = 'on'; } catch (e) { console.warn('cloud pull', e); state = e && (e.code === 'not_granted' || e.code === 'capability_disabled' || e.code === 'invalid_argument') ? 'off' : 'err'; }
     actSnap = {}; ready = true; status(); flush();
   }
-  async function pull(atBoot, cmIn) {
+  async function pull(atBoot, cmIn, login) {
     const cm = cmIn || await retry(() => metaRef().get()).then((ms) => (ms.exists ? ms.data() : null));
     if (!cm || !Array.isArray(cm.list)) { for (const e of META.list) dirtySet.add(e.id); return; }
     const del = new Set([...(cm.del || []), ...(META.del || [])]); META.del = [...del].slice(-200);
     { const dF = new Set([...(cm.delF || []), ...(META.delF || [])]); const fm = new Map(); for (const f of [...(cm.friends || []), ...(META.friends || [])]) if (f && f.code && !dF.has(f.code)) fm.set(f.code, Object.assign(fm.get(f.code) || {}, f)); META.friends = [...fm.values()]; META.delF = [...dF].slice(-100); if (cm.code && !META.code) META.code = cm.code; if (cm.pseudo && !META.pseudo) META.pseudo = cm.pseudo; }
-    const inCloud = new Map(cm.list.map((e) => [e.id, e])), got = [];
+    const inCloud = new Map(cm.list.map((e) => [e.id, e])), got = [], keep = new Set();
+    if (login) for (const e of META.list) e.base = null;
     for (const ce of cm.list) {
       if (del.has(ce.id) || !ce.id) continue;
       const le = metaOf(ce.id);
-      if (le) {
+      if (le && login) { if ((le.day || 0) > (ce.day || 0)) { keep.add(ce.id); continue; } } // connexion : on garde la partie la plus avancée
+      else if (le) {
         if (le.base != null) {
           // en ligne = ce qu'on a déjà ? rien à faire. Sinon un autre appareil a joué :
           // on prend sa version, sauf si on a joué ici depuis la dernière synchro ET plus récemment que lui.
@@ -4873,18 +4875,29 @@ const Cloud = (() => {
     }
     for (const e of META.list) {
       const ce = inCloud.get(e.id);
-      if (!ce) { e.base = null; dirtySet.add(e.id); continue; }
+      if (!ce || keep.has(e.id)) { e.base = null; dirtySet.add(e.id); continue; }
       if ((e.act || 0) > (e.pAct || 0)) { dirtySet.add(e.id); continue; }
       if (e.base == null) { if ((e.saved || 0) > (ce.saved || 0) + 1500) dirtySet.add(e.id); else { e.base = ce.saved || 0; e.pAct = e.act || 0; } }
     }
     let target = curId;
-    if (atBoot && cm.cur && cm.t > bootMax && metaOf(cm.cur)) target = cm.cur;
+    if (login && curId && !inCloud.has(curId)) {
+      // on vient de se connecter et l'île affichée n'est pas sur ce compte : on ouvre celle du compte
+      let best = cm.cur && metaOf(cm.cur) && inCloud.has(cm.cur) ? cm.cur : null;
+      if (!best) { let bt = -1; for (const ce of cm.list) if (metaOf(ce.id) && (ce.act || ce.saved || 0) > bt) { bt = ce.act || ce.saved || 0; best = ce.id; } }
+      if (best) target = best;
+    } else if (atBoot && cm.cur && cm.cur !== curId && metaOf(cm.cur)) {
+      // au lancement : on reprend l'île jouée le plus récemment, ici ou sur un autre appareil
+      const ce = inCloud.get(cm.cur), cA = ce ? (ce.act || ce.saved || 0) : 0; let lA = 0;
+      for (const e of META.list) if (e.id !== cm.cur) lA = Math.max(lA, actSnap[e.id] !== undefined ? actSnap[e.id] : (e.act || 0), e.act ? 0 : (boot[e.id] || 0));
+      if (cA > lA) target = cm.cur;
+    }
     if (!metaOf(target)) target = META.list.length ? META.list[0].id : null;
     saveMeta();
     if (target && (target !== curId || reloadCur)) {
       if (target !== curId && !reloadCur && W && curId) save();
       const d0 = store.get(slotKey(target), null);
-      if (d0 && load(d0)) { curId = target; META.cur = target; applyOffline(); if (!W.name) W.name = (metaOf(target) || {}).name || 'Mon île'; resetRuntime(); saveMeta(); refreshTools(); toast('☁️ Progression récupérée : ' + (W.name || 'ton île') + ' (jour ' + W.day + ')'); }
+      const was = curId;
+      if (d0 && load(d0)) { curId = target; META.cur = target; applyOffline(); if (!W.name) W.name = (metaOf(target) || {}).name || 'Mon île'; resetRuntime(); saveMeta(); refreshTools(); toast('☁️ Progression récupérée : ' + (W.name || 'ton île') + ' (jour ' + W.day + ')'); if (was && was !== target && metaOf(was)) setTimeout(() => toast('Ton autre île est toujours là, dans ☰ → Mes îles.'), 2600); }
     } else if (gotNames.length) toast('☁️ ' + (gotNames.length > 1 ? gotNames.length + ' îles récupérées' : 'Île récupérée : ' + gotNames[0]) + ' (voir Mes îles)');
     if (!curId && META.list.length) { const d0 = store.get(slotKey(META.list[0].id), null); if (d0 && load(d0)) { curId = META.list[0].id; resetRuntime(); } }
     const sb = document.getElementById('startIsles'); if (sb) sb.hidden = !META.list.length;
@@ -4934,7 +4947,7 @@ const Cloud = (() => {
   }
   return {
     init, status, flush, check,
-    async restart() { ready = false; db = null; uid = null; state = 'wait'; status(); await init(); renderAcct(); pubProfile(true); },
+    async restart(login) { ready = false; db = null; uid = null; state = 'wait'; status(); await init(login); renderAcct(); pubProfile(true); },
     dirty(id) { if (!id) return; dirtySet.add(id); if (ready) flush(); },
     removed(id) { dirtySet.delete(id); gone.add(id); if (ready) flush(true); },
     async syncNow() { if (!ready || !db) { status(); return false; } try { await pull(false); state = 'on'; } catch (e) { state = 'err'; } if (W && curId) dirtySet.add(curId); await flush(true); status(); return state === 'on'; },
