@@ -72,7 +72,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261210211023';</script>
+window.LUMEN_V='20261210212320';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -216,6 +216,8 @@ button{font-family:var(--f);cursor:pointer;color:var(--ink)}
 .irow .t b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .irow .t span{display:block;font-size:13px;color:#7a6f80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iacts button.play{padding:0 11px}
+.irow .t button.bak{display:inline-block;margin-top:4px;font-size:12px;padding:3px 9px;border-radius:9px;border:0;background:#fdf0d8;color:#8a5a1c;font-weight:700}
+.irow .t button.bak.warn{background:#ffd9cf;color:#a33}
 .iacts{display:flex;gap:5px;flex:none}
 .iacts button{border:0;border-radius:10px;background:#f0e4d0;font-weight:700;min-width:40px;min-height:40px;padding:0 9px;font-size:14px}
 .iacts .play{background:var(--acc);color:#fff}
@@ -4723,6 +4725,30 @@ function loadMeta() {
 }
 const metaOf = (id) => META.list.find((e) => e.id === id);
 function saveMeta() { store.set('lumen_islands', META); }
+// filet de sécurité : avant qu'une île soit remplacée par une autre version, on garde l'ancienne (la plus avancée des 7 derniers jours)
+const bakKey = (id) => 'lumen_bak_' + id;
+function backupIsle(id, force) {
+  try {
+    const raw = localStorage.getItem(slotKey(id)); if (!raw) return;
+    const d = JSON.parse(raw), ob = (META.bak || {})[id];
+    if (!force && ob && (ob.day || 0) > (d.day || 1) && Date.now() - (ob.t || 0) < 7 * 864e5) return;
+    localStorage.setItem(bakKey(id), raw);
+    META.bak = Object.assign({}, META.bak, { [id]: { day: d.day || 1, pop: (d.v || []).length, t: Date.now() } }); saveMeta();
+  } catch (err) {}
+}
+function restoreBak(id) {
+  const ob = (META.bak || {})[id]; let raw = null; try { raw = localStorage.getItem(bakKey(id)); } catch (err) {}
+  let d = null; try { d = raw && JSON.parse(raw); } catch (err) {} if (!ob || !d || !Array.isArray(d.b)) return false;
+  if (id === curId && W) { saveThumb(); save(); }
+  let cur = null; try { cur = localStorage.getItem(slotKey(id)); } catch (err) {}
+  try { localStorage.setItem(slotKey(id), raw); } catch (err) { return false; }
+  try { if (cur) { const cd = JSON.parse(cur); localStorage.setItem(bakKey(id), cur); META.bak[id] = { day: cd.day || 1, pop: (cd.v || []).length, t: Date.now() }; } } catch (err) {}
+  const e = metaOf(id), now = Date.now(); actT = now;
+  if (e) { e.day = d.day || 1; e.pop = (d.v || []).length; e.saved = now; e.act = now; }
+  saveMeta();
+  if (id === curId) { const d0 = store.get(slotKey(id), null); if (d0 && load(d0)) { applyOffline(); resetRuntime(); refreshTools(); } }
+  Cloud.dirty(id); return true;
+}
 function save() {
   if (!W || !curId) return true;
   if (VISIT) return true;
@@ -4754,6 +4780,7 @@ async function applyXfer(code) {
     let data = null; try { data = JSON.parse(it.d); } catch (e) { continue; }
     if (!data || typeof data.seed !== 'number' || !Array.isArray(data.b) || !it.id) continue;
     const le = metaOf(it.id); if (le && (le.saved || 0) > (it.saved || 0)) continue;
+    if (le) backupIsle(it.id);
     if (!store.set(slotKey(it.id), data)) continue;
     const ent = { id: it.id, name: it.name || data.name || 'Mon île', day: it.day || data.day || 1, pop: it.pop || 0, saved: it.saved || Date.now(), base: null };
     if (le) Object.assign(le, ent); else META.list.push(ent);
@@ -4866,8 +4893,9 @@ const Cloud = (() => {
     }
     // tout s'applique d'un coup (rien ne peut s'intercaler entre deux étapes)
     let reloadCur = false, gotNames = [];
-    for (const id of del) if (metaOf(id)) { store.del(slotKey(id)); META.list = META.list.filter((e) => e.id !== id); if (id === curId) reloadCur = true; }
+    for (const id of del) if (metaOf(id)) { backupIsle(id); store.del(slotKey(id)); META.list = META.list.filter((e) => e.id !== id); if (id === curId) reloadCur = true; }
     for (const [ce, data, thumb] of got) {
+      if (metaOf(ce.id)) backupIsle(ce.id);
       if (!store.set(slotKey(ce.id), data)) continue;
       const le = metaOf(ce.id), sv = ce.saved || Date.now(), ca = ce.act || sv, ent = { id: ce.id, name: ce.name || data.name || 'Mon île', day: ce.day || data.day, pop: ce.pop || 0, saved: sv, base: sv, act: ca, pAct: ca, thumb: thumb || (le && le.thumb) || '' };
       if (le) Object.assign(le, ent); else META.list.push(ent);
@@ -4881,17 +4909,11 @@ const Cloud = (() => {
     }
     let target = curId;
     if (login && curId && !inCloud.has(curId)) {
-      // on vient de se connecter et l'île affichée n'est pas sur ce compte : on ouvre celle du compte
-      let best = cm.cur && metaOf(cm.cur) && inCloud.has(cm.cur) ? cm.cur : null;
-      if (!best) { let bt = -1; for (const ce of cm.list) if (metaOf(ce.id) && (ce.act || ce.saved || 0) > bt) { bt = ce.act || ce.saved || 0; best = ce.id; } }
+      // on vient de se connecter et l'île affichée n'est pas sur ce compte : on ouvre la plus avancée du compte
+      let best = null, bd = -1, bt = -1;
+      for (const ce of cm.list) { const e = metaOf(ce.id); if (!e || del.has(ce.id)) continue; const dd = e.day || ce.day || 0, tt = ce.act || ce.saved || 0; if (dd > bd || (dd === bd && tt > bt)) { bd = dd; bt = tt; best = ce.id; } }
       if (best) target = best;
-    } else if (atBoot && cm.cur && cm.cur !== curId && metaOf(cm.cur)) {
-      // au lancement : on reprend l'île jouée le plus récemment, ici ou sur un autre appareil
-      const ce = inCloud.get(cm.cur), cA = ce ? (ce.act || ce.saved || 0) : 0; let lA = 0;
-      for (const e of META.list) if (e.id !== cm.cur) lA = Math.max(lA, actSnap[e.id] !== undefined ? actSnap[e.id] : (e.act || 0), e.act ? 0 : (boot[e.id] || 0));
-      if (cA > lA) target = cm.cur;
     }
-    if (!metaOf(target)) target = META.list.length ? META.list[0].id : null;
     saveMeta();
     if (target && (target !== curId || reloadCur)) {
       if (target !== curId && !reloadCur && W && curId) save();
@@ -4974,6 +4996,7 @@ function createIsland(name, data) {
   return true;
 }
 function deleteIsland(id) {
+  store.del(bakKey(id)); if (META.bak) delete META.bak[id];
   store.del(slotKey(id)); META.list = META.list.filter((e) => e.id !== id); META.del = (META.del || []).concat(id).slice(-200); saveMeta(); Cloud.removed(id);
   if (id === curId) { curId = null; if (META.list.length) playIsland(META.list[0].id); else createIsland(ISLE_NAMES[0]); }
 }
@@ -5439,12 +5462,12 @@ function sndIcon() { $('#sndBtn').textContent = Snd.muted ? '🔇 Son coupé (to
 onTap('#sndBtn', () => { if (Snd.muted) { Snd.setMuted(false); Snd.mode = 0; } else if (Snd.mode < 2) Snd.mode++; else Snd.setMuted(true); Snd.mt = 0; store.set('lumen_mute', Snd.muted); store.set('lumen_music', Snd.mode); sndIcon(); toast(Snd.muted ? '🔇 Son coupé' : '🎵 Ambiance : ' + MUSIC[Snd.mode]); });
 const ago = (t) => { const m = (Date.now() - (t || 0)) / 60000; return m < 1 ? 'à l’instant' : m < 60 ? 'il y a ' + Math.floor(m) + ' min' : m < 1440 ? 'il y a ' + Math.floor(m / 60) + ' h' : 'le ' + new Date(t).toLocaleDateString('fr-FR'); };
 const escH = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-let iformMode = '', iformId = '', delArm = '';
+let iformMode = '', iformId = '', delArm = '', bakArm = '';
 function openIsles() { if (W && curId) { saveThumb(); save(); } renderIsles(); Cloud.status(); renderAcct(); $('#isApp').textContent = IS_APP ? '📥 Coller un code de transfert' : '📲 Installer l’appli Lumen'; closeIform(); $('#isles').classList.add('show'); }
 function renderIsles() {
   $('#isleList').innerHTML = META.list.map((e) => {
     const cur = e.id === curId, sea = SEASONS[seasonOf(e.day || 1)].n;
-    return '<div class="irow' + (cur ? ' cur' : '') + '" data-id="' + e.id + '">' + (e.thumb ? '<img class="th" alt="" src="' + e.thumb + '">' : '<span class="th">🏝️</span>') + '<div class="t"><b>' + escH(e.name) + '</b><span>Jour ' + (e.day || 1) + ' · ' + sea + ' · ' + (e.pop || 0) + ' hab.</span><span>' + (cur ? 'En cours · ' : '') + 'sauvée ' + ago(e.saved) + '</span></div><div class="iacts">' + (cur ? '' : '<button class="play" data-i="play">Jouer</button>') + '<button data-i="ren" aria-label="Renommer">✎</button><button data-i="del" class="' + (delArm === e.id ? 'warn' : '') + '" aria-label="Supprimer">' + (delArm === e.id ? 'Sûr ?' : '🗑') + '</button></div></div>';
+    return '<div class="irow' + (cur ? ' cur' : '') + '" data-id="' + e.id + '">' + (e.thumb ? '<img class="th" alt="" src="' + e.thumb + '">' : '<span class="th">🏝️</span>') + '<div class="t"><b>' + escH(e.name) + '</b><span>Jour ' + (e.day || 1) + ' · ' + sea + ' · ' + (e.pop || 0) + ' hab.</span><span>' + (cur ? 'En cours · ' : '') + 'sauvée ' + ago(e.saved) + '</span>' + ((META.bak || {})[e.id] ? '<button class="bak' + (bakArm === e.id ? ' warn' : '') + '" data-i="bak">' + (bakArm === e.id ? 'Remettre la version d’avant ? Touche encore' : '↩️ Version d’avant · jour ' + META.bak[e.id].day + ' · ' + ago(META.bak[e.id].t)) + '</button>' : '') + '</div><div class="iacts">' + (cur ? '' : '<button class="play" data-i="play">Jouer</button>') + '<button data-i="ren" aria-label="Renommer">✎</button><button data-i="del" class="' + (delArm === e.id ? 'warn' : '') + '" aria-label="Supprimer">' + (delArm === e.id ? 'Sûr ?' : '🗑') + '</button></div></div>';
   }).join('') || '<div class="jl">Aucune île pour l’instant.</div>';
 }
 function openIform(mode, id) { iformMode = mode; iformId = id || ''; $('#iform').hidden = false; $('#iformT').textContent = mode === 'ren' ? 'Nouveau nom de l’île' : 'Nom de la nouvelle île'; const e = id && metaOf(id); $('#iname').value = mode === 'ren' && e ? e.name : ISLE_NAMES[META.list.length % ISLE_NAMES.length]; setTimeout(() => { try { $('#iname').focus(); $('#iname').select(); } catch (err) {} }, 50); }
@@ -5459,6 +5482,7 @@ $('#isleList').addEventListener('click', (e) => {
   const bt = e.target.closest('[data-i]'); if (!bt) return; Snd.init(); Snd.tap(); const id = bt.closest('[data-id]').dataset.id, act = bt.dataset.i;
   if (act === 'play') { if (playIsland(id)) { $('#isles').classList.remove('show'); $('#start').classList.remove('show'); toast('🏝️ ' + W.name); } }
   else if (act === 'ren') openIform('ren', id);
+  else if (act === 'bak') { if (bakArm === id) { bakArm = ''; if (restoreBak(id)) { Snd.win(); toast('↩️ Version d’avant remise : jour ' + ((metaOf(id) || {}).day || 1) + '. (L’autre version est gardée, tu peux revenir en arrière.)'); } else toast('Impossible de remettre cette version.'); } else { bakArm = id; setTimeout(() => { if (bakArm === id) { bakArm = ''; renderIsles(); } }, 4000); } renderIsles(); }
   else if (act === 'del') { if (delArm === id) { const n = (metaOf(id) || {}).name; delArm = ''; deleteIsland(id); toast('🗑 « ' + n + ' » a été supprimée.'); } else { delArm = id; setTimeout(() => { if (delArm === id) { delArm = ''; renderIsles(); } }, 3500); } renderIsles(); }
 });
 $('#iok').addEventListener('click', (e) => { e.preventDefault(); Snd.init(); Snd.tap(); submitIform(); });
