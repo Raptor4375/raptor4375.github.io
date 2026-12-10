@@ -39,7 +39,7 @@ window.LUMEN_APP = true;
           delete: async () => { try { await F.deleteDoc(r); } catch (e) { throw err(e); } },
         };
       };
-      const collection = (cp) => ({ where: (f, op, v) => ({ get: async () => { try { const s2 = await F.getDocs(F.query(F.collection(fs, cp), F.where(f, op, v))); return { docs: s2.docs.map((d) => ({ id: d.id, exists: true, data: () => d.data() })) }; } catch (e) { throw err(e); } } }) });
+      const collection = (cp) => { const mk = (cons) => ({ where: (f, op, v) => mk(cons.concat(F.where(f, op, v))), orderBy: (f, d) => mk(cons.concat(F.orderBy(f, d || 'asc'))), limit: (n) => mk(cons.concat(F.limit(n))), get: async () => { try { const s2 = await F.getDocs(F.query(F.collection(fs, cp), ...cons)); return { docs: s2.docs.map((d) => ({ id: d.id, exists: true, data: () => d.data() })) }; } catch (e) { throw err(e); } } }); return mk([]); };
       return { db: { doc, collection }, user: { id: async () => (auth.currentUser ? auth.currentUser.uid : null) } };
     })();
     P.catch((e) => console.warn('Lumen firebase', e));
@@ -72,7 +72,7 @@ window.LUMEN_APP = true;
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 
-window.LUMEN_V='20261210212320';</script>
+window.LUMEN_V='20261210234836';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -273,6 +273,8 @@ body.zen .hud,body.zen .tray,body.zen .rot,body.zen .quick,body.zen .sheet,body.
 .adv.open{background:#fff8ec;color:var(--ink);box-shadow:inset 0 0 0 2px #eadcc4}
 .adv.open b{font-size:24px}
 .frcode{background:#fff;border-radius:16px;padding:12px;text-align:center;margin-bottom:10px}
+.frvis{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-size:13px;color:#7a6f80}
+.frvis input{width:18px;height:18px;accent-color:var(--acc)}
 .frcode b{display:block;font-size:30px;letter-spacing:4px;color:var(--acc)}
 .frrow{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center;background:#fff;border-radius:14px;padding:9px 10px;text-align:left}
 .frrow .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px}
@@ -4057,7 +4059,7 @@ function drawSanta(c, w, h, time, night) {
   c.restore();
 }
 /* ---------- amis (appli) ---------- */
-let VISIT = null; const FR = { ready: false, err: '', inbox: [], loading: false, pubT: 0, giftFor: '' };
+let VISIT = null; const FR = { ready: false, err: '', inbox: [], loading: false, pubT: 0, giftFor: '', dir: null, dirErr: '' };
 function frCode() { if (META.code) return META.code; const u = (window.LUMENF && window.LUMENF.uid) || ''; if (!u) return ''; let h1 = 2166136261, h2 = 5381; for (const ch of u) { h1 = Math.imul(h1 ^ ch.charCodeAt(0), 16777619) >>> 0; h2 = ((h2 * 33) ^ ch.charCodeAt(0)) >>> 0; } const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let x = h1, y = h2, out = ''; for (let k = 0; k < 6; k++) { out += A[(k < 3 ? x : y) % 32]; if (k < 3) x = Math.floor(x / 32); else y = Math.floor(y / 32); } META.code = out; saveMeta(); return out; }
 const frPseudo = () => META.pseudo || (W && W.me && W.me.name) || 'Joueur';
 const dayKey = () => { const d = realNow(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
@@ -4066,12 +4068,36 @@ async function pubProfile(force) {
   if (!IS_APP || VISIT || !W || !curId) return; if (!force && Date.now() - FR.pubT < 180000) return; FR.pubT = Date.now();
   const db = await frDb(), code = frCode(); if (!db || !code) return;
   let raw = null; try { raw = localStorage.getItem(slotKey(curId)); } catch (e) {} if (!raw) return;
-  try { const z = b64u(await gzTxt(raw)); await db.doc('lumen_pub/' + code).set({ code, uid: window.LUMENF.uid || '', pseudo: frPseudo().slice(0, 20), isle: (W.name || 'Mon île').slice(0, 30), day: W.day, pop: W.v.length, sea: SEA, troph: (W.troph || []).length, me: { shirt: W.me.shirt, hair: W.me.hair, skin: W.me.skin }, z, t: Date.now() }); FR.err = ''; }
+  try { const z = b64u(await gzTxt(raw)); await db.doc('lumen_pub/' + code).set({ code, uid: window.LUMENF.uid || '', pseudo: frPseudo().slice(0, 20), isle: (W.name || 'Mon île').slice(0, 30), day: W.day, pop: W.v.length, sea: SEA, troph: (W.troph || []).length, me: { shirt: W.me.shirt, hair: W.me.hair, skin: W.me.skin }, list: !META.hidePub, z, t: Date.now() }); FR.err = ''; }
   catch (e) { FR.err = (e && e.code) || 'err'; console.warn('lumen pub', e); }
+}
+async function frNotifyAdd(code) { // prévient l'ami : il nous ajoute aussi automatiquement
+  const db = await frDb(), me = frCode(); if (!db || !me) return;
+  try { await db.doc('lumen_gifts/' + code + '~' + me + '~add').set({ to: code, from: me, pseudo: frPseudo().slice(0, 20), kind: 'add', g: null, t: Date.now() }); } catch (e) {}
+}
+async function frAutoAdds(inbox) { // les joueurs qui nous ont ajoutés deviennent nos amis aussi
+  const adds = (inbox || []).filter((g) => g.kind === 'add'); if (!adds.length) return inbox || [];
+  const me = frCode(), names = [];
+  for (const g of adds) {
+    META.seenG = (META.seenG || []).concat(g.id).slice(-300);
+    if (!g.from || g.from === me || (META.friends || []).some((f) => f.code === g.from)) continue;
+    let d = null; try { d = await frFetch(g.from); } catch (e) {}
+    META.friends = (META.friends || []).concat({ code: g.from, pseudo: (d && d.pseudo) || g.pseudo || g.from, isle: d && d.isle, day: d && d.day, pop: d && d.pop, me: d && d.me });
+    META.delF = (META.delF || []).filter((x) => x !== g.from); names.push((d && d.pseudo) || g.pseudo || g.from);
+  }
+  saveMeta(); if (names.length) { Cloud.dirty(curId); toast('👫 ' + names.join(', ') + (names.length > 1 ? ' t’ont ajouté : vous êtes amis !' : ' t’a ajouté : vous êtes amis !')); Snd.win && Snd.win(); }
+  return (inbox || []).filter((g) => g.kind !== 'add');
+}
+async function frDirectory() { // liste des joueurs récents (ceux qui ont ouvert « Mes amis »)
+  const db = await frDb(); if (!db || !db.collection) return null;
+  try {
+    const q = await db.collection('lumen_pub').orderBy('t', 'desc').limit(60).get(), me = frCode(), mine = new Set((META.friends || []).map((f) => f.code)), old = Date.now() - 45 * 864e5;
+    FR.dirErr = ''; return q.docs.map((d) => d.data()).filter((d) => d && d.code && d.code !== me && d.list !== false && (d.t || 0) > old).map((d) => Object.assign(d, { ami: mine.has(d.code) })).slice(0, 40);
+  } catch (e) { FR.dirErr = (e && e.code) || 'err'; return null; }
 }
 async function frFetch(code) { const db = await frDb(); if (!db) return null; const s2 = await db.doc('lumen_pub/' + code).get(); return s2.exists ? s2.data() : null; }
 async function frInbox() { const db = await frDb(), code = frCode(); if (!db || !code || !db.collection) return []; try { const q = await db.collection('lumen_gifts').where('to', '==', code).get(); const seen = META.seenG || []; return q.docs.map((d) => Object.assign({ id: d.id }, d.data())).filter((g) => !seen.includes(g.id)).sort((a, b) => (b.t || 0) - (a.t || 0)).slice(0, 20); } catch (e) { FR.err = (e && e.code) || 'err'; return []; } }
-async function openFriends() { $('#friends').classList.add('show'); FR.loading = true; renderFriends(); if (IS_APP) { await pubProfile(true); FR.inbox = await frInbox(); for (const f of META.friends || []) { try { const d = await frFetch(f.code); if (d) Object.assign(f, { pseudo: d.pseudo, isle: d.isle, day: d.day, pop: d.pop, me: d.me }); } catch (e) {} } saveMeta(); } FR.loading = false; renderFriends(); }
+async function openFriends() { $('#friends').classList.add('show'); FR.loading = true; renderFriends(); if (IS_APP) { await pubProfile(true); FR.inbox = await frAutoAdds(await frInbox()); FR.dir = await frDirectory(); for (const f of META.friends || []) { try { const d = await frFetch(f.code); if (d) Object.assign(f, { pseudo: d.pseudo, isle: d.isle, day: d.day, pop: d.pop, me: d.me }); } catch (e) {} } saveMeta(); } FR.loading = false; renderFriends(); }
 function renderFriends() {
   const B2 = $('#frBody');
   if (!IS_APP) { B2.innerHTML = '<div class="jl">👫 Les amis, c’est dans l’appli Lumen ! Installe-la (☰ → Mes îles → 📲 Installer l’appli), puis envoie ton code ami à tes potes.</div>'; return; }
@@ -4085,8 +4111,14 @@ function renderFriends() {
   const F2 = META.friends || [];
   L.push('<div class="lab" style="text-align:left;margin-top:8px">Mes amis (' + F2.length + ')</div>');
   L.push(F2.length ? '<div class="list">' + F2.map((f) => { const lk = sent[f.code + 'L'] === dk, gf = sent[f.code + 'G'] === dk; return '<div class="frrow"><span class="av" style="background:' + escH((f.me && f.me.shirt) || '#ffd8b8') + '">🧑</span><div><b>' + escH(f.pseudo || f.code) + '</b><small>' + (f.isle ? escH(f.isle) + ' · jour ' + f.day + ' · ' + f.pop + ' hab.' : 'code ' + f.code) + '</small></div><div class="bt"><button class="v" data-fv="' + f.code + '">Visiter</button><button data-fl="' + f.code + '"' + (lk ? ' disabled' : '') + ' aria-label="J’aime">❤️</button><button data-fgi="' + f.code + '"' + (gf ? ' disabled' : '') + ' aria-label="Colis">🎁</button></div>' + (FR.giftFor === f.code ? '<div class="frgift">' + FR_GIFTS.map((g, k) => '<button data-fsend="' + f.code + '" data-k="' + k + '">' + frGiftTxt(g) + '</button>').join('') + '<button data-fdel="' + f.code + '" style="background:#f6e0dc">Retirer l’ami</button></div>' : '') + '</div>'; }).join('') + '</div>' : '<div class="jl">' + (FR.loading ? 'Chargement…' : 'Pas encore d’amis. Envoie ton code à tes potes, ou ajoute le leur ci-dessus !') + '</div>');
+  const DIR = FR.dir;
+  L.push('<div class="lab" style="text-align:left;margin-top:10px">🌍 Joueurs de Lumen</div>');
+  if (DIR && DIR.length) L.push('<div class="list">' + DIR.map((d) => '<div class="frrow"><span class="av" style="background:' + escH((d.me && d.me.shirt) || '#d8ecff') + '">🧑</span><div><b>' + escH(d.pseudo || d.code) + '</b><small>' + escH(d.isle || 'Île') + ' · jour ' + (d.day || 1) + ' · ' + (d.pop || 0) + ' hab.</small></div><div class="bt"><button class="v" data-fv="' + escH(d.code) + '">Visiter</button>' + (d.ami ? '<button disabled aria-label="Déjà ami">✓</button>' : '<button data-fa="' + escH(d.code) + '" aria-label="Ajouter en ami">➕</button>') + '</div></div>').join('') + '</div>');
+  else L.push('<div class="jl">' + (FR.loading ? 'Chargement…' : DIR ? 'Personne d’autre pour l’instant : partage ton code à tes potes !' : 'La liste des joueurs n’est pas disponible pour le moment. Ajoute tes amis avec leur code ci-dessus.') + '</div>');
+  L.push('<label class="frvis"><input type="checkbox" id="frVis"' + (META.hidePub ? '' : ' checked') + '> Apparaître dans la liste des joueurs</label>');
   B2.innerHTML = L.join('');
   for (const i of B2.querySelectorAll('input')) i.addEventListener('keydown', (e) => e.stopPropagation());
+  const vb = $('#frVis'); if (vb) vb.addEventListener('change', () => { META.hidePub = !vb.checked; saveMeta(); Cloud.dirty(curId); pubProfile(true); toast(vb.checked ? '🌍 Tu apparais dans la liste des joueurs.' : '🙈 Tu n’apparais plus dans la liste (tes amis te voient toujours).'); });
 }
 const FR_GIFTS = [{ c: 10 }, { i: 'oeufs', n: 3 }, { i: 'farine', n: 3 }, { i: 'lait', n: 2 }, { i: 'miel', n: 1 }, { w: 10 }];
 function frGiftTxt(g) { if (!g) return 'un colis'; if (g.i) return g.n + ' ' + ING[g.i][1]; if (g.c) return g.c + ' 🪙'; if (g.w) return g.w + ' 🪵'; return 'un colis'; }
@@ -4102,6 +4134,7 @@ $('#frBody').addEventListener('click', async (e) => {
   if (d.fr === 'share') { const c = frCode(), url = APP_URL + '#ami=' + c, txt = 'Viens visiter mon île sur Lumen ! Mon code ami : ' + c; try { if (navigator.share) await navigator.share({ title: 'Lumen', text: txt, url }); else { await navigator.clipboard.writeText(txt + ' ' + url); toast('📋 Lien copié, colle-le à tes potes !'); } } catch (er) {} return; }
   if (d.fr === 'pseudo') { const v = $('#frPseudo').value.trim().slice(0, 20); if (v) { META.pseudo = v; saveMeta(); Cloud.dirty(curId); toast('Pseudo enregistré : ' + v); pubProfile(true); } return; }
   if (d.fr === 'add') { const c = $('#frAdd').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); await frAdd(c); return; }
+  if (d.fa) { t.disabled = true; await frAdd(d.fa); return; }
   if (d.fg) { const g = FR.inbox.find((x) => x.id === d.fg); if (!g) return; if (g.kind === 'gift' && g.g) { takeGift(g.g); toast('🎁 Merci ' + (g.pseudo || '') + ' ! +' + frGiftTxt(g.g)); } else toast('❤️ ' + (g.pseudo || 'Ton ami') + ' aime ton île !'); META.seenG = (META.seenG || []).concat(g.id).slice(-300); saveMeta(); FR.inbox = FR.inbox.filter((x) => x !== g); Snd.win(); save(); renderFriends(); return; }
   if (d.fv) { $('#friends').classList.remove('show'); visitFriend(d.fv); return; }
   if (d.fl) { t.disabled = true; if (await frSend(d.fl, 'like')) { toast('❤️ Tu as aimé l’île de ton ami !'); Snd.win(); } renderFriends(); return; }
@@ -4115,7 +4148,7 @@ async function frAdd(c) {
   if ((META.friends || []).some((f) => f.code === c)) { toast('Cet ami est déjà dans ta liste.'); return; }
   let d = null; try { d = await frFetch(c); } catch (e) { FR.err = (e && e.code) || 'err'; }
   if (!d) { toast('Aucun joueur avec ce code (il doit avoir ouvert ses amis au moins une fois).'); Snd.no(); return; }
-  META.friends = (META.friends || []).concat({ code: c, pseudo: d.pseudo, isle: d.isle, day: d.day, pop: d.pop, me: d.me }); META.delF = (META.delF || []).filter((x) => x !== c); saveMeta(); Cloud.dirty(curId); toast('👫 ' + d.pseudo + ' est maintenant ton ami !'); Snd.win(); renderFriends();
+  META.friends = (META.friends || []).concat({ code: c, pseudo: d.pseudo, isle: d.isle, day: d.day, pop: d.pop, me: d.me }); META.delF = (META.delF || []).filter((x) => x !== c); saveMeta(); Cloud.dirty(curId); frNotifyAdd(c); if (FR.dir) for (const x of FR.dir) if (x.code === c) x.ami = true; toast('👫 ' + d.pseudo + ' et toi êtes maintenant amis !'); Snd.win(); renderFriends();
 }
 async function visitFriend(code) {
   let d = null; try { d = await frFetch(code); } catch (e) {} if (!d || !d.z) { toast('Impossible d’ouvrir cette île pour le moment.'); return; }
@@ -5589,6 +5622,7 @@ function start(data) {
   if (hx) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
   const ami = IS_APP && (location.hash.match(/#ami=([A-Za-z0-9]{4,8})/) || [])[1]; if (ami) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} setTimeout(async () => { await openFriends(); await frAdd(ami.toUpperCase()); }, 2500); }
   if (IS_APP) setInterval(() => pubProfile(false), 60000);
+  if (IS_APP) { const frTick = async () => { try { if (!VISIT && !$('#friends').classList.contains('show')) await frAutoAdds(await frInbox()); } catch (e) {} }; setTimeout(frTick, 7000); setInterval(frTick, 240000); }
   setTimeout(() => { if (W && advAvail()) toast('🎄 Une case du calendrier de l’Avent t’attend ! (☰)'); }, 4000);
   (hx ? applyXfer(hx).then((n) => { if (n) { setTimeout(() => toast('🎉 Bienvenue dans l’appli ! ' + (n > 1 ? n + ' îles récupérées.' : 'Ton île est arrivée.')), 400); } else toast('Tes îles sont déjà là !'); }).catch(() => toast('Le lien de transfert est incomplet : utilise « Coller un code ».')) : Promise.resolve()).then(() => Cloud.init());
   requestAnimationFrame((t) => { last = t; requestAnimationFrame(frame); });
