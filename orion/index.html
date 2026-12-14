@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://raptor4375.github.io/orion/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://raptor4375.github.io/orion/og.png">
-<script>window.ORION_V='20261214141359'</script>
+<script>window.ORION_V='20261214143714'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -740,7 +740,7 @@ const cam={t:[0,0,0],yaw:0,pitch:.3,dist:20,fov:.87,g:{t:[0,0,0],yaw:0,pitch:.3,
 function camStep(dt){const k=1-Math.exp(-dt*5.5),g=cam.g;cam.t=V.lerp(cam.t,g.t,k);cam.yaw+=(g.yaw-cam.yaw)*k;cam.pitch+=(g.pitch-cam.pitch)*k;cam.dist+=(g.dist-cam.dist)*k;cam.shake=Math.max(0,cam.shake-dt*1.8)}
 function camMats(){const cp=Math.cos(cam.pitch);let e=[cam.t[0]+cam.dist*cp*Math.sin(cam.yaw),cam.t[1]+cam.dist*Math.sin(cam.pitch),cam.t[2]+cam.dist*cp*Math.cos(cam.yaw)],t=cam.t;
  if(cam.shake>0){const s=cam.shake*.22,o=[R(-s,s),R(-s,s),R(-s,s)];e=V.add(e,o);t=V.add(t,V.mul(o,.5))}
- asp=VW/VH;tanF=Math.tan(cam.fov/2);const Vm=look(e,t);VP=m4(persp(cam.fov,asp,.1,900),Vm);CAMP=e;RIGHT=[Vm[0],Vm[4],Vm[8]];UP=[Vm[1],Vm[5],Vm[9]];FWD=[-Vm[2],-Vm[6],-Vm[10]]}
+ asp=VW/VH;tanF=Math.tan(cam.fov/2);const Vm=look(e,t);VP=m4(persp(cam.fov,asp,clamp(cam.dist*.08,.1,5),900),Vm);CAMP=e;RIGHT=[Vm[0],Vm[4],Vm[8]];UP=[Vm[1],Vm[5],Vm[9]];FWD=[-Vm[2],-Vm[6],-Vm[10]]}
 const cpy=g=>({t:g.t.slice(),yaw:g.yaw,pitch:g.pitch,dist:g.dist});
 function focusCam(g){if(!cam.home)cam.home=cpy(cam.g);cam.g=g}
 function proj(p){const m=VP,x=m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],y=m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];if(w<=.05)return null;return [(x/w*.5+.5)*VW,(1-(y/w*.5+.5))*VH,w]}
@@ -768,7 +768,7 @@ function hullGeo(n){const {CW,EW,DH,D}=SD,GW=3*CW,Hh=n*DH,yB=-Hh,top=.6,kb=.6;
 /* coque paramétrique : cut=1 → vue en coupe (les salles sont visibles), sinon coque fermée avec hublots */
 function hullBuild(m,pk,n,cut,info){const p=PAL[pk],G=hullGeo(n),{GW,Hh,yB,top,kb,XL,XR,NL,SL,zf,zb,zc,dz}=G,{CW,EW,DH,FT}=SD;
  const yK=yB-kb,yT=top,tipY=yB*.42+.1,SDS=cut?[1]:[1,-1],Z=(sd,o)=>sd>0?zf+o:zb-o;
- m.k(p.h).bext(0,0,zc,[[XL,0],[XR,0],[XR,yT],[XL,yT]],dz,.18);
+ const y0h=cut?.015:0;m.k(p.h).bext(0,0,zc,[[XL,y0h],[XR,y0h],[XR,yT],[XL,yT]],dz,.18);
  m.k(p.h).bext(0,0,zc,[[XL,yK],[XR,yK],[XR,yB],[XL,yB]],dz,.18);
  for(const sd of SDS){m.k(p.a).box((XL+XR)/2,yT*.5,Z(sd,.005),XR-XL-.5,.16,.02);m.k(p.a2).box((XL+XR)/2,yK+kb*.5,Z(sd,.005),XR-XL-.5,.08,.02)}
  /* bosse dorsale et quille */
@@ -824,7 +824,7 @@ function shipModel(pk,n,info){const m=new MB(),G=hullGeo(n),x0=G.XL-G.SL-1.1,x1=
  const T=p=>[(p[0]-cx)*s,(p[1]-cy)*s,(p[2]-G.zc)*s];
  return {mesh:mkMesh(m.a),eng:g.eng.map(e=>[...T(e),e[3]*s]),muz:[T(g.tip),T([g.XR-1,g.top+1.6,g.zc])],cock:T(g.cock),rad:Math.max(2.6,(y1-y0)*s*.62),h:(y1-y0)*s,col:PAL[pk].eng,s,dome:[...T(g.cock),1.25*s]}}
 /* ---------- intérieurs des salles (repère : x 0→W, y 0→H, z −D→0) ---------- */
-function roomShell(m,R0,empty){const {W,H,D}=SD,wl=empty?'#262a33':R0.wl,fl=empty?'#1c1f26':R0.fl;
+function roomShell(m,R0,empty,Wo){const {H,D}=SD,W=Wo||SD.W,wl=empty?'#262a33':R0.wl,fl=empty?'#1c1f26':R0.fl;
  m.k(fl).box(W/2,-.06,-D/2,W+.04,.12,D+.02);m.k(shade(fl,.12)).box(W/2,.006,-.16,W,.012,.2);
  m.k(wl).box(W/2,H/2,-D-.06,W+.04,H+.04,.12);m.k(shade(wl,-.25));for(let k=1;k<4;k++)m.box(k*W/4,H*.5,-D+.006,.035,H*.86,.012);
  m.box(W/2,.11,-D+.04,W,.22,.08);m.k(shade(wl,-.12)).box(W/2,H-.12,-D+.04,W,.08,.08);
@@ -1038,7 +1038,7 @@ SC.ship={dirty:1,ext:null,int:null,lay:null,walk:[],inst:[],glows:[],rl:new Uint
    rlSet(rl,i,j,r?R0.lc:'#ff4a4a',r?R0.li*(r.t==='reactor'?1:.55+.45*d.ratio):.42);
    if(r){(DYN[r.t]||[]).forEach(([mm,o,k])=>this.inst.push({m:mm,p:[x0+o[0],y0+o[1],o[2]],k,ph:R(0,6)}));(GLW[r.t]||[]).forEach(([x,y,z,s,c,al,pu])=>this.glows.push({p:[x0+x,y0+y,z],s,c:hx(c),a:al,pu}))}}
   it.push(-EW+wt/2,-n*DH,0);elevShell(it,n*DH);it.pop();
-  for(let j=0;j<n;j++){rlSet(rl,7,j,'#cfe0ff',.75);const yF=-(j+1)*DH+FT;it.k('#4a505e').box(-EW/2,yF-.04,-D+.42,EW-wt,.08,.6);it.k('#3ddc97',1,2).sph(-wt/2-.14,yF+1.95,-D+.1,.045)}
+  for(let j=0;j<n;j++){rlSet(rl,7,j,'#cfe0ff',.75);const yF=-(j+1)*DH+FT;it.k('#4a505e').box(-EW/2,yF-.04,-D+.42,EW-wt-.02,.08,.6);it.k('#3ddc97',1,2).sph(-wt/2-.14,yF+1.95,-D+.1,.045)}
   let li=0;const nl=()=>(li++)%8;
   for(const rm of rooms){const r=rm.r;if(!r||!ROOMS[r.t].crew)continue;const k=Math.min(3,r.cw);for(let q=0;q<k;q++)this.walk.push(worker(rm,q,k,nl()))}
   const idle=rooms.filter(rm=>rm.r&&!ROOMS[rm.r.t].crew).sort((a,b)=>(b.r.t==='quarters')-(a.r.t==='quarters'));
@@ -1107,7 +1107,7 @@ function chamberShell(m,Bd,cave){const W=CSD.W,{H,D}=SD,rk=cave||Bd.wl==='rock';
  if(rk){m.k(cave?'#b8a48a':'#d8ccbc',-1);m.box(W/2,-.06,-D/2,W+.04,.12,D+.02);m.box(W/2,H/2,-D-.06,W+.04,H+.04,.12);m.box(W/2,H+.06,-D/2,W+.04,.12,D+.02);m.box(-.03,H/2,-D/2,.06,H,D).box(W+.03,H/2,-D/2,.06,H,D);
   m.k('#6a4a2a');for(const x of [.15,W-.15])m.box(x,H/2,-.5,.14,H,.14);m.box(W/2,H-.08,-.5,W,.14,.16);
   if(cave){m.k('#ffb060',1,1.5).sph(W/2,H-.35,-.5,.07);m.k('#5a4a3a').rbox(.7,.18,-1.8,.6,.36,.5,.08);m.k('#8a7a5a').cyl(2.2,.5,-2.2,.04,1,{az:.6});return}}
- else{const R0={wl:Bd.wl,fl:Bd.fl,lc:Bd.lc};roomShell(m,R0,0);return}
+ else{const R0={wl:Bd.wl,fl:Bd.fl,lc:Bd.lc};roomShell(m,R0,0,W);return}
  m.k(Bd.fl).box(W/2,.005,-D/2,W-.2,.01,D-.3);m.k(Bd.lc,1).rbox(W/2,H-.05,-D*.42,1.0,.07,.32,.03,{k:1})}
 const BLD4={
  hq(m,l){const W=CSD.W;m.k('#2a3242').rbox(W/2,.45,-1.6,1.5,.9,.9,.1);m.k('#5fd8ff',.8,1.5).cyl(W/2,.93,-1.6,.6,.04,{s:22});m.k('#9ff0ff',.7,2).sph(W/2,1.3,-1.6,.22+.04*l,.22+.04*l,.22+.04*l,{s:14,r:8});
@@ -1137,12 +1137,12 @@ SC.colony={dirty:1,ext:null,int:null,walk:[],inst:[],glows:[],rl:new Uint8Array(
   const cg=CG[S.col.pl],ex=new MB(),it=new MB(),rl=this.rl;rl.fill(0);this.rlDirty=1;
   const {EW,DH,FT,H,D,wt}=SD,CW=CSD.CW,W=CSD.W,Y0=CSD.Y0,GW=4*CW,yBot=Y0-4*DH,hl=blv('hq'),nOpen=OPEN[hl-1],A=[],zf=.3,zb=-D-1.0;
   const rock=(x0,x1,y0,y1,t)=>ex.k(t||'#ffffff',-1).box((x0+x1)/2,(y0+y1)/2,(zf+zb)/2,x1-x0,y1-y0,zf-zb);
-  rock(-60,-EW-wt/2,-60,-.5);rock(GW+wt/2,60,-60,-.5);rock(-EW-wt/2,GW+wt/2,-60,yBot);rock(-wt/2,GW+wt/2,Y0,-.5);
-  for(let c=0;c<=4;c++)rock(c*CW-wt/2,c*CW+wt/2,yBot,Y0);for(let r=0;r<4;r++){const yb=Y0-(r+1)*DH;rock(0,GW,yb,yb+FT)}
-  ex.k('#5a6070').rbox(-EW,(yBot-.5)/2,.13,wt+.1,-.5-yBot,.42,.07,{k:1}).rbox(0,(yBot+Y0)/2,.13,wt+.1,Y0-yBot,.42,.07,{k:1});ex.k('#ffc94d');for(let k=0;k<4;k++)ex.box(-EW,Y0-(k+.5)*DH,.35,.05,DH*.7,.02);
+  const e=.018;rock(-60,-EW-wt/2,-60,-.5);rock(GW+wt/2,60,-60,-.5);rock(-EW-wt/2,GW+wt/2,-60,yBot);rock(-wt/2+e,GW+wt/2,Y0+e,-.5);
+  for(let c=0;c<=4;c++)rock(c*CW-wt/2+e,c<4?c*CW+wt/2-e:GW+wt/2,yBot,-.5);for(let r=0;r<4;r++){const yb=Y0-(r+1)*DH;rock(0,GW,r<3?yb+e:yb-.1,yb+FT-e)}
+  ex.k('#5a6070').rbox(-EW,(yBot-.5)/2,.13,wt+.1,-.5-yBot,.42,.07,{k:1}).rbox(0,(yBot-.5)/2,.13,wt+.1,-.5-yBot,.42,.07,{k:1});ex.k('#ffc94d');for(let k=0;k<4;k++)ex.box(-EW,Y0-(k+.5)*DH,.35,.05,DH*.7,.02);
   {let sd2=11;const r2=()=>{sd2=(sd2*9301+49297)%233280;return sd2/233280};const inLot=(x,y)=>{if(x>-EW-.6&&x<GW+.4&&y>yBot-.4&&y<-.2)return 1;return 0};
    for(let k=0;k<70;k++){const x=-14+r2()*(GW+26),y=yBot-6+r2()*(-yBot+5.4);if(inLot(x,y))continue;const a=.2+r2()*.35;ex.k(shade(cg.rk[1],-.3+r2()*.35)).sph(x,y,.3,a,a*(.6+r2()*.3),.14,{s:8,r:4})}}
-  ex.k(cg.g2).box(0,-.3,(zf-60)/2,140,.42,zf+60);ex.k(cg.g).box(0,-.04,(zf-60)/2+.01,140,.1,zf+60);ex.k(shade(cg.g,-.12)).box(0,-.12,zf+.01,140,.12,.02);
+  ex.k(cg.g2).box(0,-.295,(zf-60)/2,140,.41,zf+60);ex.k(cg.g).box(0,-.04,(zf-60)/2+.01,140,.1,zf+60);ex.k(shade(cg.g,-.12)).box(0,-.12,zf+.01,140,.12,.02);
   /* paysage */
   const far=cg.far;ex.k(far).bext(0,0,-46,[[-90,-.2],[90,-.2],[60,9],[20,14],[-15,10],[-55,13],[-90,6]],6,.6);ex.k(shade(far,-.15)).bext(0,0,-28,[[-60,-.2],[60,-.2],[40,5],[12,3.5],[-10,6.5],[-40,4]],5,.5);
   let sd=5;const rr=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
@@ -1159,10 +1159,10 @@ SC.colony={dirty:1,ext:null,int:null,walk:[],inst:[],glows:[],rl:new Uint8Array(
   this.pad=null;if(blv('port')){const px=-EW-6.5;ex.k('#3a3f4c').cyl(px,.08,-3.5,2.6,.16,{s:28});ex.k('#ffcf4d',.7,1.5).tor(px,.17,-3.5,2.3,.05,{s:30,t:4});this.pad=[px,.25,-3.5]}
   /* ascenseur + galeries */
   it.push(-EW+wt/2,yBot,0);elevShell(it,-.5-yBot);it.pop();
-  for(let r=0;r<4;r++){rlSet(rl,7,r,'#ffe8c8',1.05);const yF=Y0-(r+1)*DH+FT;it.k('#4a505e').box(-EW/2,yF-.04,-D+.42,EW-wt,.08,.6)}
+  for(let r=0;r<4;r++){rlSet(rl,7,r,'#ffe8c8',1.05);const yF=Y0-(r+1)*DH+FT;it.k('#4a505e').box(-EW/2,yF-.04,-D+.42,EW-wt-.02,.08,.6)}
   let li=0;const looks=()=>9+((li++)%6);
   for(let i=0;i<16;i++){const lp=lotPos(i),b=S.col.lots[i],op=LOT.indexOf(i)<nOpen,ctr=[lp.x0+W/2,lp.y0+H/2,zf];
-   if(!op){rock(lp.x0-.02,lp.x0+W+.02,lp.y0-.02,lp.y0+H+.02);if(LOT.indexOf(i)<(OPEN[hl]||16))A.push(anc(`<span class="lotb lk">${ic('lock')}</span>`,ctr,'translate(-50%,-50%)'));continue}
+   if(!op){rock(lp.x0-.1,lp.x0+W+.1,lp.y0-.1,lp.y0+H+.1);if(LOT.indexOf(i)<(OPEN[hl]||16))A.push(anc(`<span class="lotb lk">${ic('lock')}</span>`,ctr,'translate(-50%,-50%)'));continue}
    it.push(lp.x0,lp.y0,0);
    if(!b){chamberShell(it,null,1);it.pop();rlSet(rl,lp.col,lp.row,'#ffc070',.85);A.push(anc(`<button class="lotb" data-a="lotgo" data-i="${i}" aria-label="Construire ici">${ic('plus')}</button>`,ctr,'translate(-50%,-50%)'));continue}
    const Bd=BLD[b.t];chamberShell(it,Bd,0);BLD4[b.t](it,b.l);it.pop();rlSet(rl,lp.col,lp.row,Bd.lc,Bd.li);
