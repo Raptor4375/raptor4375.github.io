@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://raptor4375.github.io/orion/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://raptor4375.github.io/orion/og.png">
-<script>window.ORION_V='20261214134013'</script>
+<script>window.ORION_V='20261214141359'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -598,7 +598,7 @@ const SH={
 void main(){vec4 w=M*vec4(p,1.);vW=w.xyz;vN=(M*vec4(n,0.)).xyz;vC=c;float pu=e.y>0.?(.55+.45*sin(T*e.y+w.x*1.3+w.y*.7)):1.;vE=e.x*pu;gl_Position=VP*w;}`,
  NOISE+LIGHT+`uniform vec3 RK1,RK2;varying vec3 vN,vC,vW;varying float vE;
 void main(){vec3 n=normalize(vN);vec3 b=vC;float em=vE;
- if(vE<-.5){vec3 q=vW+vec3(0.,0.,vW.z*.2);float g=fb3(q*vec3(.75,1.5,.75));float k=n3(q*vec3(4.,7.,4.));float cr=smoothstep(.022,0.,abs(n3(q*1.3)-.5))*smoothstep(.45,.7,n3(q*.4+3.));b=mix(RK1,RK2,smoothstep(.3,.75,g));b*=.86+.28*k;b*=1.-.3*cr;float sb=fract(q.y*.62+g*.55);b*=mix(1.,.8,smoothstep(.87,.9,sb));b*=vC;em=0.;}
+ if(vE<-.5){vec3 q=vW;float wb=fb3(vec3(q.x*.13,1.3,q.z*.13))*1.5+sin(q.x*.33+q.z*.2)*.22;float yy=(q.y+wb)/1.3;float bd=floor(yy);float hb=h3(vec3(bd,bd*1.7+.3,3.1));float f=fract(yy);vec3 c=mix(RK1,RK2,.2+.65*hb);c*=1.-.2*smoothstep(.9,1.,f)-.07*smoothstep(.1,0.,f);float k=n3(q*vec3(.8,1.7,.8));c*=.93+.14*k;b=c*vC;em=0.;}
  vec3 col=INT>.5?b*inLight(vW,n):exLight(vW,n,b);col=col*1.18/(1.+col*.32);
  col+=vC*max(em,0.)*1.7;float f=1.-exp(-max(length(vW-CAM)-FG0,0.)*FD);col=mix(col,FC,clamp(f,0.,1.)*(1.-clamp(em,0.,1.)));gl_FragColor=vec4(col,1.);}`],
  chr:[`attribute vec3 p;attribute vec3 n;attribute vec3 c;attribute vec2 e;uniform mat4 VP,M;uniform vec4 AN;uniform float BOB;varying vec3 vN,vC,vW;varying float vE;
@@ -1006,7 +1006,7 @@ const SPACE=[hx('#03060e'),hx('#1d1446'),hx('#0a2a42')];
 function mdlS(x,y,z,sx,sy,sz){return new Float32Array([sx,0,0,0,0,sy,0,0,0,0,sz,0,x,y,z,1])}
 function drawGlass(c,s,col,a){drawBubble(mdlS(c[0],c[1],c[2],s[0],s[1],s[2]),col,a)}
 function instM(q){const p=q.p,t=TIME+q.ph;if(q.k==='rise'||q.k==='rise2'){const ph=TIME*1.4+(q.k==='rise2'?PI:0);return mdl(p[0],p[1]+Math.sin(ph)*.55,p[2])}if(q.k==='gyro')return mdl(p[0],p[1],p[2],t*.9,t*.7,.5);if(q.k==='gyro2')return mdl(p[0],p[1],p[2],-t*.6,.9,t*1.1);if(q.k==='hover')return mdl(p[0],p[1]+Math.sin(t*2)*.12,p[2],t*.4);return mdl(p[0],p[1],p[2],Math.sin(t*.8)*.9,0,0)}
-function elevShell(m,h){const EI=SD.EW-SD.wt,D=SD.D;m.k('#262b36').box(EI/2,h/2,-D-.06,EI+.04,h,.12);m.k('#353a46').box(-.03,h/2,-D/2,.06,h,D).box(EI+.03,h/2,-D/2,.06,h,D);
+function elevShell(m,h){const EI=SD.EW-SD.wt,D=SD.D;m.k('#3a4152').box(EI/2,h/2,-D-.06,EI+.04,h,.12);m.k('#454c5c').box(-.03,h/2,-D/2,.06,h,D).box(EI+.03,h/2,-D/2,.06,h,D);
  m.k('#7a8292').box(.14,h/2,-D+.14,.06,h,.06).box(EI-.14,h/2,-D+.14,.06,h,.06);m.k('#14171d').box(EI/2,h/2,-D+.3,.035,h,.035)}
 let ME=null,MEK='';
 function meModel(){const rc=[];S.rooms.forEach(dk=>dk.forEach(r=>rc.push(r?ROOMS[r.t].lc:'#3a3f4c')));const tur=Math.min(3,all().filter(r=>r.t==='cannon').length),k=S.f+S.decks+rc.join()+tur;
@@ -1139,7 +1139,9 @@ SC.colony={dirty:1,ext:null,int:null,walk:[],inst:[],glows:[],rl:new Uint8Array(
   const rock=(x0,x1,y0,y1,t)=>ex.k(t||'#ffffff',-1).box((x0+x1)/2,(y0+y1)/2,(zf+zb)/2,x1-x0,y1-y0,zf-zb);
   rock(-60,-EW-wt/2,-60,-.5);rock(GW+wt/2,60,-60,-.5);rock(-EW-wt/2,GW+wt/2,-60,yBot);rock(-wt/2,GW+wt/2,Y0,-.5);
   for(let c=0;c<=4;c++)rock(c*CW-wt/2,c*CW+wt/2,yBot,Y0);for(let r=0;r<4;r++){const yb=Y0-(r+1)*DH;rock(0,GW,yb,yb+FT)}
-  rock(-EW-wt/2,-EW+wt/2,yBot,-.5);
+  ex.k('#5a6070').rbox(-EW,(yBot-.5)/2,.13,wt+.1,-.5-yBot,.42,.07,{k:1}).rbox(0,(yBot+Y0)/2,.13,wt+.1,Y0-yBot,.42,.07,{k:1});ex.k('#ffc94d');for(let k=0;k<4;k++)ex.box(-EW,Y0-(k+.5)*DH,.35,.05,DH*.7,.02);
+  {let sd2=11;const r2=()=>{sd2=(sd2*9301+49297)%233280;return sd2/233280};const inLot=(x,y)=>{if(x>-EW-.6&&x<GW+.4&&y>yBot-.4&&y<-.2)return 1;return 0};
+   for(let k=0;k<70;k++){const x=-14+r2()*(GW+26),y=yBot-6+r2()*(-yBot+5.4);if(inLot(x,y))continue;const a=.2+r2()*.35;ex.k(shade(cg.rk[1],-.3+r2()*.35)).sph(x,y,.3,a,a*(.6+r2()*.3),.14,{s:8,r:4})}}
   ex.k(cg.g2).box(0,-.3,(zf-60)/2,140,.42,zf+60);ex.k(cg.g).box(0,-.04,(zf-60)/2+.01,140,.1,zf+60);ex.k(shade(cg.g,-.12)).box(0,-.12,zf+.01,140,.12,.02);
   /* paysage */
   const far=cg.far;ex.k(far).bext(0,0,-46,[[-90,-.2],[90,-.2],[60,9],[20,14],[-15,10],[-55,13],[-90,6]],6,.6);ex.k(shade(far,-.15)).bext(0,0,-28,[[-60,-.2],[60,-.2],[40,5],[12,3.5],[-10,6.5],[-40,4]],5,.5);
@@ -1157,10 +1159,10 @@ SC.colony={dirty:1,ext:null,int:null,walk:[],inst:[],glows:[],rl:new Uint8Array(
   this.pad=null;if(blv('port')){const px=-EW-6.5;ex.k('#3a3f4c').cyl(px,.08,-3.5,2.6,.16,{s:28});ex.k('#ffcf4d',.7,1.5).tor(px,.17,-3.5,2.3,.05,{s:30,t:4});this.pad=[px,.25,-3.5]}
   /* ascenseur + galeries */
   it.push(-EW+wt/2,yBot,0);elevShell(it,-.5-yBot);it.pop();
-  for(let r=0;r<4;r++){rlSet(rl,7,r,'#ffe0b0',.7);const yF=Y0-(r+1)*DH+FT;it.k('#4a505e').box(-EW/2,yF-.04,-D+.42,EW-wt,.08,.6)}
+  for(let r=0;r<4;r++){rlSet(rl,7,r,'#ffe8c8',1.05);const yF=Y0-(r+1)*DH+FT;it.k('#4a505e').box(-EW/2,yF-.04,-D+.42,EW-wt,.08,.6)}
   let li=0;const looks=()=>9+((li++)%6);
   for(let i=0;i<16;i++){const lp=lotPos(i),b=S.col.lots[i],op=LOT.indexOf(i)<nOpen,ctr=[lp.x0+W/2,lp.y0+H/2,zf];
-   if(!op){rock(lp.x0-.02,lp.x0+W+.02,lp.y0-.02,lp.y0+H+.02);A.push(anc(`<span class="lotb lk">${ic('lock')}</span>`,ctr,'translate(-50%,-50%)'));continue}
+   if(!op){rock(lp.x0-.02,lp.x0+W+.02,lp.y0-.02,lp.y0+H+.02);if(LOT.indexOf(i)<(OPEN[hl]||16))A.push(anc(`<span class="lotb lk">${ic('lock')}</span>`,ctr,'translate(-50%,-50%)'));continue}
    it.push(lp.x0,lp.y0,0);
    if(!b){chamberShell(it,null,1);it.pop();rlSet(rl,lp.col,lp.row,'#ffc070',.85);A.push(anc(`<button class="lotb" data-a="lotgo" data-i="${i}" aria-label="Construire ici">${ic('plus')}</button>`,ctr,'translate(-50%,-50%)'));continue}
    const Bd=BLD[b.t];chamberShell(it,Bd,0);BLD4[b.t](it,b.l);it.pop();rlSet(rl,lp.col,lp.row,Bd.lc,Bd.li);
@@ -1171,12 +1173,12 @@ SC.colony={dirty:1,ext:null,int:null,walk:[],inst:[],glows:[],rl:new Uint8Array(
    if(b.t==='crystal')this.glows.push({p:[lp.x0+W/2,lp.y0+1.0,-1.8],s:1.5,c:hx('#5fe0e8'),a:.3,pu:1.4});if(b.t==='hq')this.glows.push({p:[lp.x0+W/2,lp.y0+1.3,-1.6],s:1.1,c:hx('#9ff0ff'),a:.3,pu:2})}
   this.ext=mkMesh(ex.a);this.int=mkMesh(it.a);this.lay={left:-EW-8,right:GW+6,top:5,bot:yBot-1,GW};setAnc(A)},
  home(){cam.fov=.62;if(!S||!S.col){cam.fov=.87;cam.g={t:[0,-2.6,0],yaw:0,pitch:.25,dist:12.5};return}const tF=Math.tan(cam.fov/2),as=VW/VH,w=SD.EW+4*CSD.CW+1.0,d=(w/2)/(tF*as);this.fitD=d;
-  cam.g={t:[(4*CSD.CW-SD.EW)/2,CSD.Y0-SD.DH*1.6,-1.2],yaw:.06,pitch:.07,dist:d}},
+  cam.g={t:[(4*CSD.CW-SD.EW)/2,CSD.Y0-SD.DH*1.6,-1.2],yaw:.015,pitch:.06,dist:d}},
  drag(dx,dy){if(!S.col){cam.g.yaw-=dx*.006;return}const k=2*cam.g.dist*Math.tan(cam.fov/2)/VH,L=this.lay;cam.g.t[0]=clamp(cam.g.t[0]-dx*k,L.left,L.right);cam.g.t[1]=clamp(cam.g.t[1]+dy*k,L.bot,L.top)},
  zoom(f){if(!S.col)return;cam.g.dist=clamp(cam.g.dist*f,4.2,this.fitD*1.5)},
  tap(x,y){if(!S||!S.col)return;for(let i=0;i<16;i++){const lp=lotPos(i),pts=[[lp.x0,lp.y0,.3],[lp.x0+CSD.W,lp.y0,.3],[lp.x0+CSD.W,lp.y0+SD.H,.3],[lp.x0,lp.y0+SD.H,.3]].map(proj);if(pts.some(p=>!p))continue;
    if(inPoly(x,y,pts)){this.focus(i);openS(()=>shLot(i));return}}},
- focus(i){this.sel=i;const lp=lotPos(i),tF=Math.tan(cam.fov/2),as=VW/VH,d=clamp((CSD.W+.9)/2/(tF*as),4.2,40);focusCam({t:[lp.x0+CSD.W/2,lp.y0+SD.H/2-d*tF*.32,-1.2],yaw:.05,pitch:.04,dist:d})},
+ focus(i){this.sel=i;const lp=lotPos(i),tF=Math.tan(cam.fov/2),as=VW/VH,d=clamp((CSD.W+.9)/2/(tF*as),4.2,40);focusCam({t:[lp.x0+CSD.W/2,lp.y0+SD.H/2-d*tF*.32,-1.2],yaw:.02,pitch:.04,dist:d})},
  update(dt){for(const w of this.walk)stepW(w,dt);if(S&&S.col)stepCar(this.car,4,j=>CSD.Y0-(j+1)*SD.DH+SD.FT,dt)},
  draw(){if(!S)return;
   if(!S.col){LG={L:[0,1,0],LC:hx('#fff0d6'),AT:[.3,.3,.34],AB:[.1,.1,.12],RIM:[.1,.15,.3],FC:[0,0,0],FD:0};drawSky(0,...SPACE);const id=P(S.loc).co?S.loc:'nereide',sun=[-30,25,30];glow(FA,[-60,40,-80],18,hx('#ffd8a0'),.4);drawPlanet(id,[0,0,0],2.4,sun);return}
