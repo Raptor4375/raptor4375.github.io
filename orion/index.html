@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://raptor4375.github.io/orion/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://raptor4375.github.io/orion/og.png">
-<script>window.ORION_V='20261214221155'</script>
+<script>window.ORION_V='20261214222616'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -393,6 +393,8 @@ body.shopen #bub{opacity:.35}
 .mo-dents{background:linear-gradient(180deg,#3e4352 0 40%,#1a0a10 40% 70%,#3e4352 70%)!important;position:relative}
 .lkbar{position:sticky;bottom:0;margin-top:10px;padding-top:6px;background:linear-gradient(180deg,transparent,rgba(11,17,32,.98) 30%)}
 .okp{display:flex;align-items:center;gap:6px;color:var(--good)!important;font-weight:700}.okp .ic{width:16px;height:16px}
+.chip.xp.full{color:#1d1405;background:linear-gradient(180deg,#ffd76a,#e0a020);border-color:transparent}.chip.xp.full .ic{color:#1d1405}
+.lotb.lk{pointer-events:auto;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1489,11 +1491,12 @@ SC.colony={dirty:1,ext:null,int:null,ag:{},glows:[],rl:new Uint8Array(256),rl0:n
   it.push(-EW+wt/2,yBot,0);elevShell(it,-.5-yBot,[0,1,2,3].map(r=>CROW(r)-yBot));it.pop();
   for(let r=0;r<4;r++){rlSet(rl,7,r,'#ffe8c8',1.05);const yF=Y0-(r+1)*DH+FT;it.k('#4a505e').box(-EW/2,yF-.04,-D+.42,EW-wt-.02,.08,.6)}
   const BEDS=[],ST={},GRID={};this.GRID=GRID;
-  for(let r=0;r<4;r++){const y=Y0-(r+1)*DH+FT*.42;ex.k('#8a6a50',-3).cyl(GW/2-EW/2,y,.4,.07,GW+EW+.6,{az:PI/2,s:12});ex.k('#3a4152').cyl(GW/2-EW/2,y-.13,.36,.03,GW+EW+.4,{az:PI/2,s:8});
+  const opn=(r,c)=>{const s0=LOT.findIndex(i=>{const q=lotPos(i);return q.row===r&&q.col===c});return s0>=0&&s0<nOpen};
+  for(let r=0;r<4;r++){if(![0,1,2,3].some(c=>opn(r,c)))continue;const y=Y0-(r+1)*DH+FT*.42;ex.k('#8a6a50',-3).cyl(GW/2-EW/2,y,.4,.07,GW+EW+.6,{az:PI/2,s:12});ex.k('#3a4152').cyl(GW/2-EW/2,y-.13,.36,.03,GW+EW+.4,{az:PI/2,s:8});
    for(let x=-EW+.3;x<GW;x+=1.65){ex.k('#4a5060').rbox(x,y,.4,.1,.2,.2,.03,{k:1})}
-   for(let c=1;c<4;c++){const lx=c*CW,ly=Y0-(r+1)*DH+FT+1.95;ex.k('#3a4152').rbox(lx,ly,.36,.12,.18,.12,.03,{k:1});ex.k('#ffd890',1.2,1.4).sph(lx,ly-.02,.43,.05)}}
+   for(let c=1;c<4;c++){if(!opn(r,c-1)&&!opn(r,c))continue;const lx=c*CW,ly=Y0-(r+1)*DH+FT+1.95;ex.k('#3a4152').rbox(lx,ly,.36,.12,.18,.12,.03,{k:1});ex.k('#ffd890',1.2,1.4).sph(lx,ly-.02,.43,.05)}}
   for(let i=0;i<16;i++){const lp=lotPos(i),b=S.col.lots[i],op=LOT.indexOf(i)<nOpen,ctr=[lp.x0+W/2,lp.y0+H/2,zf];
-   if(!op){tun(lp.x0-.1,lp.x0+W+.1,lp.y0-.1,lp.y0+H+.1,[lp.y0-.02]);if(LOT.indexOf(i)<(OPEN[hl]||16))A.push(anc(`<span class="lotb lk">${ic('lock')}</span>`,ctr,'translate(-50%,-50%)'));continue}
+   if(!op){tun(lp.x0-.1,lp.x0+W+.1,lp.y0-.1,lp.y0+H+.1,[lp.y0-.02]);if(LOT.indexOf(i)<(OPEN[hl]||16))A.push(anc(`<button class="lotb lk" data-a="lotgo" data-i="${i}" aria-label="Terrain verrouillé">${ic('lock')}</button>`,ctr,'translate(-50%,-50%)'));continue}
    {const fc=b&&BLD[b.t].wl!=='rock'?'#596070':'#6a4a2a',fe=b&&BLD[b.t].wl!=='rock'?-3:0;ex.k(fc,fe).rbox(lp.x0+W/2,lp.y0+H+.07,.27,W+.34,.18,.16,.05,{k:2}).rbox(lp.x0+W/2,lp.y0-.05,.27,W+.34,.12,.16,.04,{k:2}).rbox(lp.x0-.06,lp.y0+H/2,.27,.16,H+.2,.16,.05,{k:2}).rbox(lp.x0+W+.06,lp.y0+H/2,.27,.16,H+.2,.16,.05,{k:2});
     if(b&&BLD[b.t].wl!=='rock'){ex.k('#c9ced8');for(const x of [lp.x0+.1,lp.x0+W-.1])for(const y of [lp.y0+.1,lp.y0+H-.05])ex.sph(x,y,.36,.025)}}
    it.push(lp.x0,lp.y0,0);
@@ -1861,7 +1864,7 @@ function tow(){const c=Math.min(200,Math.floor(S.res.cr));S.res.cr-=c;S.loc='hq'
 function shMarket(){const d=D(),miss=Math.max(0,Math.ceil(d.hull-S.hull)),rc=Math.ceil(miss*1.5);
  return `${head('coin','#f2b134','Marché et réparations',esc(pn(S.loc)))}
  <div class="mk"><div><b>Coque</b><small>${fmt(S.hull)} / ${d.hull}</small></div><button class="b" data-a="repair" ${miss?'':'disabled'}>${ic('wrench')}${miss?`Réparer · ${fmt(rc)}`:'Intacte'}</button></div>
- <div class="mk"><div><b>Minerai</b><small>2 crédits l’unité · ${fmt(S.res.ore)} en soute</small></div><button class="b" data-a="sell" data-k="ore" data-n="50">Vendre 50</button><button class="b" data-a="sell" data-k="ore" data-n="all">Tout</button></div>
+ <div class="mk"><div><b>Minerai</b><small>vente 2 cr · achat ${BUYP.ore} cr · ${fmt(S.res.ore)} en soute</small></div><button class="b" data-a="sell" data-k="ore" data-n="50">Vendre 50</button><button class="b" data-a="buyr" data-k="ore" data-n="50">Acheter 50</button></div>
  <div class="mk"><div><b>Cristaux</b><small>15 crédits l’unité · ${fmt(S.res.cry)} en soute</small></div><button class="b" data-a="sell" data-k="cry" data-n="5">Vendre 5</button><button class="b" data-a="sell" data-k="cry" data-n="all">Tout</button></div>
  <div class="mk"><div><b>Carburant</b><small>3 crédits l’unité · ${fmt(S.res.fuel)} / ${fmt(d.cap)}</small></div><button class="b" data-a="buy" data-n="20">+20</button><button class="b" data-a="buy" data-n="max">Plein</button></div>`}
 const PRICE={ore:2,cry:15};
@@ -1871,11 +1874,12 @@ function repair(){const d=D(),miss=Math.ceil(d.hull-S.hull);if(miss<1)return;con
 
 /* --- colonie --- */
 function shLot(i){const b=S.col.lots[i],hl=blv('hq'),pos=LOT.indexOf(i);
- if(pos>=OPEN[hl-1]){const need=OPEN.findIndex(n=>pos<n)+1;return head('lock','#d9c8a3','Terrain verrouillé',esc(S.col.nm))+`<p>Améliore le centre de commandement au niveau ${need} pour bâtir ici.</p><button class="b o w" data-a="lotgo" data-i="5">Voir le centre de commandement</button>`}
- if(!b){const has=t=>S.col.lots.some(x=>x&&x.t===t);return head('plus','var(--ac)','Nouveau bâtiment',`Terrain ${i+1}`)+`<div class="list">${Object.entries(BLD).filter(([k,Bd])=>k!=='hq'&&!(Bd.uniq&&has(k))).map(([k,Bd])=>{const c=cost(Bd.cost,1);return `<button class="li" data-a="bBuild" data-t="${k}" data-i="${i}" ${can(c)?'':'aria-disabled="true"'}><span class="sic" style="--c:${Bd.c}">${ic(Bd.i)}</span><span class="lt"><b>${Bd.n}</b><small>${Bd.d}</small><span class="cps">${chips(c)}</span></span></button>`}).join('')}</div>`}
+ if(pos>=OPEN[hl-1]){const need=OPEN.findIndex(n=>pos<n)+1,hq=S.col.lots.findIndex(b=>b&&b.t==='hq');return head('lock','#d9c8a3','Terrain verrouillé',esc(S.col.nm))+`<p>Cette case est encore dans la roche. Améliore le Centre de commandement au niveau ${need} pour la creuser et bâtir ici.</p><p class="mut">Chaque niveau du Centre débloque de nouveaux terrains.</p><button class="b o w" data-a="lotgo" data-i="${hq}">${ic('up')}Aller au Centre de commandement</button>`}
+ if(!b){const has=t=>S.col.lots.some(x=>x&&x.t===t);return head('plus','var(--ac)','Nouveau bâtiment',`Terrain ${i+1}`)+`<div class="list">${Object.entries(BLD).filter(([k,Bd])=>k!=='hq'&&!(Bd.uniq&&has(k))).map(([k,Bd])=>{const c=cost(Bd.cost,1);return `<button class="li" data-a="bBuild" data-t="${k}" data-i="${i}" ${can(c)?'':'aria-disabled="true"'}><span class="sic" style="--c:${Bd.c}">${ic(Bd.i)}</span><span class="lt"><b>${Bd.n}</b><small>${Bd.d}</small><span class="cps">${chips(c)}</span></span></button>`}).join('')}</div>${S.res.ore<150||S.res.cry<10?supplyBox():''}`}
  const Bd=BLD[b.t],mx=b.t==='hq'?5:hl,c=cost(Bd.cost,b.t==='hq'?1.8**(b.l-1):1.8**b.l);
  return head(Bd.i,Bd.c,Bd.n,`Niveau ${b.l} / ${mx}`)+`<p>${Bd.d}</p><p class="eff">${bTxt(b,CD())}</p>${JOB[b.t]?teamBox(i):''}
  ${b.l<mx?`<button class="b o w" data-a="bUp" data-i="${i}">${ic('up')}Niveau ${b.l+1} <span class="cps">${chips(c)}</span></button>`:`<p class="mut">${b.t==='hq'||b.l>=5?'Niveau maximum atteint.':'Améliore le centre de commandement pour aller plus loin.'}</p>`}
+ ${b.t==='hq'&&b.l<mx&&!can(c)?`<p class="warnp">Il manque des ressources pour agrandir le Centre. Achète-les juste en dessous, ou lance une extraction depuis la Galaxie.</p>`:''}${b.t==='hq'?supplyBox():''}
  ${b.t!=='hq'?`<button class="b g w" data-a="bDemo" data-i="${i}">${ic('trash')}Démolir (50 % remboursés)</button>`:''}`}
 function shLList(){const hl=blv('hq');return `${head('list','var(--ac)','Terrains',esc(S.col.nm))}<div class="list">${S.col.lots.map((b,i)=>{const op=LOT.indexOf(i)<OPEN[hl-1],Bd=b?BLD[b.t]:null;return `<button class="li" data-a="lotgo" data-i="${i}"><span class="sic" style="--c:${Bd?Bd.c:op?'var(--cr2)':'var(--cr3)'}">${ic(Bd?Bd.i:op?'plus':'lock')}</span><span class="lt"><b>${Bd?Bd.n+' · niv. '+b.l:op?'Terrain libre':'Terrain verrouillé'}</b><small>Terrain ${i+1}</small></span></button>`}).join('')}</div>`}
 function bBuild(t,i){const c=cost(BLD[t].cost,1);if(!can(c))return toast('Ressources insuffisantes.','bad');pay(c);S.col.lots[i]={t,l:1};addXP(8);closeSheet();toast(`Construction terminée : ${BLD[t].n}`,'ok');render();fxLot(i);ev('bbuild',{t})}
@@ -1899,9 +1903,9 @@ function cStatus(c){const C=S.col,now=Date.now();if(c.ex){const E=C.exp;return E
  if(sleepsNow(c,now))return 'Dort à poings fermés';const b=c.job!==null?C.lots[c.job]:null;if(b)return `${c.g==='f'?JOB[b.t].vf:JOB[b.t].v} · ${BLD[b.t].n}`;return 'Temps libre'}
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return s>=3600?`${Math.floor(s/3600)} h ${String(Math.floor(s%3600/60)).padStart(2,'0')}`:`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 function hudCol(){if(!S.col)return `<div class="colempty pnl"><h2>Pas encore de colonie</h2><p>Voyage jusqu’à une planète habitable, puis touche « Fonder ma colonie ici ». La colonie se creuse sous la surface, salle après salle. Coût : <span class="cps">${chips({cr:600,ore:150})}</span></p><div class="list">${PL.filter(p=>p.co).map(p=>`<button class="li" data-a="planet" data-id="${p.id}"><span class="sic" style="--c:${PLV[p.id].atm}">${ic('planet')}</span><span class="lt"><b>${p.n}</b><small>${p.t} · bonus ${Object.keys(p.yl).map(k=>RES[k].n.toLowerCase()).join(' et ')}${p.r>S.rank?' · rang '+FAC[S.f].ranks[p.r]:''}</small></span></button>`).join('')}</div></div>`;
- const c=CD(),p=P(S.col.pl),hl=blv('hq'),now=Date.now(),E=S.col.exp,nt=sleepHrs(hourAt(now)),idle=ppl().filter(q=>q.job===null&&!q.ex).length;
+ const c=CD(),p=P(S.col.pl),hl=blv('hq'),now=Date.now(),E=S.col.exp,nt=sleepHrs(hourAt(now)),idle=ppl().filter(q=>q.job===null&&!q.ex).length,full=freeLots()===0;
  return `<div class="splate"><b>${esc(S.col.nm)}</b><small>${TIER[hl-1]} · ${p.n}</small><span class="clk ${nt?'nt':''}" id="c-clk">${ic(nt?'moon':'sun')}<b>${clockTxt(now)}</b></span></div>
- <div class="bstats"><span class="chip">${ic('crew')}${c.pop}/${c.beds} colons</span><span class="chip">${ic('shield')}${c.def}</span>${RK.filter(k=>c.rt[k]>0).map(k=>`<span class="chip" style="color:${RES[k].c}">${ic(RES[k].i)}+${f1(c.rt[k]*60)}/min</span>`).join('')}${nt?`<span class="chip nt">${ic('moon')}La colonie dort · production ×0,5</span>`:''}${idle?`<span class="chip warn">${ic('crew')}${idle} sans poste</span>`:''}
+ <div class="bstats"><span class="chip">${ic('crew')}${c.pop}/${c.beds} colons</span><span class="chip">${ic('shield')}${c.def}</span>${RK.filter(k=>c.rt[k]>0).map(k=>`<span class="chip" style="color:${RES[k].c}">${ic(RES[k].i)}+${f1(c.rt[k]*60)}/min</span>`).join('')}${nt?`<span class="chip nt">${ic('moon')}La colonie dort · production ×0,5</span>`:''}${idle?`<span class="chip warn">${ic('crew')}${idle} sans poste</span>`:''}${full&&hl<5?`<button class="chip xp full" data-a="lotgo" data-i="${S.col.lots.findIndex(b=>b&&b.t==='hq')}">${ic('up')}<span>Plus de place : agrandis le Centre</span></button>`:''}
  ${E?`<button class="chip xp ${expDone()?'done':''}" data-a="cexp" id="c-exp">${ic('pin')}<span>${expDone()?'Expédition de retour !':'Expédition · '+mmss(E.t1-now)}</span></button>`:''}</div>
  <div class="bot"><button class="b o" data-a="crec">${ic('plus')}Recruter</button><button class="b" data-a="cppl" aria-label="Colons">${ic('crew')}<span class="lbl">Colons</span></button><button class="b" data-a="cexp" aria-label="Expédition">${ic('pin')}<span class="lbl">Explorer</span></button><span class="sp"></span><button class="b sq" data-a="llist" aria-label="Liste des terrains">${ic('list')}</button></div>`}
 let COLNT=null;
@@ -1948,6 +1952,14 @@ function shExp(){const C=S.col,E=C.exp,now=Date.now();
  <h4 class="jh">Destination</h4><div class="list">${EXT.map((t,k)=>`<button class="li sm ${XS.k===k?'on':''}" data-a="cxk" data-k="${k}"><span class="sic" style="--c:#8fe0a0">${ic(t.ic)}</span><span class="lt"><b>${dn[k]}</b><small>${t.n} · ${t.min} min · butin ${['modeste','correct','énorme'][k]}${k?' · objets rares possibles':''}</small></span><span class="cps">${chips(t.cost)}</span></button>`).join('')}</div>
  <h4 class="jh">Équipe <em>${XS.who.length}/3</em> <small>· le Flair aide à trouver des cristaux</small></h4><div class="team">${av.map(c=>`<button class="tm ${XS.who.includes(c.id)?'on':''}" data-a="cxw" data-id="${c.id}">${avB(c)}<b>${esc(c.n)}</b><small>${ic('gem')}${c.s.l} · ${trN(c)}</small></button>`).join('')}</div>
  <p class="mut">Les membres de l’expédition quittent leur poste le temps du voyage.</p><button class="b o w" data-a="cxgo" ${XS.who.length&&can(T.cost)?'':'aria-disabled="true"'}>${ic('run')}Partir (${T.min} min)</button>`}
+/* terrains ouverts encore vides */
+function freeLots(){if(!S.col)return 0;const n=OPEN[blv('hq')-1];return S.col.lots.filter((b,i)=>!b&&LOT.indexOf(i)<n).length}
+/* ravitaillement : acheter du minerai ou des cristaux avec des crédits */
+const BUYP={ore:3,cry:25};
+function buyRes(k,n){const cap=D().cap,room=Math.max(0,Math.floor(cap-S.res[k])),q=Math.min(+n,room,Math.floor(S.res.cr/BUYP[k]));if(room<1)return toast('Entrepôts pleins pour cette ressource.','bad');if(q<1)return toast('Pas assez de crédits.','bad');
+ S.res.cr-=q*BUYP[k];S.res[k]+=q;toast(`+${q} ${RES[k].n.toLowerCase()}`,'ok');refreshS();live();ev('trade')}
+const supplyBox=()=>`<h4 class="jh">Ravitaillement</h4><div class="mk"><div><b>Minerai</b><small>${BUYP.ore} crédits l’unité · ${fmt(S.res.ore)} en stock</small></div><button class="b" data-a="buyr" data-k="ore" data-n="50">+50</button><button class="b" data-a="buyr" data-k="ore" data-n="200">+200</button></div>
+ <div class="mk"><div><b>Cristaux</b><small>${BUYP.cry} crédits l’unité · ${fmt(S.res.cry)} en stock</small></div><button class="b" data-a="buyr" data-k="cry" data-n="5">+5</button><button class="b" data-a="buyr" data-k="cry" data-n="20">+20</button></div>`;
 /* ================= combat ================= */
 function mkEnemy(d,pl){if(d===5)return {n:'Le Léviathan',art:'boss',hp:520,mx:520,atk:26,shd:90,smx:90,boss:1,lo:{cr:2500,ore:300,cry:120},xp:400};
  const al=(pl&&pl.alien)||(d>=2&&Math.random()<.25),n=al?['Essaim Xel','Essaim Xel','Sentinelle Xel','Ruche Xel'][d-1]:FAC[S.f].foe[d-1],hp=Math.round(25+d*30+R(0,8*d)),smx=d*8;
@@ -2167,7 +2179,7 @@ const COACH={
   return navTo('galaxy','Ouvre la Galaxie')||(shOpen()?['[data-a=travel]','Voyage vers cette planète']:['[data-a=planet][data-id=nereide]','Néréide est une bonne première colonie'])},
  colrec:()=>navTo('colony','Ouvre ta Colonie')||(shOpen()?(vis('[data-a=chire]:not([aria-disabled])')?['[data-a=chire]:not([aria-disabled])','Choisis ton colon']:['[data-a=close]','Ferme ce panneau']):['[data-a=crec]','Recrute un colon']),
  colassign:()=>navTo('colony','Ouvre ta Colonie')||(shOpen()?(vis('[data-a=casg]')?['[data-a=casg]','Touche une place libre']:vis('[data-a=cjob][data-back]')?['[data-a=cjob][data-back]','Choisis qui affecter']:['[data-a=close]','Ferme ce panneau']):['.an .rl[data-t=mine]','Touche la Mine']),
- lot:()=>navTo('colony','Ouvre ta Colonie')||(shOpen()?['.li[data-a=bBuild]:not([aria-disabled])','Choisis un bâtiment']:['.lotb:not(.lk)','Touche une case libre']),
+ lot:()=>navTo('colony','Ouvre ta Colonie')||(freeLots()>0?(shOpen()?(vis('.li[data-a=bBuild]:not([aria-disabled])')?['.li[data-a=bBuild]:not([aria-disabled])','Choisis un bâtiment']:['[data-a=buyr][data-k=ore][data-n="50"]','Achète du minerai pour construire']):['.lotb:not(.lk)','Touche une case libre']):(shOpen()?(vis('[data-a=bUp]')&&can(cost(BLD.hq.cost,1.8**(blv('hq')-1)))?['[data-a=bUp]','Agrandis le Centre pour creuser de nouvelles cases']:vis('[data-a=buyr][data-k=ore]')?['[data-a=buyr][data-k=ore][data-n="200"]','Achète du minerai pour agrandir']:['[data-a=close]','Ferme ce panneau']):['.chip.full','Plus de place : agrandis le Centre'])),
  room:()=>navTo('ship','Retourne au vaisseau')||(shOpen()?['[data-a=upRoom]','Améliore la salle']:['.an .rl:not(.brg)','Touche une salle']),
  expand:()=>navTo('ship','Retourne au vaisseau')||(shOpen()?['[data-a=doExpand]','Agrandis le vaisseau']:['[data-a=expand]','Touche Agrandir'])};
 function coachHide(){$('#coach').hidden=true}
@@ -2242,6 +2254,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
   case'lkp':lkPick(el.dataset.k,el.dataset.v);break;
   case'lkbuy':{if(el.getAttribute('aria-disabled')==='true'){const T=lkTotal();return toast(T.rare?'Cet élément se trouve en expédition, pas au marché.':`Silhouette débloquée au rang ${FAC[S.f].ranks[T.rk]}.`,'bad')}lkBuy();break}
   case'lkrev':PV=null;MEK='';SC.ship.dirty=1;refreshS();break;
+  case'buyr':buyRes(el.dataset.k,el.dataset.n);break;
   case'crec':openS(shRecruit,1);break;
   case'cppl':openS(shPeople,1);break;
   case'cexp':openS(shExp,1);break;
