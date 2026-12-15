@@ -4,6 +4,8 @@ Ton vaisseau vu en coupe façon Fallout Shelter : ajoute des salles, recrute ton
 
 En combat, vise les armes, les boucliers ou les moteurs ennemis ; chaque boss a ses phases. Les pillards attaquent ta colonie en direct : tape leurs vaisseaux pour aider tes tourelles.
 
+En voyage, des rencontres t’attendent : épaves à fouiller salle par salle, marchands, météores, capsules de survie… Remplis ton codex et expose tes trophées dans ta salle des trophées.
+
 Dans la colonie, chaque colon a sa tête et son caractère : recrute-les, donne-leur un poste, regarde-les dormir la nuit et envoie-les en expédition. Au chantier naval, change la silhouette, la peinture et les réacteurs de ton vaisseau.
 
 👉 Jouer : https://raptor4375.github.io/orion/
