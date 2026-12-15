@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://raptor4375.github.io/orion/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://raptor4375.github.io/orion/og.png">
-<script>window.ORION_V='20261215082335'</script>
+<script>window.ORION_V='20261215090150'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -1662,16 +1662,20 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
 function setScene(s){scene=s;PRT.length=0;cam.home=null;if(s!=='colony'){const bb=$('#bub');if(bb)bb.textContent='';SC.colony.bel={}}const sc=SC[s];if(!HAS3D||!sc)return;vrect();sc.dirty=0;sc.build&&sc.build();sc.home&&sc.home();cam.t=cam.g.t.slice();cam.yaw=cam.g.yaw+(s==='ship'||s==='colony'?.03:.25);cam.pitch=cam.g.pitch;cam.dist=cam.g.dist*1.25}
 
 /* ================= entrées tactiles ================= */
-const stg=$('#stage'),ptr=new Map();let drg=null,pinch=0;
+const stg=$('#stage'),ptr=new Map();let drg=null,pinch=0,eatT=-1e9;
+const ptrReset=()=>{ptr.clear();drg=null;pinch=0};
 function scn(){return SC[scene]}
 const NOPTR='button,.pnl,.bot,#obj,.locp,.dos,.colempty';
-stg.addEventListener('pointerdown',e=>{if(e.target.closest(NOPTR)||!S)return;stg.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
+stg.addEventListener('pointerdown',e=>{if(e.target.closest(NOPTR)||!S)return;if(e.isPrimary)ptrReset();try{stg.setPointerCapture(e.pointerId)}catch(er){}ptr.set(e.pointerId,[e.clientX,e.clientY]);
  if(ptr.size===1)drg={x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,t:performance.now(),mv:0};else if(ptr.size===2){const [a,b]=[...ptr.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);drg=null}});
 stg.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,[e.clientX,e.clientY]);
  if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0&&d>0&&scn().zoom)scn().zoom(pinch/d);pinch=d;return}
  if(drg){const dx=e.clientX-drg.x,dy=e.clientY-drg.y;drg.x=e.clientX;drg.y=e.clientY;if(Math.hypot(e.clientX-drg.x0,e.clientY-drg.y0)>7)drg.mv=1;if(drg.mv&&scn().drag){if(cam.home&&(scene==='ship'||scene==='colony')){cam.home=null;closeSheet(1)}scn().drag(dx,dy)}}});
-function endP(e){if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(drg&&!drg.mv&&performance.now()-drg.t<500&&scn().tap){const r=stg.getBoundingClientRect();scn().tap(e.clientX-r.left,e.clientY-r.top)}if(ptr.size<2)pinch=0;if(!ptr.size)drg=null}
-stg.addEventListener('pointerup',endP);stg.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);drg=null;pinch=0});
+function endP(e){if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(drg&&!drg.mv&&performance.now()-drg.t<500&&scn().tap){const r=stg.getBoundingClientRect();eatT=performance.now();scn().tap(e.clientX-r.left,e.clientY-r.top)}if(ptr.size<2)pinch=0;if(!ptr.size)drg=null}
+stg.addEventListener('pointerup',endP);
+/* sur téléphone, le « clic » émis après un toucher arrive une fois le panneau ouvert : on l’empêche */
+stg.addEventListener('touchend',e=>{if(performance.now()-eatT<450&&e.cancelable)e.preventDefault()},{passive:false});
+addEventListener('blur',ptrReset);document.addEventListener('visibilitychange',ptrReset);stg.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);drg=null;pinch=0});
 stg.addEventListener('wheel',e=>{if(!S||e.target.closest('.dos,.colempty'))return;e.preventDefault();if(scn().zoom)scn().zoom(1+clamp(e.deltaY,-100,100)*.0015)},{passive:false});
 
 /* chantier : poussière et étincelles quand on construit ou améliore */
@@ -2228,7 +2232,7 @@ function plNext(){if(PLI<PROLOG.length-1){PLI++;plShow()}else plEnd()}
 function plEnd(){PRO=0;$('#prolog').hidden=true;$('#intro').hidden=false;cam.g={t:[0,-2.2,-2.2],yaw:cam.g.yaw,pitch:1.0,dist:30}}
 /* ================= événements ================= */
 function confirmBtn(el,a,txt){el.dataset.a=a;el.classList.add('warn');el.textContent=txt}
-document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,di=+el.dataset.d,si=+el.dataset.s,ii=+el.dataset.i;
+document.addEventListener('click',e=>{if(performance.now()-eatT<380)return;const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,di=+el.dataset.d,si=+el.dataset.s,ii=+el.dataset.i;
  switch(a){
   case'newg':if(load()&&!el.dataset.ok){el.dataset.ok=1;el.textContent='Toucher encore : effacer la partie';el.classList.add('warn');return}try{localStorage.removeItem(KEY)}catch(err){}S=null;prolog();break;
   case'cont':{const s=load();if(!s)return;S=fix(s);startGame();break}
@@ -2353,7 +2357,7 @@ function boot(data){resize();try{if(gl){initGL();HAS3D=true}}catch(err){HAS3D=fa
  requestAnimationFrame(frame);setScene('title');
  if(data&&data.f){S=fix(data);startGame();return}
  if(load()){$('#t-cont').hidden=false}else $('#t-new').classList.add('o');updInstall()}
-if(location.search.indexOf('dbg')>=0)window.__co={get S(){return S},SC,cam,proj,setScene,ROOM4,BLD4,MB,get scene(){return scene},ev,storyCheck,DLG,get B(){return B},MI,battle,SPECIAL,dlgEnd,go,render,BL,get QS(){return QS},travel,extract,found,bBuild,act,mkEnemy,fix,save,startGame,closeSheet,openS,shLot,shPlanet};
+if(location.search.indexOf('dbg')>=0)window.__co={get S(){return S},get PTR(){return ptr},SD,inPoly,get DRG(){return drg},SC,cam,proj,setScene,ROOM4,BLD4,MB,get scene(){return scene},ev,storyCheck,DLG,get B(){return B},MI,battle,SPECIAL,dlgEnd,go,render,BL,get QS(){return QS},travel,extract,found,bBuild,act,mkEnemy,fix,save,startGame,closeSheet,openS,shLot,shPlanet};
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>S||{});
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data||{});
