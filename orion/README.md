@@ -1,6 +1,8 @@
 # Confins d’Orion · jeu spatial
 
-Ton vaisseau vu en coupe façon Fallout Shelter : ajoute des salles, recrute ton équipage, creuse ta colonie sous une planète et affronte le Léviathan de l’Abysse. Une histoire en 6 chapitres sert de tutoriel.
+Ton vaisseau vu en coupe façon Fallout Shelter : ajoute des salles, recrute ton équipage, creuse ta colonie sous une planète et affronte le Léviathan de l’Abysse, puis la Reine qui se cache au-delà du Voile. Une histoire en 8 chapitres sert de tutoriel.
+
+En combat, vise les armes, les boucliers ou les moteurs ennemis ; chaque boss a ses phases. Les pillards attaquent ta colonie en direct : tape leurs vaisseaux pour aider tes tourelles.
 
 Dans la colonie, chaque colon a sa tête et son caractère : recrute-les, donne-leur un poste, regarde-les dormir la nuit et envoie-les en expédition. Au chantier naval, change la silhouette, la peinture et les réacteurs de ton vaisseau.
 
@@ -8,4 +10,4 @@ Dans la colonie, chaque colon a sa tête et son caractère : recrute-les, donne-
 
 Sur téléphone : ouvre le lien, puis « Installer l’application » / « Ajouter à l’écran d’accueil ».
 
-Ta partie est sauvegardée sur ton appareil. Pour la déplacer : Capitaine → « Transférer ma partie », puis « J’ai un code de sauvegarde » sur l’écran titre de l’autre appareil.
+Ta partie est sauvegardée sur ton appareil. Pour la garder ou la déplacer : Capitaine → « Sauvegarder ma partie » te donne un lien à ouvrir sur n’importe quel appareil.
