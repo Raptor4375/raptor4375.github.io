@@ -6,6 +6,8 @@ En combat, vise les armes, les boucliers ou les moteurs ennemis ; chaque boss a 
 
 En voyage, des rencontres t’attendent : épaves à fouiller salle par salle, marchands, météores, capsules de survie… Remplis ton codex et expose tes trophées dans ta salle des trophées.
 
+Construis un bar, une serre ou un téléporteur, et fais avancer l’arbre de recherche du Labo : 16 technologies pour l’industrie, l’armement, la défense et l’exploration.
+
 Dans la colonie, chaque colon a sa tête et son caractère : recrute-les, donne-leur un poste, regarde-les dormir la nuit et envoie-les en expédition. Au chantier naval, change la silhouette, la peinture et les réacteurs de ton vaisseau.
 
 👉 Jouer : https://raptor4375.github.io/orion/
